@@ -1,0 +1,39 @@
+\clearpage
+% =============================================================================
+\section{Resumen de resultados}\label{sec:resumen}
+% =============================================================================
+
+\begingroup
+\centering
+\small
+\renewcommand{\arraystretch}{1.95}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Problema & Resultado & Herramienta\\
+\midrule
+4.1 & $\phi=\dfrac{Pa^3}{3\eo}\dfrac{z}{\abs z^3}$, $E_z=\dfrac{2Pa^3}{3\eo\abs z^3}$ ($\abs z>a$);\quad $\phi=\dfrac{Pz}{3\eo}$, $E_z=-\dfrac{P}{3\eo}$ ($\abs z<a$) & integración directa\\
+4.2 & $\vD=\dfrac{Q}{4\pi r^2}\uv r$,\quad $\vE=\dfrac{Q}{4\pi\varepsilon r^2}\uv r$,\quad $\vP=(\varepsilon-\eo)\dfrac{Q}{4\pi\varepsilon r^2}\uv r$ & Gauss para $\vD$\\
+4.3 & $\vD=\sigma\uv z$,\quad $\vE=\dfrac{\sigma}{\varepsilon}\uv z$,\quad $C=\varepsilon\dfrac{A}{d}=\er C_0$ & Gauss para $\vD$\\
+4.4 & $\vE=\dfrac{\vP}{2\eo}(\cos\theta_2-\cos\theta_1)$ fuera, $-\dfrac{\vP}{2\eo}(2+\cos\theta_1-\cos\theta_2)$ dentro;\quad $\vD=\dfrac{\vP}{2}(\cos\theta_2-\cos\theta_1)$ & dos discos\\
+4.5 & $\rhoP=-3A$,\quad $\sigmaP=\dfrac{A\ell}{2}$,\quad $Q_{\mathrm P}=0$ & $\rhoP$, $\sigmaP$\\
+4.6 & $\vD=\vcero$;\quad $\vE=-\dfrac{k}{\eo r^2}\uv r$ ($a<r<2a$), nulo fuera & dos métodos\\
+4.7 & $\vD=\vcero$;\quad $\vE=-\dfrac{kr}{2\eo}\uv r$ ($a<r<b$), nulo fuera;\quad $\rhoP=-k$ & dos métodos\\
+4.8 & $\phi=\dfrac{Q}{2\pi(\varepsilon_1+\varepsilon_2)}\Big(\dfrac1r-\dfrac1b\Big)$,\quad $C=2\pi(\varepsilon_1+\varepsilon_2)\dfrac{ab}{b-a}$,\quad $\sigma_i=\dfrac{\varepsilon_iQ}{2\pi a^2(\varepsilon_1+\varepsilon_2)}$ & $\vE$ común\\
+4.9 & $\vE_{\mathrm{in}}=-\dfrac{b\,\vP}{\eo(a+b)}$,\quad $\vE_{\mathrm{out}}=\dfrac{a\,\vP}{\eo(a+b)}$ & $\vD$ común\\
+4.10 & $Q_i=V_0\dfrac{A_i\varepsilon_{ri}\eo}{d}$,\quad $C=\dfrac{A_1\varepsilon_{r1}\eo}{d}+\dfrac{A_2\varepsilon_{r2}\eo}{d}$ & $\vE$ común\\
+4.11 & $E_{\mathrm{int}}=\dfrac{V_0\eo}{a\eo+b\varepsilon}$,\quad $E_{\mathrm{ext}}=\dfrac{V_0\varepsilon}{a\eo+b\varepsilon}$,\quad $C=\dfrac{A\varepsilon\eo}{a\eo+b\varepsilon}$ & $\vD$ común\\
+4.12 & $C'=\dfrac{\eo A}{d-e}$ (independiente de la posición) & serie\\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+\begin{metodo}{Lista de control}
+\begin{itemize}
+  \item Gauss para $\vD$ solo con carga libre; Gauss para $\vE$ con libre más ligada.
+  \item $\sigmaP=\vP\cdot\nn$ con la normal \emph{exterior al dieléctrico} (junto a un conductor interior, apunta hacia él).
+  \item ¿Suma cero la carga ligada total?
+  \item «$\vD=\vcero$» exige sin carga libre \emph{y} $\vP$ irrotacional (en esferas y cilindros con $\vP$ radial, sí; en cuerpos uniformemente polarizados, no).
+  \item En una interfase sin carga libre: campos normales $\Rightarrow$ $\vD$ común (serie); tangentes $\Rightarrow$ $\vE$ común (paralelo).
+  \item Junto a un conductor, $\sigmaf=D_n$; la capacidad usa la carga \emph{libre}.
+\end{itemize}
+\end{metodo}

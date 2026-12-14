@@ -1,0 +1,50 @@
+% =============================================================================
+%  Tema 4. Materiales dieléctricos: teoría esencial y problemas resueltos
+%  Estructura: cada bloque de teoría va seguido de los problemas que la usan,
+%  resueltos según las orientaciones del profesor.
+% =============================================================================
+\thispagestyle{plain}
+\newcommand{\orientacion}[1]{\begin{consejo}[Orientación del profesor]#1\end{consejo}}
+\newcommand{\comprueba}{\paso{Comprobación}}
+
+\begin{center}
+  {\small\color{tenue}\espaciado{Electromagnetismo I}\quad$\cdot$\quad\espaciado{Tema 4}}\\[1.0em]
+  {\fuentetitulo\fontsize{22}{26}\selectfont Materiales dieléctricos}\\[0.5em]
+  {\large Teoría esencial y problemas resueltos}\\[0.8em]
+  {\color{acentoA}\rule{2.6cm}{0.6pt}}\\[0.8em]
+  \begin{minipage}{0.86\textwidth}\centering\small\itshape
+  Cada bloque de teoría va seguido de los problemas que la aplican, resueltos paso a paso
+  según las orientaciones del profesor
+  \end{minipage}
+\end{center}
+
+\begin{consejo}[Cómo usar este documento]
+Lee el recuadro de teoría de cada bloque y resuelve a continuación sus problemas. Cada problema empieza con
+las orientaciones del profesor; los pasos de la resolución siguen ese mismo orden. Las explicaciones son breves:
+el peso está en el desarrollo simbólico. Convenios: $\phi(\infty)=0$; $\nn$ es la normal \emph{exterior al
+dieléctrico}; los subíndices F y P indican carga libre y de polarización.
+\end{consejo}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bloque de teoría & Herramienta central & Problemas\\
+\midrule
+\ref{sec:b1}. Polarización y cargas ligadas & $\rhoP=-\divg\vP$, \ $\sigmaP=\vP\cdot\nn$ & 4.5, 4.1, 4.4\\
+\ref{sec:b2}. Vector desplazamiento & $\oiint\vD\cdot\dS=Q_{\mathrm{F,enc}}$, \ $\vE=(\vD-\vP)/\eo$ & 4.6, 4.7\\
+\ref{sec:b3}. Medios lineales & $\vD=\varepsilon\vE$, \ $\vP=(\varepsilon-\eo)\vE$ & 4.2, 4.3\\
+\ref{sec:b4}. Condiciones de frontera & $D_{2n}-D_{1n}=\sigmaf$, \ $\vE_{1t}=\vE_{2t}$ & 4.8--4.12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\small\tableofcontents}
+\newpage
+
+\input{problemas4/b1-ligadas}
+\input{problemas4/b2-desplazamiento}
+\input{problemas4/b3-lineales}
+\input{problemas4/b4-frontera}
+\input{problemas4/resumen}

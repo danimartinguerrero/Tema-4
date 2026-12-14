@@ -1,0 +1,113 @@
+% =============================================================================
+\section{Medios lineales, homogéneos e isótropos}\label{sec:b3}
+% =============================================================================
+
+\begin{definicion}[Medio LHI]
+La polarización es proporcional al campo, con una constante igual en todos los puntos y direcciones:
+\[
+  \recuadro{\vP=\eo\chi\,\vE,\quad \vD=\varepsilon\,\vE,\quad \varepsilon=\eo(1+\chi)=\er\eo,\quad \vP=(\varepsilon-\eo)\vE=\Big(1-\frac{\eo}{\varepsilon}\Big)\vD .}
+\]
+\end{definicion}
+
+\begin{proposicion}[Consecuencias]
+\begin{enumerate}
+  \item Carga ligada de volumen: $\rhoP=-\divg\vP=-\Big(1-\dfrac{\eo}{\varepsilon}\Big)\rhof$; sin carga libre en el volumen, $\rhoP=0$ y toda la carga ligada
+        está en las superficies.
+  \item Si un único medio llena el espacio relevante, $\vE=\vD/\varepsilon$ es el campo del vacío dividido por $\er$: la carga ligada que se pega a la libre
+        la apantalla parcialmente.
+  \item Capacidad: $C=\dfrac{Q}{\phi_+-\phi_-}$, con $Q$ la carga \emph{libre} de una armadura.
+\end{enumerate}
+\end{proposicion}
+
+\begin{metodo}{Esquema de los problemas 4.2 y 4.3}
+\begin{pasos}
+  \item Gauss para $\vD$ con la carga libre: $\oiint\vD\cdot\dS=Q_{\mathrm{F,enc}}$.
+  \item $\vE=\vD/\varepsilon$ y $\vP=\vD-\eo\vE$.
+  \item Comprobación: $\sigmaP=\vP\cdot\nn$ y Gauss para $\vE$ con $Q_{\mathrm{F,enc}}+Q_{\mathrm{P,enc}}$; debe salir el mismo $\vE$.
+\end{pasos}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\subsection{Problema 4.2. Esfera cargada en un dieléctrico}
+\setcounter{problema}{1}
+\begin{problema}[Carga libre en un dieléctrico]\label{prob:carga-en-dielectrico}
+Una esfera de radio $a$ y carga $Q$ está situada en un dieléctrico lineal, isótropo y homogéneo de permitividad $\varepsilon$. Calcula $\vE$, $\vD$ y $\vP$
+en el medio dieléctrico.
+\end{problema}
+
+\orientacion{\begin{itemize}
+  \item Calcula $\vD(\vr)$ en el dieléctrico ($r>a$) con $\oiint_S\vD\cdot\dS=Q_{\mathrm{F,enc}}$.
+  \item Obtén el campo con $\vE=\vD/\varepsilon$ y $\vP=\vD-\eo\vE$.
+  \item Comprobación: con ese $\vP$, calcula $\sigmaP=\vP\cdot\nn$ en la superficie interna ($r=a$) y obtén $\vE$ aplicando
+        $\oiint\vE\cdot\dS=(Q_{\mathrm{F,enc}}+Q_{\mathrm{P,enc}})/\eo$ a una esfera de radio genérico $r$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: $\vD$} Simetría esférica: $\vD=D(r)\,\uv r$. Esfera gaussiana de radio $r>a$:
+\[
+  D(r)\,4\pi r^2=Q\quad\Longrightarrow\quad \vD=\frac{Q}{4\pi r^2}\,\uv r .
+\]
+\paso{Paso 2: $\vE$ y $\vP$}
+\[
+  \recuadro{\vE=\frac{\vD}{\varepsilon}=\frac{Q}{4\pi\varepsilon r^2}\,\uv r,\qquad
+  \vP=\vD-\eo\vE=\Big(1-\frac{\eo}{\varepsilon}\Big)\frac{Q}{4\pi r^2}\,\uv r=(\varepsilon-\eo)\,\frac{Q}{4\pi\varepsilon r^2}\,\uv r .}
+\]
+\comprueba
+\begin{itemize}
+  \item $\rhoP=-\dfrac{1}{r^2}\dfrac{\dd}{\dd r}\Big(r^2\,\dfrac{(\varepsilon-\eo)Q}{4\pi\varepsilon r^2}\Big)=0$.
+  \item En $r=a$ la normal exterior al dieléctrico es $-\uv r$:
+        $\sigmaP(a)=-\dfrac{(\varepsilon-\eo)\,Q}{4\pi\varepsilon a^2}$, \ y \ $Q_{\mathrm{P,enc}}=4\pi a^2\sigmaP(a)=-\dfrac{\varepsilon-\eo}{\varepsilon}\,Q$.
+  \item Gauss para $\vE$ en una esfera de radio $r>a$:
+  \[
+    E\,4\pi r^2=\frac{1}{\eo}\Big(Q-\frac{\varepsilon-\eo}{\varepsilon}Q\Big)=\frac{1}{\eo}\,\frac{\eo}{\varepsilon}\,Q=\frac{Q}{\varepsilon}
+    \quad\Longrightarrow\quad E=\frac{Q}{4\pi\varepsilon r^2}.
+  \]
+\end{itemize}
+Coincide con el paso 2. La carga ligada negativa pegada a la esfera reduce la carga neta a $Q\eo/\varepsilon$: por eso el campo es $\er$ veces menor.
+\end{resolucion}
+
+\input{figuras/f-p42}
+
+% -----------------------------------------------------------------------------
+\subsection{Problema 4.3. Condensador plano con dieléctrico}
+\setcounter{problema}{2}
+\begin{problema}[Condensador plano con dieléctrico]\label{prob:condensador-dielectrico}
+Analiza los campos en el interior de un condensador plano cuando las densidades de carga de las placas son $\pm\sigma$ y entre ellas se introduce un dieléctrico
+de permitividad $\varepsilon$. Las placas tienen área $A$ y están separadas una distancia $d$. Calcula la capacidad.
+\end{problema}
+
+\orientacion{\begin{itemize}
+  \item Calcula $\vD(\vr)$ entre las placas con $\oiint\vD\cdot\dS=Q_{\mathrm{F,enc}}$.
+  \item Obtén el campo con $\vE=\vD/\varepsilon$ y la capacidad con $C=\dfrac{Q}{\phi_+-\phi_-}=\dfrac{\sigma A}{Ed}$.
+  \item Comprobación: con $\vP=\vD-\eo\vE$, calcula $\sigmaP=\vP\cdot\nn$ en las dos placas y obtén $\vE$ con Gauss para $\vE$ en una superficie cilíndrica
+        conveniente.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 0: sin dieléctrico (referencia)} $E_0=\sigma/\eo$ y $C_0=\dfrac{\sigma A}{(\sigma/\eo)d}=\eo\dfrac{A}{d}$.
+
+\paso{Paso 1: $\vD$} Sea $\uv z$ el sentido de la placa $+\sigma$ (abajo) a la $-\sigma$ (arriba). Cilindro gaussiano $S'$ de bases de área $S'$, una dentro
+de la placa positiva (donde $\vD=\vcero$) y otra en el dieléctrico; el flujo lateral es nulo:
+\[
+  D\,S'=\sigma S'\quad\Longrightarrow\quad \vD=\sigma\,\uv z .
+\]
+(Con la caja $S$ en la placa negativa: $-D\,S=-\sigma S$, el mismo resultado.)
+
+\paso{Paso 2: $\vE$ y capacidad}
+\[
+  \vE=\frac{\vD}{\varepsilon}=\frac{\sigma}{\varepsilon}\,\uv z,\qquad \phi_+-\phi_-=E\,d=\frac{\sigma d}{\varepsilon},\qquad
+  \recuadro{C=\frac{\sigma A}{\sigma d/\varepsilon}=\varepsilon\,\frac{A}{d},\qquad \frac{C}{C_0}=\frac{\varepsilon}{\eo}=\er .}
+\]
+\comprueba
+\begin{itemize}
+  \item $\vP=\vD-\eo\vE=\Big(1-\dfrac{\eo}{\varepsilon}\Big)\sigma\,\uv z=\dfrac{\varepsilon-\eo}{\varepsilon}\,\sigma\,\uv z$.
+  \item Cara del dieléctrico junto a la placa positiva ($\nn=-\uv z$): $\sigmaP=-\dfrac{\varepsilon-\eo}{\varepsilon}\,\sigma$; junto a la negativa ($\nn=+\uv z$):
+        $\sigmaP=+\dfrac{\varepsilon-\eo}{\varepsilon}\,\sigma$. Cada placa queda frente a una carga ligada de signo opuesto.
+  \item Gauss para $\vE$ en el cilindro $S'$, que encierra $\sigma S'$ y la cara ligada inferior:
+  \[
+    E\,S'=\frac{1}{\eo}\Big(\sigma-\frac{\varepsilon-\eo}{\varepsilon}\,\sigma\Big)S'=\frac{\sigma}{\varepsilon}\,S'\quad\Longrightarrow\quad E=\frac{\sigma}{\varepsilon}. \qedhere
+  \]
+\end{itemize}
+\end{resolucion}
+
+\input{figuras/f-p43}

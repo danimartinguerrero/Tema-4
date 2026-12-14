@@ -1,0 +1,244 @@
+% =============================================================================
+\section{Condiciones de frontera}\label{sec:b4}
+% =============================================================================
+
+\begin{teorema}[Condiciones de frontera]\label{teo:b4}
+En una superficie que separa los medios 1 y 2, con $\nn$ del medio 1 al 2:
+\begin{equation}\label{eq:frontera}
+  \recuadro{D_{2n}-D_{1n}=\sigmaf,\qquad \vE_{2t}=\vE_{1t},\qquad \phi_1=\phi_2 .}
+\end{equation}
+\end{teorema}
+
+\begin{proof}[Idea]
+Gauss para $\vD$ en un cilindro de altura $h\to0$ a caballo de la superficie: $(D_{2n}-D_{1n})\Delta S=\sigmaf\,\Delta S$. Circulación de $\vE$ en un
+rectángulo de altura $h\to0$: $(E_{2t}-E_{1t})\Delta\ell=0$.
+\end{proof}
+
+\begin{corolario}[Consecuencias que se usan en los problemas]
+\begin{enumerate}
+  \item Las otras componentes saltan: $\eo(E_{2n}-E_{1n})=\sigmaf+\sigmaP$ con $\sigmaP=P_{1n}-P_{2n}$, y $\vD_{2t}-\vD_{1t}=\vP_{2t}-\vP_{1t}$.
+  \item Junto a un conductor en equilibrio ($\vE=\vD=\vcero$ en el metal), con $\nn$ saliendo del metal: $\sigmaf=D_n$.
+  \item Interfase sin carga libre y campos \emph{normales} a ella: $\vD$ común (configuración en \emph{serie}).
+  \item Interfase sin carga libre y campos \emph{tangentes} a ella: $\vE$ común (configuración en \emph{paralelo}).
+\end{enumerate}
+\end{corolario}
+
+\begin{metodo}{Esquema de los problemas 4.8--4.12}
+\begin{pasos}
+  \item Simetría: dirección de los campos y de qué coordenada dependen.
+  \item ¿Normales o tangentes a la interfase? Eso decide qué es común: $\vD$ o $\vE$.
+  \item La condición del circuito: batería ($\int\vE\cdot\dl=V_0$), cable ($\int\vE\cdot\dl=0$) o carga conocida (Gauss para $\vD$).
+  \item Carga libre en los conductores con $\sigmaf=D_n$; capacidad $C=Q/V$.
+\end{pasos}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\subsection{Problema 4.8. Esferas concéntricas con dos dieléctricos}
+\setcounter{problema}{7}
+\begin{problema}[Dos dieléctricos hemisféricos]\label{prob:dos-hemisferios}
+Sean dos esferas conductoras concéntricas de radios $a$ y $b$ separadas por dos dieléctricos de permitividades $\varepsilon_1$ y $\varepsilon_2$ y cuya superficie de
+contacto es un plano ecuatorial. Se le proporciona una carga $Q$ a la esfera interior y se conecta la esfera exterior a potencial nulo. Demuestra que la
+expresión para el potencial es la misma en las dos zonas del recinto entre las dos esferas. Calcula dicha solución y la capacidad del sistema. ¿Cómo se
+distribuye la carga $Q$ en la esfera interior?
+\end{problema}
+
+\orientacion{\begin{itemize}
+  \item Por la simetría, los campos son radiales y su módulo solo depende de $r$: $\vD(\vr)=D(r)\,\uv r$, $\vE(\vr)=E(r)\,\uv r$.
+  \item Como los campos son longitudinales a la superficie que separa ambos medios, $\vE_1(r)=\vE_2(r)=\vE(r)$.
+  \item Obtén $\vE(r)$ con $\oiint\vD\cdot\dS=Q_{\mathrm{F,enc}}$ en una esfera de radio $r$ ($a<r<b$), con $\vD_1=\varepsilon_1\vE$ y $\vD_2=\varepsilon_2\vE$.
+  \item Obtén el potencial integrando el campo: $\phi(r)-\phi(b)=-\int_b^r\vE\cdot\dl$; la capacidad, con $C=Q/(\phi_a-\phi_b)$.
+  \item Obtén las densidades de carga con $D_{2n}-D_{1n}=\sigmaf$ en $r=a$, sabiendo que el campo es nulo dentro del conductor.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: el mismo potencial en las dos zonas} Si $\vE=E(r)\,\uv r$ en ambos medios, el campo es tangente al plano ecuatorial que los separa. Allí:
+\[
+  E_{1t}=E_{2t}\ \Rightarrow\ E_1(r)=E_2(r)\equiv E(r);\qquad D_{1n}=D_{2n}=0\ \text{(trivial)}.
+\]
+En cada medio $\lap\phi=0$, cuyas soluciones radiales son $\phi=A/r+B$; las esferas son equipotenciales y $\phi(b)=0$. Una única función $\phi(r)$ cumple todo,
+y por unicidad es la solución en las dos zonas.
+
+\paso{Paso 2: Gauss para $\vD$} Esfera de radio $a<r<b$, mitad en cada medio:
+\[
+  \oiint\vD\cdot\dS=\varepsilon_1E\,2\pi r^2+\varepsilon_2E\,2\pi r^2=Q\quad\Longrightarrow\quad \vE=\frac{Q}{2\pi(\varepsilon_1+\varepsilon_2)\,r^2}\,\uv r .
+\]
+\paso{Paso 3: potencial y capacidad} Con $\phi(b)=0$,
+\[
+  \phi(r)=-\int_b^r\frac{Q\,\dd r'}{2\pi(\varepsilon_1+\varepsilon_2)\,r'^2}=\frac{Q}{2\pi(\varepsilon_1+\varepsilon_2)}\left(\frac1r-\frac1b\right),
+\]
+\[
+  \recuadro{\phi(r)=\frac{Q}{2\pi(\varepsilon_1+\varepsilon_2)}\left(\frac1r-\frac1b\right),\qquad
+  C=\frac{Q}{\phi(a)-\phi(b)}=2\pi(\varepsilon_1+\varepsilon_2)\,\frac{ab}{b-a}.}
+\]
+\paso{Paso 4: reparto de la carga} En $r=a$, el medio 1 de la condición de frontera es el metal ($\vD=\vcero$) y $\nn=\uv r$: $\sigma_i=D_{i}(a)-0=\varepsilon_iE(a)$.
+\[
+  \recuadro{\sigma_1=\frac{\varepsilon_1\,Q}{2\pi a^2(\varepsilon_1+\varepsilon_2)},\qquad \sigma_2=\frac{\varepsilon_2\,Q}{2\pi a^2(\varepsilon_1+\varepsilon_2)}.}
+\]
+\comprueba $2\pi a^2(\sigma_1+\sigma_2)=Q$. Además $C=C_1+C_2$ con $C_i=2\pi\varepsilon_i\,ab/(b-a)$: dos semicondensadores esféricos en paralelo. La carga libre se
+concentra en el lado de mayor permitividad; la total (libre más ligada), $\eo E(a)$, es uniforme.
+\end{resolucion}
+
+\input{figuras/f-p48}
+
+% -----------------------------------------------------------------------------
+\subsection{Problema 4.9. Electrete entre armaduras unidas}
+\setcounter{problema}{8}
+\begin{problema}[Electrete en un condensador cortocircuitado]\label{prob:electrete-condensador}
+Una plancha de electrete con polarización $\vP$ uniforme se coloca entre las armaduras de un condensador plano. Calcula los campos dentro y fuera del electrete
+cuando las armaduras del condensador se unen mediante un cable conductor. Desprecia el efecto de bordes.
+\end{problema}
+
+\orientacion{\begin{itemize}
+  \item Por simetría, los campos tienen dirección $z$ (perpendicular a las placas) y no dependen de $z$.
+  \item Como los campos son normales a la superficie que separa el electrete del vacío y en ella no hay carga libre, $D_1=D_2=D$: $\ \eo E_{\mathrm{in}}+P=\eo E_{\mathrm{out}}$.
+  \item Otra ecuación: las dos placas están al mismo potencial (la integral del campo entre ambas se anula).
+  \item Resuelve las dos ecuaciones para obtener $E_{\mathrm{in}}$ y $E_{\mathrm{out}}$.
+  \item Comprobación: superposición de 4 planos cargados, dos con carga libre en los conductores ($\sigma$ con $D_{2n}-D_{1n}=\sigmaf$) y dos con carga ligada en
+        las caras del electrete.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: geometría} Electrete de espesor $a$ sobre la placa inferior, hueco de aire de espesor $b$ encima, $\vP=P\,\uv z$ hacia arriba (\cref{fig:p49}). Campos
+$\vE=E\,\uv z$, uniformes en cada capa.
+
+\paso{Paso 2: $D$ común} Interfase normal a los campos y sin carga libre: $D_{\mathrm{in}}=D_{\mathrm{out}}=D$, con $D_{\mathrm{in}}=\eo E_{\mathrm{in}}+P$ y $D_{\mathrm{out}}=\eo E_{\mathrm{out}}$:
+\begin{equation}\label{eq:p49-1}
+  \eo E_{\mathrm{in}}+P=\eo E_{\mathrm{out}} .
+\end{equation}
+\paso{Paso 3: el cable} Placas al mismo potencial:
+\begin{equation}\label{eq:p49-2}
+  \phi_{\mathrm{sup}}-\phi_{\mathrm{inf}}=-\int_0^{a+b}E\,\dd z=-\big(E_{\mathrm{in}}\,a+E_{\mathrm{out}}\,b\big)=0\ \Longrightarrow\ E_{\mathrm{out}}=-\frac{a}{b}\,E_{\mathrm{in}} .
+\end{equation}
+\paso{Paso 4: resolver} Sustituyendo \eqref{eq:p49-2} en \eqref{eq:p49-1}:
+\[
+  \eo E_{\mathrm{in}}+P=-\eo\frac{a}{b}E_{\mathrm{in}}\ \Rightarrow\ \eo E_{\mathrm{in}}\Big(1+\frac ab\Big)=-P,
+\]
+\[
+  \recuadro{\vE_{\mathrm{in}}=-\frac{b}{\eo(a+b)}\,\vP,\qquad \vE_{\mathrm{out}}=\frac{a}{\eo(a+b)}\,\vP,\qquad \vD=\frac{a}{a+b}\,\vP .}
+\]
+\comprueba
+\begin{itemize}
+  \item Carga libre en las placas, con $\sigmaf=D_n$ saliendo del metal: placa inferior $\sigma_{\mathrm{inf}}=+D=\dfrac{a}{a+b}P\equiv s$; placa superior
+        ($\nn$ hacia abajo) $\sigma_{\mathrm{sup}}=-D=-s$.
+  \item Carga ligada: cara inferior del electrete $\sigmaP=\vP\cdot(-\uv z)=-P$; cara superior $+P$.
+  \item Cada plano crea $\sigma/2\eo$ a cada lado, alejándose si es positivo. En el aire (los tres primeros planos debajo, la placa $-s$ encima):
+  \[
+    \eo E_{\mathrm{out}}=\frac{s}{2}-\frac{P}{2}+\frac{P}{2}+\frac{s}{2}=s=\frac{a}{a+b}P .\ \checkmark
+  \]
+  \item En el electrete (placa $+s$ y cara $-P$ debajo; cara $+P$ y placa $-s$ encima):
+  \[
+    \eo E_{\mathrm{in}}=\frac{s}{2}-\frac{P}{2}-\frac{P}{2}+\frac{s}{2}=s-P=-\frac{b}{a+b}P .\ \checkmark
+  \]
+\end{itemize}
+\end{resolucion}
+
+\input{figuras/f-p49}
+
+% -----------------------------------------------------------------------------
+\subsection{Problema 4.10. Dos dieléctricos en paralelo}
+\setcounter{problema}{9}
+\begin{problema}[Dieléctricos en paralelo]\label{prob:paralelo}
+Entre las placas paralelas de un condensador plano al que aplicamos una diferencia de potencial $V_0$ se introducen dos dieléctricos de permitividades relativas
+$\varepsilon_{r1}$ y $\varepsilon_{r2}$, uno junto a otro (áreas $A_1$ y $A_2$). Calcula la carga en cada placa y la capacidad del sistema. Desprecia el efecto de bordes.
+\end{problema}
+
+\orientacion{\begin{itemize}
+  \item Por simetría, $\vE$ y $\vD$ son tangenciales a la superficie que separa ambos medios: $E_1=E_2=E=V_0/d$.
+  \item Calcula $D$ en cada región: $D_1=\varepsilon_1E$, $D_2=\varepsilon_2E$.
+  \item Carga en cada región de las placas con $D_{2n}-D_{1n}=\sigmaf$: $\sigma_i=\varepsilon_i V_0/d$.
+  \item Carga total $Q_i=\sigma_iA_i$ y capacidad $C=(Q_1+Q_2)/V_0$: dos condensadores en paralelo.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: campo común} $\vE_t$ continua en la interfase y placas equipotenciales separadas $d$:
+\[
+  E_1=E_2=E=\frac{V_0}{d}.
+\]
+\paso{Paso 2: desplazamiento} $D_i=\varepsilon_iE=\varepsilon_{ri}\eo\dfrac{V_0}{d}$, \ $i=1,2$: distinto en cada medio.
+
+\paso{Paso 3: carga en las placas} En la placa positiva (metal $\to$ dieléctrico), $\sigma_i=D_i-0$:
+\[
+  \sigma_i=\varepsilon_{ri}\eo\,\frac{V_0}{d},\qquad \recuadro{Q_1=V_0\,\frac{A_1\varepsilon_{r1}\eo}{d},\qquad Q_2=V_0\,\frac{A_2\varepsilon_{r2}\eo}{d}.}
+\]
+\paso{Paso 4: capacidad}
+\[
+  \recuadro{C=\frac{Q_1+Q_2}{V_0}=\frac{A_1\varepsilon_{r1}\eo}{d}+\frac{A_2\varepsilon_{r2}\eo}{d}=C_1+C_2 .}
+\]
+\end{resolucion}
+
+% -----------------------------------------------------------------------------
+\subsection{Problema 4.11. Dieléctrico y aire en serie}
+\setcounter{problema}{10}
+\begin{problema}[Condensador parcialmente lleno]\label{prob:serie}
+Considera un condensador de placas paralelas de área $A$ y separación $d$. Entre sus placas se aplica una diferencia de potencial $V_0$ y se introduce un
+dieléctrico de permitividad $\varepsilon$ que llena parcialmente el espacio entre placas (espesor $a$ de dieléctrico y $b=d-a$ de aire). Calcula los campos dentro y
+fuera del dieléctrico y la capacidad del sistema. Desprecia el efecto de bordes.
+\end{problema}
+
+\orientacion{\begin{itemize}
+  \item Por simetría, $\vE$ y $\vD$ son normales a la superficie que separa ambos medios: $D_{\mathrm{int}}=D_{\mathrm{ext}}=D$.
+  \item El campo eléctrico es distinto en cada región (ver la nota).
+  \item $V_0=-\int_0^d\vE\cdot\dl$; divide la integral en dos partes, interior ($\int_0^a$) y exterior ($\int_a^d$), con el campo uniforme en cada una. Obtienes
+        una ecuación para $D$ y, a partir de él, $E_{\mathrm{int}}$ y $E_{\mathrm{ext}}$.
+  \item Carga libre en las placas con $D_{2n}-D_{1n}=\sigmaf$: la misma en ambas con signo opuesto ($\pm\sigma$).
+  \item Capacidad: $C=Q/V_0=\sigma A/V_0$.
+\end{itemize}}
+
+\begin{consejo}[Nota sobre la notación]
+Las orientaciones escriben $E_{\mathrm{int}}=D/\eo$ y $E_{\mathrm{ext}}=D/\varepsilon$, pero con la figura y la solución de la hoja la región «interior»
+($0<z<a$) es el \emph{dieléctrico}: $E_{\mathrm{int}}=D/\varepsilon$ y $E_{\mathrm{ext}}=D/\eo$. Con esta asignación se obtienen exactamente los resultados de la hoja.
+\end{consejo}
+
+\begin{resolucion}
+\paso{Paso 1: $D$ común} Interfase normal a los campos y sin carga libre: $D_{\mathrm{int}}=D_{\mathrm{ext}}=D$, de modo que
+\[
+  E_{\mathrm{int}}=\frac{D}{\varepsilon}\quad(\text{dieléctrico, }0<z<a),\qquad E_{\mathrm{ext}}=\frac{D}{\eo}\quad(\text{aire, }a<z<d).
+\]
+\paso{Paso 2: la batería}
+\[
+  V_0=\int_0^aE_{\mathrm{int}}\,\dd z+\int_a^dE_{\mathrm{ext}}\,\dd z=\frac{D}{\varepsilon}\,a+\frac{D}{\eo}\,b=D\,\frac{a\eo+b\varepsilon}{\varepsilon\eo}
+  \quad\Longrightarrow\quad D=V_0\,\frac{\varepsilon\eo}{a\eo+b\varepsilon}.
+\]
+\paso{Paso 3: campos}
+\[
+  \recuadro{E_{\mathrm{int}}=\frac{D}{\varepsilon}=V_0\,\frac{\eo}{a\eo+b\varepsilon},\qquad E_{\mathrm{ext}}=\frac{D}{\eo}=V_0\,\frac{\varepsilon}{a\eo+b\varepsilon}.}
+\]
+\paso{Paso 4: carga y capacidad} En las placas, $\sigmaf=D_n$: $\pm\sigma$ con $\sigma=D$. Entonces
+\[
+  \recuadro{C=\frac{\sigma A}{V_0}=A\,\frac{\varepsilon\eo}{a\eo+b\varepsilon}.}
+\]
+\comprueba Serie de $C_1=\eo A/b$ (aire) y $C_2=\varepsilon A/a$ (dieléctrico):
+\[
+  \frac{C_1C_2}{C_1+C_2}=\frac{A^2\eo\varepsilon/(ab)}{A(\eo a+\varepsilon b)/(ab)}=A\,\frac{\varepsilon\eo}{a\eo+b\varepsilon}\ \checkmark
+\] Límites: $\varepsilon\to\eo$ da $\eo A/d$;
+$\varepsilon\to\infty$ da $\eo A/b$ (el dieléctrico actúa como un conductor).
+\end{resolucion}
+
+% -----------------------------------------------------------------------------
+\subsection{Problema 4.12. Lámina conductora intercalada}
+\setcounter{problema}{11}
+\begin{problema}[Lámina conductora]\label{prob:lamina}
+Entre las placas de un condensador plano-paralelo de área $A$ y separación $d$ se introduce una lámina conductora de grosor $e$. ¿Cómo varía la capacidad del sistema?
+\end{problema}
+
+\begin{consejo}[Sin orientación en la hoja]
+Es el problema 4.11 con el dieléctrico sustituido por un conductor: el mismo esquema en serie con $\varepsilon\to\infty$ en la lámina.
+\end{consejo}
+
+\begin{resolucion}
+\paso{Paso 1: cargas} Placas con $\pm Q$. Dentro de la lámina $\vE=\vcero$; por la regla de las caras (Tema 3), la lámina adquiere $-Q$ en la cara que mira a la
+placa positiva y $+Q$ en la otra.
+
+\paso{Paso 2: campos} En cada hueco, $D=\sigma=Q/A$ y $E=\sigma/\eo$; en el metal, $E=0$. Con espesores $a$ y $b$ de los huecos, $a+b=d-e$:
+\[
+  \Delta\phi=\frac{\sigma}{\eo}\,a+0\cdot e+\frac{\sigma}{\eo}\,b=\frac{\sigma}{\eo}\,(d-e).
+\]
+\paso{Paso 3: capacidad}
+\[
+  \recuadro{C'=\frac{Q}{\Delta\phi}=\frac{\eo A}{d-e}>\frac{\eo A}{d}=C .}
+\]
+La capacidad aumenta y no depende de la posición de la lámina, solo de su grosor (serie de $\eo A/a$ y $\eo A/b$, que solo depende de $a+b$).
+\end{resolucion}
+
+\input{figuras/f-p410-412}
+\input{figuras/f-p411-perfil}
