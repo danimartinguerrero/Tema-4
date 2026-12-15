@@ -23,7 +23,8 @@ La polarización es proporcional al campo, con una constante igual en todos los 
 \begin{pasos}
   \item Gauss para $\vD$ con la carga libre: $\oiint\vD\cdot\dS=Q_{\mathrm{F,enc}}$.
   \item $\vE=\vD/\varepsilon$ y $\vP=\vD-\eo\vE$.
-  \item Comprobación: $\sigmaP=\vP\cdot\nn$ y Gauss para $\vE$ con $Q_{\mathrm{F,enc}}+Q_{\mathrm{P,enc}}$; debe salir el mismo $\vE$.
+  \item Comprobación: $\rhoP=-\divg\vP$ (nula si no hay carga libre en el volumen del dieléctrico), $\sigmaP=\vP\cdot\nn$ en cada cara
+        y Gauss para $\vE$ con $Q_{\mathrm{F,enc}}+Q_{\mathrm{P,enc}}$; debe salir el mismo $\vE$.
 \end{pasos}
 \end{metodo}
 
@@ -101,6 +102,7 @@ de la placa positiva (donde $\vD=\vcero$) y otra en el dieléctrico; el flujo la
 \comprueba
 \begin{itemize}
   \item $\vP=\vD-\eo\vE=\Big(1-\dfrac{\eo}{\varepsilon}\Big)\sigma\,\uv z=\dfrac{\varepsilon-\eo}{\varepsilon}\,\sigma\,\uv z$.
+  \item $\vP$ es uniforme, luego $\rhoP=-\Big(\dfrac{\partial P_x}{\partial x}+\dfrac{\partial P_y}{\partial y}+\dfrac{\partial P_z}{\partial z}\Big)=0$: toda la carga ligada está en las dos caras.
   \item Cara del dieléctrico junto a la placa positiva ($\nn=-\uv z$): $\sigmaP=-\dfrac{\varepsilon-\eo}{\varepsilon}\,\sigma$; junto a la negativa ($\nn=+\uv z$):
         $\sigmaP=+\dfrac{\varepsilon-\eo}{\varepsilon}\,\sigma$. Cada placa queda frente a una carga ligada de signo opuesto.
   \item Gauss para $\vE$ en el cilindro $S'$, que encierra $\sigma S'$ y la cara ligada inferior:
