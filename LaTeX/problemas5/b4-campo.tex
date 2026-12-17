@@ -1,0 +1,122 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Fuerzas sobre una distribución en un campo dado}\label{sec:t5b4}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+Cuando las cargas que crean el campo están fijas y conocidas (un anillo, unas placas), la fuerza sobre otra distribución \emph{rígida} se calcula
+directamente; no hace falta el balance de energía de los conductores.
+
+\begin{proposicion}[Fuerza y energía de interacción]\label{prop:t5-interaccion}
+Sea una distribución rígida $\dd q$ en el campo $\vE_{\mathrm{ext}}=-\grad\phi_{\mathrm{ext}}$ de unas fuentes fijas. Entonces
+\begin{equation}\label{eq:t5-interaccion}
+  \boxed{\;\vF=\int\vE_{\mathrm{ext}}\,\dd q=-\grad\Uint\;},\qquad \Uint=\int\phi_{\mathrm{ext}}\,\dd q ,
+\end{equation}
+donde el gradiente se toma respecto a la posición del cuerpo. $\Uint$ es el término cruzado de \eqref{eq:t5-cruzado}: las energías propias no cambian al trasladar
+un cuerpo rígido.
+\end{proposicion}
+
+\begin{proposicion}[Dipolo rígido]\label{prop:t5-dipolo}
+Para un dipolo $\vp$ en un campo externo,
+\begin{equation}\label{eq:t5-dipolo}
+  \Uint=-\vp\cdot\vE,\qquad \vF=(\vp\cdot\grad)\vE=\grad(\vp\cdot\vE),\qquad \vtau=\vp\times\vE .
+\end{equation}
+En un campo uniforme, $\vF=\vcero$ y solo queda el par (Tema~4).
+\end{proposicion}
+
+\begin{metodo}{Herramientas de cálculo}
+\begin{pasos}
+  \item \emph{Densidad lineal.} Barra de carga $Q$ y longitud $2\ell$: $\lambda=Q/2\ell$, $\dd q=\lambda\,\dd z$.
+  \item \emph{Campo de un anillo} de radio $a$ y carga $Q'$ en su eje (Tema~1): $\phi=\dfrac{Q'}{4\pi\eo\sqrt{a^2+z^2}}$, \ $E_z=\dfrac{Q'}{4\pi\eo}\dfrac{z}{(a^2+z^2)^{3/2}}$.
+  \item \emph{Primitiva útil:} $\displaystyle\int\frac{z\,\dd z}{(a^2+z^2)^{3/2}}=-\frac{1}{\sqrt{a^2+z^2}}$ (cambio $u=a^2+z^2$).
+  \item \emph{Regla de Leibniz:} $\dfrac{\dd}{\dd z_0}\displaystyle\int_{z_0-\ell}^{z_0+\ell}f(z)\,\dd z=f(z_0+\ell)-f(z_0-\ell)$.
+\end{pasos}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.7. Barra cargada en el eje de un anillo}
+\setcounter{problema}{6}
+\begin{problema}[Barra y anillo]\label{prob:barra-anillo}
+Una barra cilíndrica delgada está uniformemente cargada con una carga $Q$ y tiene una longitud $2\ell$. A una distancia $z_0$ del centro de la barra y
+perpendicular a esta se coloca un anillo de radio $a$ con carga $Q'$ uniformemente repartida. ¿Qué fuerza experimenta la barra?
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Anillo en $z=0$; barra en su eje, entre $z_0-\ell$ y $z_0+\ell$ (\cref{fig:p57}).
+  \item Fuerza directa: $\vF=\int\lambda\,\vE_{\mathrm{anillo}}(z)\,\dd z$.
+  \item Comprobación: $F_z=-\dd\Uint/\dd z_0$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: integral de la fuerza} Por simetría solo hay componente $z$. Con $\lambda=Q/2\ell$,
+\[
+  F_z=\int_{z_0-\ell}^{z_0+\ell}\lambda\,\frac{Q'}{4\pi\eo}\,\frac{z\,\dd z}{(a^2+z^2)^{3/2}}
+     =\frac{\lambda Q'}{4\pi\eo}\left[-\frac{1}{\sqrt{a^2+z^2}}\right]_{z_0-\ell}^{z_0+\ell} .
+\]
+\paso{Paso 2: evaluar}
+\[
+  \left[-\frac{1}{\sqrt{a^2+z^2}}\right]_{z_0-\ell}^{z_0+\ell}=\frac{1}{\sqrt{a^2+(z_0-\ell)^2}}-\frac{1}{\sqrt{a^2+(z_0+\ell)^2}},
+  \qquad \frac{\lambda Q'}{4\pi\eo}=\frac{QQ'}{8\pi\eo\ell}.
+\]
+\begin{equation}\label{eq:t5p-57}
+  \recuadro{\vF=\frac{QQ'}{8\pi\eo\ell}\left[\frac{1}{\sqrt{a^2+(z_0-\ell)^2}}-\frac{1}{\sqrt{a^2+(z_0+\ell)^2}}\right]\uv z .}
+\end{equation}
+\paso{Comprobación con la energía de interacción}
+\[
+  \Uint(z_0)=\int_{z_0-\ell}^{z_0+\ell}\lambda\,\phi_{\mathrm{anillo}}(z)\,\dd z\ \Longrightarrow\
+  F_z=-\frac{\dd\Uint}{\dd z_0}=-\lambda\big[\phi_{\mathrm{anillo}}(z_0+\ell)-\phi_{\mathrm{anillo}}(z_0-\ell)\big],
+\]
+y con $\phi_{\mathrm{anillo}}=Q'/(4\pi\eo\sqrt{a^2+z^2})$ se recupera \eqref{eq:t5p-57}.
+\comprueba
+\begin{itemize}
+  \item $z_0=0$: los dos términos son iguales y $F=0$, por simetría.
+  \item $z_0\gg\ell,a$: con $f(z)=(a^2+z^2)^{-1/2}$, $f(z_0-\ell)-f(z_0+\ell)\simeq-2\ell f'(z_0)\simeq\dfrac{2\ell}{z_0^2}$, y $F\simeq\dfrac{QQ'}{4\pi\eo z_0^2}$: Coulomb.
+\end{itemize}
+\end{resolucion}
+
+\input{figuras5/f-p57}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.8. Fuerza sobre un dipolo}
+\setcounter{problema}{7}
+\begin{problema}[Fuerza sobre un dipolo rígido]\label{prob:dipolo-fuerza}
+Demuestra que la fuerza que actúa sobre un dipolo rígido de momento $\vp$ sometido a un campo $\vE$ es de la forma
+\[
+  \vF=\big(\vp\cdot\grad\big)\vE=\Big(p_x\frac{\partial}{\partial x}+p_y\frac{\partial}{\partial y}+p_z\frac{\partial}{\partial z}\Big)\big(E_x\uv x+E_y\uv y+E_z\uv z\big).
+\]
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Demostración 1: sumar las fuerzas sobre $\pm q$ y desarrollar $\vE$ en Taylor (\cref{fig:p58-p59}\,(a)).
+  \item Demostración 2: $\vF=-\grad\Uint$ con $\Uint=-\vp\cdot\vE$ y la identidad del gradiente de un producto escalar.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Demostración 1: fuerzas sobre las cargas} Sean $-q$ en $\vr$ y $+q$ en $\vr+\vec d$, con $\vp=q\vec d$. La fuerza total es
+$\vF=q\big[\vE(\vr+\vec d)-\vE(\vr)\big]$. Para cada componente, Taylor a primer orden:
+\[
+  E_i(\vr+\vec d)=E_i(\vr)+d_x\frac{\partial E_i}{\partial x}+d_y\frac{\partial E_i}{\partial y}+d_z\frac{\partial E_i}{\partial z}+\mathcal O(d^2)
+  =E_i(\vr)+(\vec d\cdot\grad)E_i+\mathcal O(d^2).
+\]
+Por tanto $F_i=q\,(\vec d\cdot\grad)E_i+q\,\mathcal O(d^2)=(\vp\cdot\grad)E_i+\mathcal O(p\,d)$, y en el límite de dipolo puntual ($d\to0$ con $p$ fijo) el
+resto se anula: $\vF=(\vp\cdot\grad)\vE$.
+
+\paso{Demostración 2: energía de interacción}
+$\Uint=q\phi(\vr+\vec d)-q\phi(\vr)\simeq q\,\vec d\cdot\grad\phi=-\vp\cdot\vE$, así que $\vF=-\grad\Uint=\grad(\vp\cdot\vE)$. Con la identidad
+\[
+  \grad(\vec A\cdot\vec B)=(\vec A\cdot\grad)\vec B+(\vec B\cdot\grad)\vec A+\vec A\times(\rot\vec B)+\vec B\times(\rot\vec A)
+\]
+y $\vec A=\vp$ constante (sus derivadas son nulas),
+\[
+  \grad(\vp\cdot\vE)=(\vp\cdot\grad)\vE+\vp\times\underbrace{(\rot\vE)}_{\vcero}=(\vp\cdot\grad)\vE ,
+\]
+pues el campo electrostático es irrotacional. \qedhere
+\end{resolucion}
+
+\begin{observacion}[Hacia la dielectroforesis]\label{obs:t5-dep}
+En un campo no uniforme, un dipolo alineado con el campo ($\vp\parallel\vE$) es atraído hacia donde $\abs{\vE}$ es mayor. Si el dipolo es inducido,
+$\vp\propto\vE$ y $(\vE\cdot\grad)\vE=\grad(E^2/2)$: la fuerza va según $\grad E^2$. Es la base del \cref{sec:t5b5}.
+\end{observacion}

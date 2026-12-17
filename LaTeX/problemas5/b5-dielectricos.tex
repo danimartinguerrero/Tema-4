@@ -1,0 +1,245 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Energía y fuerzas en presencia de dieléctricos}\label{sec:t5b5}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{definicion}[Energía con dieléctricos]\label{def:t5-dielectricos}
+Solo controlamos las cargas libres. La energía es el trabajo reversible para traer la carga libre desde el infinito, con el material presente:
+al añadir $\delta\rho_{\mathrm f}$ en un estado intermedio,
+\begin{equation}\label{eq:t5-dW}
+  \delta W=\int_V\delta\rho_{\mathrm f}\,\phi\,\dd V ,
+\end{equation}
+donde $\phi$ es el potencial \emph{total}, creado por las cargas libres y las ligadas. Para un medio lineal, $\phi\propto\rho_{\mathrm f}$ en cada estado y
+\begin{equation}\label{eq:t5-rhof}
+  \boxed{\;U_e=\frac12\int_V\rho_{\mathrm f}\,\phi\,\dd V+\frac12\int_S\sigma_{\mathrm f}\,\phi\,\dd S\;}.
+\end{equation}
+\end{definicion}
+
+\begin{proposicion}[Energía en función de los campos]\label{prop:t5-ED}
+Para cualquier dieléctrico y cargas libres localizadas,
+\begin{equation}\label{eq:t5-ED}
+  \delta W=\int_{\mathbb R^3}\vE\cdot\delta\vD\,\dd V,\qquad U_e=\int_{\mathbb R^3}\dd V\int_{\vcero}^{\vD}\vE\cdot\delta\vD .
+\end{equation}
+\end{proposicion}
+
+\begin{proof}
+\paso{Paso 1} Por Gauss en medios materiales, $\delta\rho_{\mathrm f}=\divg(\delta\vD)$, y $\delta W=\int_V\phi\,\divg(\delta\vD)\,\dd V$.
+\paso{Paso 2} Con $\divg(\phi\,\delta\vD)=\grad\phi\cdot\delta\vD+\phi\,\divg(\delta\vD)$ y $\vE=-\grad\phi$,
+\[
+  \delta W=\oiint_S\phi\,\delta\vD\cdot\dS+\int_V\vE\cdot\delta\vD\,\dd V .
+\]
+\paso{Paso 3} Extendiendo $V$ a una esfera de radio $R\to\infty$: $\phi=\mathcal O(1/R)$, $\delta D=\mathcal O(1/R^2)$, área $\mathcal O(R^2)$; la integral de superficie
+es $\mathcal O(1/R)\to0$. Sumando desde $\vD=\vcero$ se obtiene $U_e$.
+\end{proof}
+
+\begin{corolario}[Medios lineales]\label{cor:t5-lineal}
+Si $\vD=\varepsilon\vE$, $\vE\cdot\delta\vD=\delta\big(\tfrac12\vE\cdot\vD\big)$ y
+\begin{equation}\label{eq:t5-lineal}
+  \boxed{\;U_e=\frac12\int_{\mathbb R^3}\vE\cdot\vD\,\dd V\;},\qquad u_e=\frac12\vE\cdot\vD=\frac{\varepsilon}{2}E^2=\frac{D^2}{2\varepsilon}.
+\end{equation}
+Si el dieléctrico ocupa solo un volumen $V$: \ $U_e=\dfrac{\varepsilon}{2}\displaystyle\int_VE^2\dd V+\dfrac{\eo}{2}\int_{\mathbb R^3\setminus V}E^2\dd V$. Para medios
+\textsc{lhi} basta sustituir $\eo$ por $\varepsilon$ en las fórmulas del vacío.
+\end{corolario}
+
+\begin{trampa}[Trampa habitual]
+Con $\vD=\eo\vE+\vP$, \ $\frac12\vE\cdot\vD=\frac{\eo}{2}E^2+\frac12\vE\cdot\vP$. Donde hay dieléctrico, $\frac{\eo}{2}\int E^2$ \emph{no} es la energía: falta la energía de
+polarización $\frac12\int\vE\cdot\vP\,\dd V$. Hay que usar $\frac12\int\vE\cdot\vD$ o $\frac12\int\rho_{\mathrm f}\phi$.
+\end{trampa}
+
+\begin{proposicion}[Cambio de medio]\label{prop:t5-cambio}
+En un medio lineal e isótropo $\varepsilon_1$, unas cargas libres fijas crean $\vE_i$, $\vD_i$. Si en un volumen $V$ sin carga libre se sustituye el medio por otro
+$\varepsilon_2$, y los campos pasan a $\vE$, $\vD$,
+\begin{equation}\label{eq:t5-cambio}
+  \boxed{\;\Delta U_e=\frac12\int_V(\varepsilon_1-\varepsilon_2)\,\vE\cdot\vE_i\,\dd V\;}.
+\end{equation}
+\end{proposicion}
+
+\begin{proof}
+Se usa el lema: si $\rot\vec T=\vcero$, $\divg\vec Q=0$, $T_t$ y $Q_n$ son continuas y ambos decaen en el infinito, $\int_{\mathbb R^3}\vec T\cdot\vec Q\,\dd V=0$.
+\paso{Paso 1} $\Delta U_e=\frac12\int(\vE\cdot\vD-\vE_i\cdot\vD_i)=\frac12\int\vE\cdot(\vD-\vD_i)+\frac12\int\vD_i\cdot(\vE-\vE_i)$.
+\paso{Paso 2} La primera integral es nula: $\vec T=\vE$, $\vec Q=\vD-\vD_i$ (la carga libre no cambia, así que $\divg\vec Q=0$ y $Q_n$ es continua).
+\paso{Paso 3} Fuera de $V$, $\vD_i\cdot(\vE-\vE_i)=\vE_i\cdot(\vD-\vD_i)$, y por el lema con $\vec T=\vE_i$, su integral fuera de $V$ es la opuesta de la de dentro:
+\[
+  \Delta U_e=\frac12\int_V\big[\vD_i\cdot(\vE-\vE_i)-\vE_i\cdot(\vD-\vD_i)\big]\dd V=\frac12\int_V\big(\vD_i\cdot\vE-\vE_i\cdot\vD\big)\dd V .
+\]
+\paso{Paso 4} En $V$, $\vD_i=\varepsilon_1\vE_i$ y $\vD=\varepsilon_2\vE$, lo que da \eqref{eq:t5-cambio}.
+\end{proof}
+
+\begin{corolario}[Hacia dónde va el dieléctrico; dielectroforesis]\label{cor:t5-dep}
+Si el campo cambia poco ($\vE\simeq\vE_i$), $\Delta U_e\simeq\frac12\int_V(\varepsilon_1-\varepsilon_2)E_i^2\,\dd V<0\iff\varepsilon_2>\varepsilon_1$: el sistema aislado baja su
+energía metiendo el material más polarizable en la región de campo. Con $\varepsilon_1=\eo$ y $(\varepsilon-\eo)\vE=\vP$, \ $\Delta U_e=-\frac12\int_V\vP\cdot\vE_0\,\dd V$, y para
+un cuerpo pequeño en un campo $\vE_0$ casi uniforme,
+\begin{equation}\label{eq:t5-dep}
+  \Delta U_e\simeq-\frac12(\varepsilon-\eo)E_0^2V,\qquad \vF=-\grad(\Delta U_e)\simeq\frac12(\varepsilon-\eo)\,V\,\grad\big(E_0^2\big):
+\end{equation}
+el dieléctrico es atraído hacia las regiones de campo intenso. En un campo uniforme no hay fuerza.
+\end{corolario}
+
+\begin{proposicion}[Fuerza generalizada con dieléctricos]\label{prop:t5-fuerza-diel}
+Los teoremas de trabajos virtuales siguen valiendo, porque con medios lineales la carga libre está en los conductores y $U_e=\frac12\sum Q_i\phi_i$. Si la
+capacidad depende de una coordenada $\xi$ (posición de una lámina, altura de un líquido, ángulo),
+\begin{equation}\label{eq:t5-fuerza-diel}
+  \boxed{\;F_\xi=-\frac{\partial U_e}{\partial\xi}\bigg|_Q=+\frac{\partial U_e}{\partial\xi}\bigg|_V=\frac12V^2\frac{\dd C}{\dd\xi}=\frac{Q^2}{2C^2}\frac{\dd C}{\dd\xi}\;},
+\end{equation}
+con $C(\xi)$ que \emph{incluye} el dieléctrico. El sistema tiende a aumentar su capacidad: el dieléctrico entra en la región de campo.
+\end{proposicion}
+
+\begin{metodo}{Herramientas de cálculo}
+\begin{pasos}
+  \item \emph{Energía con dieléctricos:} $\vD$ con Gauss para la carga libre, $\vE=\vD/\varepsilon$ en cada medio, y $u_e=D^2/2\varepsilon$ por regiones.
+  \item \emph{Capacidad de regiones lado a lado} (misma $V$, interfases paralelas al campo): $C=\sum_iC_i$, en paralelo.
+  \item \emph{Capacidad de capas apiladas} (mismo $D$, interfases perpendiculares al campo): $1/C=\sum_i1/C_i$, en serie.
+  \item \emph{Origen de la fuerza:} el campo de bordes en la entrada del condensador. Al despreciar los bordes en $C(\xi)$ el resultado es correcto, porque
+        al avanzar la región de bordes no cambia.
+\end{pasos}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.1(b). Esfera dieléctrica cargada}
+\setcounter{problema}{0}
+\begin{problema}[Esfera dieléctrica uniformemente cargada, apartado b]\label{prob:esfera-dielectrica}
+Calcula la energía electrostática asociada a una distribución uniforme de carga $Q$ en una esfera de radio $a$ cuando (b) la esfera es un dieléctrico de
+permitividad $\varepsilon$ mientras que el resto del espacio es el vacío.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item $Q$ es carga libre repartida en el dieléctrico: Gauss para $\vD$ con $\rho_{\mathrm f}=3Q/4\pi a^3$.
+  \item $\vE=\vD/\varepsilon$ dentro y $\vD/\eo$ fuera; integrar $u_e=D^2/2\varepsilon$ por regiones.
+  \item Comprobar con $\frac12\int\rho_{\mathrm f}\phi$ y con el límite $\varepsilon\to\eo$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: $\vD$ y $\vE$} Esfera gaussiana de radio $r$: $D\,4\pi r^2=Q_{\mathrm{F,enc}}$, con $Q_{\mathrm{F,enc}}=Q(r/a)^3$ dentro y $Q$ fuera:
+\[
+  \vD=\begin{cases}\dfrac{Q\,r}{4\pi a^3}\,\uv r, & r<a,\\[6pt] \dfrac{Q}{4\pi r^2}\,\uv r, & r>a,\end{cases}\qquad
+  \vE=\begin{cases}\dfrac{Q\,r}{4\pi\varepsilon a^3}\,\uv r, & r<a,\\[6pt] \dfrac{Q}{4\pi\eo r^2}\,\uv r, & r>a.\end{cases}
+\]
+$D_r$ es continuo en $r=a$ (no hay carga libre superficial) y $E_r$ salta en el factor $\varepsilon_{\mathrm r}$ (\cref{fig:p51b}).
+\paso{Paso 2: energía dentro} Con $u_e=D^2/2\varepsilon$ y $\dd V=4\pi r^2\dd r$,
+\[
+  U_{\mathrm{dentro}}=\int_0^a\frac{1}{2\varepsilon}\Big(\frac{Q\,r}{4\pi a^3}\Big)^24\pi r^2\,\dd r=\frac{Q^2}{8\pi\varepsilon a^6}\int_0^ar^4\,\dd r=\frac{Q^2}{8\pi\varepsilon a^6}\cdot\frac{a^5}{5}=\frac{Q^2}{40\pi\varepsilon a}.
+\]
+\paso{Paso 3: energía fuera} Con $u_e=D^2/2\eo$,
+\[
+  U_{\mathrm{fuera}}=\int_a^\infty\frac{1}{2\eo}\Big(\frac{Q}{4\pi r^2}\Big)^24\pi r^2\,\dd r=\frac{Q^2}{8\pi\eo}\int_a^\infty\frac{\dd r}{r^2}=\frac{Q^2}{8\pi\eo a}.
+\]
+\paso{Paso 4: total} Sacando factor común $Q^2/8\pi a$:
+\begin{equation}\label{eq:t5p-51b}
+  \recuadro{U_e=\frac{Q^2}{40\pi\varepsilon a}+\frac{Q^2}{8\pi\eo a}=\frac{Q^2}{8\pi a}\Big(\frac{1}{5\varepsilon}+\frac{1}{\eo}\Big).}
+\end{equation}
+\paso{Comprobación 1: con el potencial} Integrando $\vE$ desde el infinito y partiendo en $r=a$, para $r<a$:
+\[
+  \phi(r)=\frac{Q}{4\pi\eo a}-\int_a^r\frac{Q\,r'}{4\pi\varepsilon a^3}\,\dd r'=\frac{Q}{4\pi\eo a}+\frac{Q}{8\pi\varepsilon a^3}\big(a^2-r^2\big).
+\]
+Con $\rho_{\mathrm f}=3Q/4\pi a^3$ y $\int_0^a(a^2-r^2)r^2\dd r=\frac{a^5}{3}-\frac{a^5}{5}=\frac{2a^5}{15}$,
+\[
+  \frac12\int\rho_{\mathrm f}\phi\,\dd V=\frac12\,Q\,\frac{Q}{4\pi\eo a}
+  +\frac12\cdot\frac{3Q}{4\pi a^3}\cdot\frac{Q}{8\pi\varepsilon a^3}\cdot4\pi\cdot\frac{2a^5}{15}=\frac{Q^2}{8\pi\eo a}+\frac{Q^2}{40\pi\varepsilon a}.\ \checkmark
+\]
+\paso{Comprobación 2: límite} Con $\varepsilon\to\eo$: $U_e\to\dfrac{Q^2}{8\pi\eo a}\cdot\dfrac65=\dfrac{3Q^2}{20\pi\eo a}$, el apartado (a).
+\end{resolucion}
+
+\input{figuras5/f-p51b}
+
+\begin{observacion}[Energía del campo y de polarización]\label{obs:t5-pol}
+La energía del campo, $\frac{\eo}{2}\int E^2\dd V=\frac{Q^2}{8\pi a}\big(\frac{\eo}{5\varepsilon^2}+\frac1{\eo}\big)$, es menor que \eqref{eq:t5p-51b}. La diferencia es la energía de
+polarización, el trabajo de deformar los dipolos del material:
+\[
+  \frac12\int_V\vE\cdot\vP\,\dd V=\frac{\varepsilon-\eo}{2}\int_VE^2\,\dd V=\frac{(\varepsilon-\eo)\,Q^2}{40\pi\varepsilon^2a}.
+\]
+\end{observacion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.6. Lámina dieléctrica en un condensador}
+\setcounter{problema}{5}
+\begin{problema}[Lámina dieléctrica parcialmente introducida]\label{prob:lamina-dielectrica}
+Un condensador plano consta de dos armaduras de área $S=ab$ y separación $d$ con carga $+Q$ y $-Q$, respectivamente. Se introduce parcialmente una lámina
+dieléctrica de permitividad $4\eo$ como se indica en la figura. Calcula la fuerza que experimenta la lámina.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Condensador aislado: carga $Q$ fija. Coordenada: la longitud introducida $x$ (\cref{fig:p56}).
+  \item $C(x)$: la parte con dieléctrico y la de aire están en paralelo (misma diferencia de potencial).
+  \item $F_x=\dfrac{Q^2}{2C^2}\dfrac{\dd C}{\dd x}$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: capacidad} Despreciando los bordes, la parte con lámina (área $ax$) y la de aire (área $a(b-x)$) son dos condensadores planos en paralelo:
+\[
+  C(x)=\frac{4\eo\,ax}{d}+\frac{\eo\,a(b-x)}{d}=\frac{\eo a}{d}\big(4x+b-x\big)=\frac{\eo a\,(b+3x)}{d},\qquad
+  \frac{\dd C}{\dd x}=\frac{3\eo a}{d}.
+\]
+\paso{Paso 2: fuerza a carga constante} Con $U_e=Q^2/2C(x)$,
+\[
+  F_x=-\frac{\partial U_e}{\partial x}\bigg|_Q=\frac{Q^2}{2C^2}\frac{\dd C}{\dd x}
+     =\frac{Q^2}{2}\cdot\frac{d^2}{\eo^2a^2(b+3x)^2}\cdot\frac{3\eo a}{d}=\frac{3Q^2d}{2\eo a\,(b+3x)^2}.
+\]
+\paso{Paso 3: en función de $S$} Multiplicando numerador y denominador por $b$, con $ab=S$:
+\begin{equation}\label{eq:t5p-56}
+  \recuadro{F_x=\frac{3Q^2\,b\,d}{2\eo S\,(b+3x)^2}\qquad(\text{hacia dentro}).}
+\end{equation}
+\comprueba
+\begin{itemize}
+  \item Signo: $F_x>0$, tiende a aumentar $x$; $C$ crece al entrar la lámina.
+  \item Valores: $F(0)=\dfrac{3Q^2d}{2\eo ab^2}$ y $F(b)=\dfrac{3Q^2bd}{2\eo S\,16b^2}=\dfrac{F(0)}{16}$ (\cref{fig:p56}): al entrar, $C$ aumenta, $V=Q/C$ baja, y con ella el campo de bordes.
+  \item Con batería: $F_x=\frac12V^2\dfrac{\dd C}{\dd x}=\dfrac{3\eo aV^2}{2d}$, constante; con $V=Q/C(x)$ coincide con \eqref{eq:t5p-56}.
+  \item Trabajo total: $\displaystyle\int_0^bF_x\,\dd x=\frac{Q^2}{2}\Big(\frac{1}{C(0)}-\frac{1}{C(b)}\Big)$, la energía que pierde el condensador.
+\end{itemize}
+\end{resolucion}
+
+\input{figuras5/f-p56}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.10. Voltímetro electrostático}
+\setcounter{problema}{9}
+\begin{problema}[Voltímetro electrostático]\label{prob:voltimetro}
+Un voltímetro electrostático está formado por dos semicilindros coaxiales de longitud $\ell$ y radios $R_i$ (interior) y $R_e$ (exterior). Los cilindros están
+rígidamente unidos y pueden girar alrededor de su eje, que está situado sobre la superficie de un líquido dieléctrico de permitividad $3\eo$. Halla el par de
+giro cuando se aplica entre bornes una diferencia de potencial $V_0$. Desprecia el efecto de bordes.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Batería: $\tau_\alpha=+\partial U_e/\partial\alpha|_V=\frac12V_0^2\,\dd C/\dd\alpha$, con $\alpha$ la abertura del hueco que queda en aire (\cref{fig:p510}).
+  \item Campo radial, igual en los dos medios (lado a lado, en paralelo); $\vD$ distinto en cada uno.
+  \item $C(\alpha)$ a partir de la carga libre del semicilindro interior.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: campo} Despreciando los bordes, $\phi(r)=V_0\dfrac{\ln(R_e/r)}{\ln(R_e/R_i)}$ cumple Laplace en ambos medios y vale $V_0$ en $R_i$ y $0$ en $R_e$. Su campo,
+\[
+  \vE=-\frac{\dd\phi}{\dd r}\,\uv r=\frac{V_0}{r\ln(R_e/R_i)}\,\uv r ,
+\]
+es tangente a las superficies de separación, que son planos radiales: $\vE_t$ continua y $D_n=0$ a ambos lados. Por unicidad, es el campo. Entonces
+$\vD=\eo\vE$ en el aire y $\vD=3\eo\vE$ en el líquido.
+\paso{Paso 2: carga y capacidad} En el semicilindro interior, $\sigma_{\mathrm f}=D_r(R_i)$ y $\dd S=R_i\,\dd\theta\,\dd z$. Integrando en $z\in[0,\ell]$ y en los dos sectores
+angulares ($\alpha$ en aire y $\pi-\alpha$ en el líquido):
+\[
+  Q=\ell R_i\,\frac{V_0}{R_i\ln(R_e/R_i)}\big[\eo\,\alpha+3\eo(\pi-\alpha)\big]=\frac{\eo\ell V_0}{\ln(R_e/R_i)}\big(3\pi-2\alpha\big),
+\]
+\[
+  C(\alpha)=\frac{Q}{V_0}=\frac{\eo\ell\,(3\pi-2\alpha)}{\ln(R_e/R_i)},\qquad \frac{\dd C}{\dd\alpha}=-\frac{2\eo\ell}{\ln(R_e/R_i)}.
+\]
+\paso{Paso 3: par a potencial constante}
+\begin{equation}\label{eq:t5p-510}
+  \recuadro{\tau_\alpha=+\frac{\partial U_e}{\partial\alpha}\bigg|_{V_0}=\frac12V_0^2\frac{\dd C}{\dd\alpha}=-\frac{\eo V_0^2\,\ell}{\ln(R_e/R_i)}.}
+\end{equation}
+El signo negativo indica que el par tiende a disminuir $\alpha$: gira para meter más hueco en el líquido, donde la capacidad es mayor.
+\comprueba
+\begin{itemize}
+  \item Dimensiones: $\eo V_0^2\ell$ es una energía, como un par.
+  \item No depende de $\alpha$: girar solo pasa un sector idéntico de un medio al otro (como la fuerza del \cref{prob:coaxial}).
+  \item Con aire en todo el hueco ($3\eo\to\eo$), $C=\pi\eo\ell/\ln(R_e/R_i)$ no depende de $\alpha$ y el par se anula.
+\end{itemize}
+\end{resolucion}
+
+\input{figuras5/f-p510}
+
+\begin{observacion}[Por qué es un voltímetro]\label{obs:t5-voltimetro}
+Si un muelle de torsión de constante $\kappa$ se opone al giro, en el equilibrio $\kappa\,\Delta\alpha=\eo\ell V_0^2/\ln(R_e/R_i)$: el ángulo es proporcional a $V_0^2$.
+Mide igual tensiones de ambos signos y, con alterna, su valor eficaz; y no consume corriente en régimen estacionario.
+\end{observacion}

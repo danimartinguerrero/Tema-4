@@ -1,0 +1,40 @@
+% Figura: problema 5.10. Voltímetro electrostático en sección transversal: dos semicilindros
+% coaxiales (radios Ri, Re) con el eje sobre la superficie de un líquido (3 eps0). Una abertura
+% angular alpha del hueco queda en aire. Ejemplo dibujado: alpha = 50 grados.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \def\Ri{1.0}\def\Re{2.1}\def\al{50}
+  % líquido
+  \fill[dielec] (-3.2,-2.75) rectangle (3.2,0);
+  \draw[texto!55!fondo, line width=0.5pt] (-3.2,0) -- (3.2,0);
+  % hueco entre semicilindros: tramo en aire y tramo en líquido
+  \fill[acentoB!14!fondo] (180-\al:\Ri) arc (180-\al:180:\Ri) -- (180:\Re) arc (180:180-\al:\Re) -- cycle;
+  \fill[acentoB!30!dielec] (180:\Ri) arc (180:360-\al:\Ri) -- (360-\al:\Re) arc (360-\al:180:\Re) -- cycle;
+  % armaduras
+  \draw[conductor, line width=2.2pt] (180-\al:\Ri) arc (180-\al:360-\al:\Ri);
+  \draw[conductor, line width=2.2pt] (180-\al:\Re) arc (180-\al:360-\al:\Re);
+  \draw[texto!60!fondo, line width=0.4pt, dashed] (180-\al:\Ri) -- (180-\al:\Re) (360-\al:\Ri) -- (360-\al:\Re);
+  \fill[texto] (0,0) circle (0.04);
+  % ángulo alpha
+  \draw[acentoC, line width=0.6pt] (180-\al:2.45) arc (180-\al:180:2.45);
+  \node[etiq, text=acentoC] at (180-\al/2:2.75) {$\alpha$};
+  % radios
+  \draw[texto, line width=0.4pt, -{Stealth[length=1.4mm]}] (0,0) -- (200:\Ri);
+  \node[etiq, anchor=south] at ($(200:0.5)+(0,0.08)$) {$R_i$};
+  \draw[texto, line width=0.4pt, -{Stealth[length=1.4mm]}] (0,0) -- (292:\Re);
+  \node[etiq, anchor=west] at ($(292:1.2)+(0.1,0)$) {$R_e$};
+  % medios
+  \node[etiq] at (1.75,1.35) {$\eo$ (aire)};
+  \node[etiq] at (-2.55,-2.3) {$3\eo$};
+  % campo radial en el hueco
+  \foreach \t in {145,175,215,255} \draw[campoE, line width=0.5pt, -{Stealth[length=1.3mm]}] (\t:\Ri+0.12) -- (\t:\Re-0.12);
+  % par
+  \draw[vecD, -{Stealth[length=2mm]}] (-40:2.6) arc (-40:5:2.6);
+  \node[etiq, text=campoD, anchor=west] at (-18:2.75) {$\tau$};
+\end{tikzpicture}
+\caption{\Cref{prob:voltimetro}, sección transversal. Entre los semicilindros el campo es radial e igual en ambos medios; una abertura
+angular $\alpha$ del hueco está en aire y el resto, $\pi-\alpha$, en el líquido. El par hace girar el conjunto en el sentido que reduce
+$\alpha$, es decir, que sumerge más hueco en el líquido, donde la capacidad es mayor.}
+\label{fig:p510}
+\end{figure}

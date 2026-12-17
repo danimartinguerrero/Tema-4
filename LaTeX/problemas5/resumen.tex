@@ -1,0 +1,37 @@
+% =============================================================================
+\clearpage
+\section{Resumen de resultados y lista de control}\label{sec:t5-resumen}
+% =============================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.95}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Problema & Resultado & Herramienta\\
+\midrule
+5.1(a) & $U_e=\dfrac{3Q^2}{20\pi\eo a}$ \quad ($\tfrac16$ dentro, $\tfrac56$ fuera) & $\frac12\int\rho\phi$, \ $\frac{\eo}{2}\int E^2$\\
+5.1(b) & $U_e=\dfrac{Q^2}{8\pi a}\Big(\dfrac{1}{5\varepsilon}+\dfrac{1}{\eo}\Big)$ & $\frac12\int\vE\cdot\vD$\\
+5.2 & $U_e(r>a)=\dfrac{p^2}{12\pi\eo a^3}$ & $u_e=\frac{\eo}{2}E^2$\\
+5.3 & $U_e=\dfrac{Q^2}{8\pi\eo}\Big(\dfrac{a+b}{ab}-\dfrac2d\Big)$ & $\frac12\sum Q_i\phi_i$\\
+5.4 & $F=-\dfrac{Q^2}{2\eo S}=-\dfrac{CV^2}{2d}$ \ (atractiva) & $\mp\partial_\xi U_e$\\
+5.5 & $x_{\mathrm{eq}}=\dfrac{d(\phi_2-\phi_1)}{2\phi_2-\phi_1-\phi_3}$ \ (inestable) & $+\partial_x U_e|_\phi$\\
+5.6 & $F=\dfrac{3Q^2bd}{2\eo S(b+3x)^2}$ \ (hacia dentro) & $\dfrac{Q^2}{2C^2}\dfrac{\dd C}{\dd x}$\\
+5.7 & $\vF=\dfrac{QQ'}{8\pi\eo\ell}\Big[\dfrac{1}{\sqrt{a^2+(z_0-\ell)^2}}-\dfrac{1}{\sqrt{a^2+(z_0+\ell)^2}}\Big]\uv z$ & $\int\vE_{\mathrm{ext}}\dd q$\\
+5.8 & $\vF=(\vp\cdot\grad)\vE=\grad(\vp\cdot\vE)$ & Taylor, $-\grad\Uint$\\
+5.9 & $F=\dfrac{\pi\eo V_0^2}{\ln(R_1/R_2)}$ \ (hacia dentro) & $\tfrac12V^2\dfrac{\dd C}{\dd x}$\\
+5.10 & $\tau=-\dfrac{\eo V_0^2\,\ell}{\ln(R_e/R_i)}$ \ (hacia el líquido) & $\tfrac12V^2\dfrac{\dd C}{\dd\alpha}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{metodo}{Lista de control}
+\begin{itemize}
+  \item ¿Es energía de interacción ($\frac12\sum q_i\phi_i$, cargas puntuales) o total ($\frac12\int\rho\phi$, $\frac{\eo}{2}\int E^2$, $\frac12\sum Q_i\phi_i$)? ¿Tiene el signo esperado?
+  \item Con $\frac{\eo}{2}\int E^2$, ¿he integrado en \emph{todo} el espacio donde hay campo? ¿He elevado al cuadrado el campo \emph{total}?
+  \item Con dieléctricos, ¿he calculado $\vD$ con la carga libre y usado $\frac12\vE\cdot\vD=D^2/2\varepsilon$, y no $\frac{\eo}{2}E^2$?
+  \item En las fuerzas, ¿está el sistema aislado ($-\partial_\xi U_e|_Q$) o con batería ($+\partial_\xi U_e|_\phi$)? ¿Incluye $C(\xi)$ el dieléctrico?
+  \item ¿El signo indica que $C$ aumenta (el conductor o el dieléctrico entra en la región de campo)? ¿Coinciden las dos vías?
+  \item ¿Recupero los límites: $\varepsilon\to\eo$, cargas lejanas (Coulomb), simetría?
+\end{itemize}
+\end{metodo}

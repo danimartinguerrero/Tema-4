@@ -1,0 +1,56 @@
+% =============================================================================
+%  Tema 5. Energía y fuerzas: teoría esencial y problemas resueltos
+%  Estructura: cada bloque de teoría (apuntes de teoría, §V.1–V.6) va seguido de
+%  los problemas de la relación que la usan, resueltos paso a paso.
+% =============================================================================
+\thispagestyle{plain}
+\newcommand{\estrategia}[1]{\begin{consejo}[Estrategia]#1\end{consejo}}
+\newcommand{\comprueba}{\paso{Comprobación}}
+\providecommand{\Wext}{W_{\mathrm{ext}}}
+\providecommand{\Wmec}{W_{\mathrm{mec}}}
+\providecommand{\Wbat}{W_{\mathrm{bat}}}
+\providecommand{\Uint}{U_{\mathrm{int}}}
+\providecommand{\vFe}{\vF_e}
+
+\begin{center}
+  {\small\color{tenue}\espaciado{Electromagnetismo I}\quad$\cdot$\quad\espaciado{Tema 5}}\\[1.0em]
+  {\fuentetitulo\fontsize{22}{26}\selectfont Energía y fuerzas}\\[0.5em]
+  {\large Teoría esencial y problemas resueltos}\\[0.8em]
+  {\color{acentoA}\rule{2.6cm}{0.6pt}}\\[0.8em]
+  \begin{minipage}{0.86\textwidth}\centering\small\itshape
+  Cada bloque de teoría va seguido de los problemas que la aplican, resueltos paso a paso
+  \end{minipage}
+\end{center}
+
+\begin{consejo}[Cómo usar este documento]
+Lee el recuadro de teoría de cada bloque y resuelve a continuación sus problemas. Cada problema empieza con una estrategia
+breve; los pasos de la resolución siguen ese mismo orden. Las explicaciones son breves: el peso está en el desarrollo simbólico.
+Convenios: $\phi(\infty)=0$; $k=1/4\pi\eo$; $U_e$ es la energía electrostática; $F_\xi>0$ significa que la fuerza tiende a aumentar
+la coordenada $\xi$.
+\end{consejo}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bloque de teoría & Herramienta central & Problemas\\
+\midrule
+\ref{sec:t5b1}. Energía en el vacío & $\frac12\int\rho\phi\,\dd V=\frac{\eo}{2}\int E^2\dd V$ & 5.1(a), 5.2\\
+\ref{sec:t5b2}. Sistemas de conductores & $U_e=\frac12\sum Q_i\phi_i$, \ $\frac12CV^2$ & 5.3\\
+\ref{sec:t5b3}. Fuerzas sobre conductores & $\vFe=-\grad U_e|_Q=+\grad U_e|_\phi$ & 5.4, 5.5, 5.9\\
+\ref{sec:t5b4}. Fuerzas en un campo dado & $\vF=\int\vE_{\mathrm{ext}}\dd q$, \ $\vF=(\vp\cdot\grad)\vE$ & 5.7, 5.8\\
+\ref{sec:t5b5}. Energía con dieléctricos & $\frac12\int\vE\cdot\vD\,\dd V$, \ $F_\xi=\frac12V^2\,\dd C/\dd\xi$ & 5.1(b), 5.6, 5.10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\small\tableofcontents}
+\newpage
+
+\input{problemas5/b1-vacio}
+\input{problemas5/b2-conductores}
+\input{problemas5/b3-trabajos}
+\input{problemas5/b4-campo}
+\input{problemas5/b5-dielectricos}
+\input{problemas5/resumen}

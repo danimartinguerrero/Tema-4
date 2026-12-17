@@ -1,0 +1,180 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Fuerzas sobre conductores: trabajos virtuales}\label{sec:t5b3}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{teorema}[Earnshaw]\label{teo:earnshaw}
+Una carga no puede estar en equilibrio estable bajo la acción exclusiva de fuerzas electrostáticas.
+\end{teorema}
+
+\begin{proof}
+Un equilibrio estable de $q>0$ exigiría un mínimo estricto de $q\phi$, es decir, $\partial^2_x\phi$, $\partial^2_y\phi$, $\partial^2_z\phi>0$. Pero donde no hay carga,
+$\lap\phi=\partial^2_x\phi+\partial^2_y\phi+\partial^2_z\phi=0$: las tres no pueden ser positivas (\cref{fig:earnshaw}). Para $q<0$, igual con los máximos.
+\end{proof}
+
+\input{figuras5/f-earnshaw}
+
+Por tanto, sobre un conductor en reposo actúa, además de la fuerza electrostática, una fuerza mecánica que la equilibra. Imaginamos un desplazamiento
+virtual $\dl$ (o un giro $\dd\theta$) del conductor, lento y reversible, y hacemos el balance de energía, con $\dd\Wmec=\vFe\cdot\dl$ (\cref{fig:desplazamiento}).
+
+\input{figuras5/f-desplazamiento}
+
+\begin{teorema}[Fuerza a carga constante: sistema aislado]\label{teo:t5-Q}
+Si las cargas $Q_i$ no cambian, $\dd\Wmec+\dd U_e=0$ y
+\begin{equation}\label{eq:t5-Q}
+  \boxed{\;\vFe=-\grad U_e\big|_{Q}\;},\qquad \tau_\theta=-\frac{\partial U_e}{\partial\theta}\bigg|_{Q},\qquad
+  F_\xi=-\frac12\sum_{i,j}Q_iQ_j\,\frac{\partial p_{ij}}{\partial\xi}.
+\end{equation}
+\end{teorema}
+
+\begin{teorema}[Fuerza a potencial constante: baterías]\label{teo:t5-phi}
+Si cada conductor está unido a una batería que fija $\phi_i$,
+\begin{equation}\label{eq:t5-phi}
+  \boxed{\;\vFe=+\grad U_e\big|_{\phi}\;},\qquad \tau_\theta=+\frac{\partial U_e}{\partial\theta}\bigg|_{\phi}.
+\end{equation}
+\end{teorema}
+
+\begin{proof}
+Las baterías aportan $\dd Q_i$ desde potencial nulo hasta $\phi_i$: $\dd\Wbat=\sum_i\phi_i\,\dd Q_i$. Con los $\phi_i$ fijos,
+$\dd U_e=\dd\big(\frac12\sum\phi_iQ_i\big)=\frac12\sum_i\phi_i\,\dd Q_i=\frac12\dd\Wbat$. El balance da
+\[
+  \dd\Wmec=\dd\Wbat-\dd U_e=\sum_i\phi_i\,\dd Q_i-\frac12\sum_i\phi_i\,\dd Q_i=\frac12\sum_i\phi_i\,\dd Q_i=+\dd U_e\big|_\phi .\qedhere
+\]
+\end{proof}
+
+\begin{observacion}[El signo no depende del proceso]\label{obs:t5-signo}
+A potencial constante, la batería aporta $\dd\Wbat=2\,\dd U_e$: la mitad se almacena y la otra mitad es trabajo mecánico. Por eso el signo cambia. Pero la
+fuerza depende solo de la configuración: en un mismo estado, $-\partial_\xi U_e|_Q=+\partial_\xi U_e|_\phi$.
+\end{observacion}
+
+\begin{corolario}[Condensador con una parte móvil]\label{cor:fuerza-condensador}
+Si la capacidad depende de una coordenada $\xi$,
+\begin{equation}\label{eq:t5-fuerzaC}
+  \boxed{\;F_\xi=-\frac{\partial}{\partial\xi}\Big(\frac{Q^2}{2C}\Big)_Q=\frac{Q^2}{2C^2}\frac{\dd C}{\dd\xi}
+  =+\frac{\partial}{\partial\xi}\Big(\frac12CV^2\Big)_V=\frac12\,V^2\,\frac{\dd C}{\dd\xi}\;},
+\end{equation}
+que coinciden porque $Q=CV$. El sistema tiende a aumentar su capacidad.
+\end{corolario}
+
+\begin{metodo}{Receta: fuerza por trabajos virtuales}
+\begin{pasos}
+  \item Elegir la coordenada $\xi$ del movimiento posible (distancia, longitud introducida, ángulo).
+  \item Escribir $U_e(\xi)$: $Q^2/2C(\xi)$ o $\frac12C(\xi)V^2$; en general $\frac{\eo}{2}\int E^2\dd V$.
+  \item Derivar: $-\partial_\xi U_e$ a carga constante; $+\partial_\xi U_e$ a potencial constante.
+  \item Interpretar el signo: $F_\xi>0$ tiende a aumentar $\xi$. Comprobar que $C$ aumenta en ese sentido.
+\end{pasos}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.4. Fuerza entre las placas de un condensador}
+\setcounter{problema}{3}
+\begin{problema}[Fuerza entre placas]\label{prob:fuerza-placas}
+Calcula las fuerzas de atracción entre las placas de un condensador plano.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Coordenada: la separación $x$; $C(x)=\eo S/x$.
+  \item Calcular a carga constante y a potencial constante, y comprobar que coinciden en $x=d$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{A carga constante} $U_e=\dfrac{Q^2}{2C}=\dfrac{Q^2x}{2\eo S}$, de modo que
+\[
+  F_x=-\frac{\partial U_e}{\partial x}\bigg|_Q=-\frac{Q^2}{2\eo S}.
+\]
+\paso{A potencial constante} $U_e=\frac12CV^2=\dfrac{\eo SV^2}{2x}$, de modo que
+\[
+  F_x=+\frac{\partial U_e}{\partial x}\bigg|_V=\frac{\eo SV^2}{2}\Big(-\frac{1}{x^2}\Big)=-\frac{\eo SV^2}{2x^2}=-\frac{CV^2}{2x}.
+\]
+\paso{Coincidencia} En $x=d$, con $Q=CV$ y $C=\eo S/d$:
+\[
+  \frac{Q^2}{2\eo S}=\frac{C^2V^2}{2\eo S}=\frac{CV^2}{2}\cdot\frac{C}{\eo S}=\frac{CV^2}{2d}.
+\]
+\begin{equation}\label{eq:t5p-54}
+  \recuadro{F_x=-\frac{Q^2}{2\eo S}=-\frac{CV^2}{2d}=-\frac{\sigma^2}{2\eo}\,S\qquad(\text{atractiva}).}
+\end{equation}
+\comprueba Cálculo directo: la placa $+Q$ está en el campo de la otra, $\sigma/2\eo$ (no en el total $\sigma/\eo$, que incluye el suyo), y
+$F=Q\,\dfrac{\sigma}{2\eo}=\dfrac{Q^2}{2\eo S}$. Es la presión electrostática $\sigma^2/2\eo$ del Tema~3 por el área.
+\end{resolucion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.5. Equilibrio de la placa central}
+\setcounter{problema}{4}
+\begin{problema}[Tres placas a potenciales fijos]\label{prob:tres-placas}
+Tres placas metálicas paralelas de área $S$ están conectadas a potenciales $\phi_1$, $\phi_2$ y $\phi_3$ tales que $\phi_2>\phi_1,\phi_3$, como se indica en la
+\cref{fig:p55}. Calcula la posición de equilibrio de la placa central.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Baterías: trabajos virtuales a potencial constante con $x$, la distancia de la placa central a la placa 1.
+  \item Dos condensadores planos en serie geométrica: $U_e=\frac12C_1V_1^2+\frac12C_2V_2^2$.
+  \item Equilibrio: $F_x=0$. Estabilidad: signo de $\partial F_x/\partial x$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: energía en función de $x$} Con $C_1=\eo S/x$, $V_1=\phi_2-\phi_1$, $C_2=\eo S/(d-x)$, $V_2=\phi_2-\phi_3$,
+\[
+  U_e=\frac12C_1V_1^2+\frac12C_2V_2^2=\frac{\eo S}{2}\left[\frac{(\phi_2-\phi_1)^2}{x}+\frac{(\phi_2-\phi_3)^2}{d-x}\right].
+\]
+\paso{Paso 2: fuerza a potencial constante} Con $\dfrac{\dd}{\dd x}\dfrac{1}{d-x}=+\dfrac{1}{(d-x)^2}$,
+\[
+  F_x=+\frac{\partial U_e}{\partial x}\bigg|_\phi=\frac{\eo S}{2}\left[-\frac{(\phi_2-\phi_1)^2}{x^2}+\frac{(\phi_2-\phi_3)^2}{(d-x)^2}\right].
+\]
+El primer término tira hacia la placa 1 (reduce $x$) y el segundo hacia la 3: cada placa atrae a la central.
+\paso{Paso 3: equilibrio} $F_x=0$ y, como ambas diferencias son positivas, se toma la raíz positiva:
+\[
+  \frac{\phi_2-\phi_1}{x}=\frac{\phi_2-\phi_3}{d-x}\ \Longrightarrow\ (\phi_2-\phi_1)(d-x)=(\phi_2-\phi_3)\,x\ \Longrightarrow\
+  x\,(2\phi_2-\phi_1-\phi_3)=d\,(\phi_2-\phi_1),
+\]
+\begin{equation}\label{eq:t5p-55}
+  \recuadro{x_{\mathrm{eq}}=\frac{d\,(\phi_2-\phi_1)}{2\phi_2-\phi_1-\phi_3}.}
+\end{equation}
+La condición dice que el campo es el mismo a ambos lados: $E_1=E_2$.
+\paso{Paso 4: estabilidad}
+\[
+  \frac{\partial F_x}{\partial x}=\eo S\left[\frac{(\phi_2-\phi_1)^2}{x^3}+\frac{(\phi_2-\phi_3)^2}{(d-x)^3}\right]>0 :
+\]
+un desplazamiento produce una fuerza en su mismo sentido. El equilibrio es \emph{inestable}, como exige Earnshaw: $U_{\mathrm{mec}}=-U_e$ tiene un máximo
+en $x_{\mathrm{eq}}$ (\cref{fig:p55}).
+\comprueba Si $\phi_1=\phi_3$, $x_{\mathrm{eq}}=\dfrac{d(\phi_2-\phi_1)}{2(\phi_2-\phi_1)}=\dfrac d2$, como exige la simetría.
+\end{resolucion}
+
+\input{figuras5/f-p55}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.9. Condensador cilíndrico con el cilindro interior móvil}
+\setcounter{problema}{8}
+\begin{problema}[Condensador coaxial]\label{prob:coaxial}
+En un condensador cilíndrico como el de la \cref{fig:p58-p59}\,(b) se conectan las armaduras a una diferencia de potencial $V_0$. Despreciando el efecto de bordes,
+calcula la fuerza que experimenta el cilindro de menor radio.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Batería: $F_x=\frac12V_0^2\,\dd C/\dd x$, con $x$ la longitud introducida.
+  \item Basta $C(x)$: la parte solapada es un condensador cilíndrico; el resto no depende de $x$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: capacidad del tramo solapado} Gauss en un cilindro coaxial de radio $r$ ($R_2<r<R_1$) y longitud $x$, con carga $Q$ en el interior:
+\[
+  E\,2\pi rx=\frac{Q}{\eo}\ \Rightarrow\ E=\frac{Q}{2\pi\eo xr},\qquad
+  V_0=\int_{R_2}^{R_1}E\,\dd r=\frac{Q}{2\pi\eo x}\ln\frac{R_1}{R_2}\ \Rightarrow\ C_{\mathrm{sol}}=\frac{2\pi\eo\,x}{\ln(R_1/R_2)}.
+\]
+\paso{Paso 2: capacidad total} Despreciando los bordes, el resto del sistema aporta una capacidad $C_0$ independiente de $x$:
+\[
+  C(x)=\frac{2\pi\eo\,x}{\ln(R_1/R_2)}+C_0,\qquad \frac{\dd C}{\dd x}=\frac{2\pi\eo}{\ln(R_1/R_2)}.
+\]
+\paso{Paso 3: fuerza}
+\begin{equation}\label{eq:t5p-59}
+  \recuadro{F_x=\frac12V_0^2\,\frac{\dd C}{\dd x}=\frac{\pi\eo V_0^2}{\ln(R_1/R_2)}\qquad(\text{hacia dentro}).}
+\end{equation}
+\comprueba $F_x>0$: tiende a aumentar $x$, es decir, a introducir el cilindro, aumentando $C$. No depende de $x$: al avanzar solo se añade un tramo idéntico de
+condensador, y los bordes no cambian. Dimensiones: $\eo V^2$ es $\si{F\,m^{-1}\,V^2}=\si{J/m}=\si{N}$.
+\end{resolucion}
+
+\input{figuras5/f-p58-p59}

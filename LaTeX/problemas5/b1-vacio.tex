@@ -1,0 +1,174 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Energía de una distribución de carga en el vacío}\label{sec:t5b1}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{definicion}[Energía electrostática]\label{def:t5-energia}
+La energía electrostática $U_e$ de un sistema de cargas es el trabajo reversible (sin variar la energía cinética) que debe realizar un
+agente externo para formarlo, trayendo las cargas desde el infinito, donde $\phi=0$. Al llevar una carga $q$ de $A$ a $B$ contra el campo,
+$\vF_{\mathrm{ext}}=-q\vE=q\grad\phi$ y
+\begin{equation}\label{eq:t5-trabajo}
+  \Wext=\int_A^B q\grad\phi\cdot\dl=q\big[\phi(B)-\phi(A)\big],\qquad \Wext=-W_{\mathrm{campo}} .
+\end{equation}
+\end{definicion}
+
+\begin{proposicion}[Cargas puntuales]\label{prop:t5-puntuales}
+Sea $\phi^{(i)}(\vr)=\dfrac{q_i}{4\pi\eo\abs{\vr-\vr_i}}$ el potencial creado \emph{por} la carga $i$. Trayendo las cargas una a una,
+$W_j=q_j\sum_{i<j}\phi^{(i)}(\vr_j)$, y sumando,
+\begin{equation}\label{eq:t5-puntuales}
+  \boxed{\;U_e=\sum_{j=2}^N\sum_{i=1}^{j-1}\frac{q_iq_j}{4\pi\eo r_{ij}}=\frac12\sum_{i\neq j}\frac{q_iq_j}{4\pi\eo r_{ij}}=\frac12\sum_{i=1}^Nq_i\,\phi_i\;},
+  \qquad \phi_i\defeq\sum_{j\neq i}\phi^{(j)}(\vr_i).
+\end{equation}
+$\phi_i$ es el potencial \emph{en} $\vr_i$ debido a las \emph{demás} cargas. El factor $\frac12$ corrige que cada pareja aparezca dos veces en la suma
+sin restricciones. Es energía de \emph{interacción}: no incluye la formación de cada carga, y puede ser negativa.
+\end{proposicion}
+
+\begin{proposicion}[Distribuciones continuas]\label{prop:t5-continua}
+Para una distribución de volumen $\rho$ y de superficie $\sigma$, con $\phi$ el potencial \emph{total} (incluido el del propio elemento),
+\begin{equation}\label{eq:t5-continua}
+  \boxed{\;U_e=\frac12\int_V\rho\,\phi\,\dd V+\frac12\int_S\sigma\,\phi\,\dd S\;}.
+\end{equation}
+Es energía \emph{total}: se parte de una nube infinitamente diluida ($\rho=0$) y se forma la distribución.
+\end{proposicion}
+
+\begin{teorema}[Energía en función del campo]\label{teo:t5-campo}
+Para cargas localizadas en el vacío,
+\begin{equation}\label{eq:t5-campo}
+  \boxed{\;U_e=\frac{\eo}{2}\int_{\mathbb R^3}E^2\,\dd V\;},\qquad u_e\defeq\frac{\eo}{2}E^2\quad[\si{J/m^3}],\qquad U_e\geq0 .
+\end{equation}
+\end{teorema}
+
+\begin{proof}
+Con $\rho=\eo\divg\vE$ y la identidad $\phi\,\divg\vE=\divg(\phi\vE)-\grad\phi\cdot\vE=\divg(\phi\vE)+E^2$,
+\[
+  U_e=\frac{\eo}{2}\int_{B_R}\phi\,\divg\vE\,\dd V=\frac{\eo}{2}\oiint_{S_R}\phi\,\vE\cdot\dS+\frac{\eo}{2}\int_{B_R}E^2\,\dd V ,
+\]
+por el teorema de la divergencia en una bola $B_R$ que contiene la carga. Como $\phi=\mathcal O(1/R)$, $E=\mathcal O(1/R^2)$ y el área es $4\pi R^2$, el término de
+superficie es $\mathcal O(1/R)\to0$ al hacer $R\to\infty$.
+\end{proof}
+
+\begin{proposicion}[La energía no es aditiva]\label{prop:t5-cruzado}
+Si $\vE=\vE_1+\vE_2$,
+\begin{equation}\label{eq:t5-cruzado}
+  U_e=U_1+U_2+\underbrace{\eo\int_{\mathbb R^3}\vE_1\cdot\vE_2\,\dd V}_{\Uint=\int\rho_2\phi_1\,\dd V}\neq U_1+U_2 .
+\end{equation}
+\end{proposicion}
+
+\begin{ejemplo}[Dos cargas puntuales]\label{ej:termino-cruzado}
+Para $q_1$ y $q_2$ separadas $d$, $U_1$ y $U_2$ son infinitas (energías propias de cargas puntuales), pero el término cruzado es finito:
+$\Uint=q_2\phi_1(\vr_2)=q_1q_2/(4\pi\eo d)$, la energía de interacción de \eqref{eq:t5-puntuales} (\cref{fig:superposicion}).
+\end{ejemplo}
+
+\input{figuras5/f-superposicion}
+
+\begin{metodo}{Herramientas de cálculo}
+\begin{pasos}
+  \item \emph{Qué fórmula usar.} $\frac12\int\rho\phi\,\dd V$ se integra solo donde hay carga, pero exige $\phi$; $\frac{\eo}{2}\int E^2\dd V$ se integra donde hay
+        campo (todo el espacio), pero solo exige $\vE$, que con simetría sale de Gauss. Para la energía de una \emph{región}, solo sirve $u_e$.
+  \item \emph{Elementos de volumen.} Esférica: $\dd V=4\pi r^2\dd r$ si el integrando solo depende de $r$; en general, $r^2\sen\theta\,\dd r\,\dd\theta\,\dd\varphi$.
+        Cilíndrica: $2\pi r\ell\,\dd r$. Plana: $S\,\dd z$.
+  \item \emph{Potencial por tramos.} $\phi(r)=-\int_\infty^r E\,\dd r'$, partiendo la integral en cada cambio de expresión del campo.
+\end{pasos}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.1(a). Esfera uniformemente cargada en el vacío}
+\setcounter{problema}{0}
+\begin{problema}[Esfera uniformemente cargada]\label{prob:esfera-cargada}
+Calcula la energía electrostática asociada a una distribución uniforme de carga $Q$ en una esfera de radio $a$ cuando (a) tanto la esfera
+como el resto del espacio son el vacío.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Simetría esférica: $\vE=E(r)\,\uv r$ con Gauss, dentro y fuera.
+  \item Método 1: $\phi(r)$ por tramos e integrar $\frac12\int\rho\phi\,\dd V$ en $r<a$.
+  \item Método 2: integrar $\frac{\eo}{2}E^2$ en todo el espacio. Ambos deben coincidir.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: campo} Con $\rho=\dfrac{Q}{\frac43\pi a^3}=\dfrac{3Q}{4\pi a^3}$, la carga encerrada por la esfera gaussiana de radio $r$ es $Q(r/a)^3$ si $r<a$ y $Q$ si
+$r>a$. Como $E\,4\pi r^2=Q_{\mathrm{enc}}/\eo$,
+\[
+  E(r)=\frac{Q\,r}{4\pi\eo a^3}\quad(r<a),\qquad E(r)=\frac{Q}{4\pi\eo r^2}\quad(r>a).
+\]
+\paso{Paso 2: potencial} Fuera, $\phi=\dfrac{Q}{4\pi\eo r}$. Dentro, partiendo la integral en $r=a$,
+\[
+  \begin{aligned}
+  \phi(r)&=-\int_\infty^a\frac{Q}{4\pi\eo r'^2}\,\dd r'-\int_a^r\frac{Q\,r'}{4\pi\eo a^3}\,\dd r'
+          =\frac{Q}{4\pi\eo a}-\frac{Q}{4\pi\eo a^3}\,\frac{r^2-a^2}{2}\\
+         &=\frac{Q}{8\pi\eo a^3}\big(2a^2+a^2-r^2\big)=\frac{Q}{8\pi\eo a^3}\big(3a^2-r^2\big).
+  \end{aligned}
+\]
+\paso{Método 1: $\frac12\int\rho\phi\,\dd V$} Solo donde hay carga ($r<a$), con $\dd V=4\pi r^2\dd r$:
+\[
+  \begin{aligned}
+  U_e&=\frac12\int_0^a\frac{3Q}{4\pi a^3}\cdot\frac{Q}{8\pi\eo a^3}\big(3a^2-r^2\big)\,4\pi r^2\,\dd r
+     =\frac{3Q^2}{16\pi\eo a^6}\int_0^a\big(3a^2r^2-r^4\big)\,\dd r\\
+     &=\frac{3Q^2}{16\pi\eo a^6}\Big(a^5-\frac{a^5}{5}\Big)=\frac{3Q^2}{16\pi\eo a^6}\cdot\frac{4a^5}{5}=\frac{3Q^2}{20\pi\eo a}.
+  \end{aligned}
+\]
+\paso{Método 2: $\frac{\eo}{2}\int E^2\dd V$} En todo el espacio, dentro y fuera:
+\[
+  \begin{aligned}
+  U_{\mathrm{dentro}}&=\frac{\eo}{2}\int_0^a\Big(\frac{Q\,r}{4\pi\eo a^3}\Big)^24\pi r^2\,\dd r=\frac{Q^2}{8\pi\eo a^6}\int_0^ar^4\,\dd r=\frac{Q^2}{8\pi\eo a}\cdot\frac15,\\
+  U_{\mathrm{fuera}}&=\frac{\eo}{2}\int_a^\infty\Big(\frac{Q}{4\pi\eo r^2}\Big)^24\pi r^2\,\dd r=\frac{Q^2}{8\pi\eo}\int_a^\infty\frac{\dd r}{r^2}=\frac{Q^2}{8\pi\eo a}.
+  \end{aligned}
+\]
+Sumando, $U_e=\dfrac{Q^2}{8\pi\eo a}\Big(\dfrac15+1\Big)=\dfrac{Q^2}{8\pi\eo a}\cdot\dfrac65$:
+\begin{equation}\label{eq:t5p-51a}
+  \recuadro{U_e=\frac{3Q^2}{20\pi\eo a}=\frac35\,\frac{Q^2}{4\pi\eo a}.}
+\end{equation}
+\comprueba Los dos métodos coinciden. El reparto es $\frac16$ dentro y $\frac56$ fuera (\cref{fig:p51}). Comparada con una corteza de igual carga y radio,
+$Q^2/8\pi\eo a$, la esfera maciza almacena $\frac65$ veces más: tiene además campo interior.
+\end{resolucion}
+
+\input{figuras5/f-p51}
+
+\begin{trampa}[Trampa habitual]
+Con $\frac12\int\rho\phi$ se integra solo en $r<a$, pero con el potencial \emph{total} (no solo $Q/4\pi\eo a$). Con $\frac{\eo}{2}\int E^2$ hay que integrar
+también fuera, donde no hay carga pero sí campo: olvidarlo da solo $\frac16$ de la energía.
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.2. Energía del campo de un dipolo fuera de una esfera}
+\setcounter{problema}{1}
+\begin{problema}[Dipolo en el centro de una esfera]\label{prob:dipolo}
+Calcula la energía electrostática almacenada en la región exterior a una esfera de radio $a$ en cuyo centro hay un dipolo de momento $\vp$.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Se pide la energía de una \emph{región}: solo tiene sentido con la densidad $u_e=\frac{\eo}{2}E^2$.
+  \item El campo del dipolo depende de $\theta$: integrar con $\dd V=r^2\sen\theta\,\dd r\,\dd\theta\,\dd\varphi$ y el cambio $u=\cos\theta$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: campo y $E^2$} Con $\vp=p\,\uv z$,
+\[
+  \begin{aligned}
+  \vE&=\frac{p}{4\pi\eo r^3}\big(2\cos\theta\,\uv r+\sen\theta\,\uv\theta\big),\\
+  E^2&=\Big(\frac{p}{4\pi\eo}\Big)^2\frac{4\cos^2\theta+\sen^2\theta}{r^6}=\Big(\frac{p}{4\pi\eo}\Big)^2\frac{3\cos^2\theta+1}{r^6}.
+  \end{aligned}
+\]
+\paso{Paso 2: integral en $r>a$} Las tres integrales se separan:
+\[
+  U_e=\frac{\eo}{2}\Big(\frac{p}{4\pi\eo}\Big)^2\underbrace{\int_0^{2\pi}\dd\varphi}_{2\pi}\ \underbrace{\int_0^{\pi}\big(3\cos^2\theta+1\big)\sen\theta\,\dd\theta}_{I_\theta}\
+  \underbrace{\int_a^\infty\frac{r^2}{r^6}\,\dd r}_{I_r}.
+\]
+\paso{Paso 3: las integrales} Con $u=\cos\theta$, $\dd u=-\sen\theta\,\dd\theta$ (el signo se absorbe invirtiendo los límites):
+\[
+  I_\theta=\int_{-1}^{1}\big(3u^2+1\big)\dd u=\Big[u^3+u\Big]_{-1}^{1}=2-(-2)=4,\qquad
+  I_r=\int_a^\infty r^{-4}\,\dd r=\Big[-\frac{1}{3r^3}\Big]_a^\infty=\frac{1}{3a^3}.
+\]
+\paso{Paso 4: resultado}
+\begin{equation}\label{eq:t5p-52}
+  \recuadro{U_e(r>a)=\frac{p^2}{32\pi^2\eo}\cdot2\pi\cdot4\cdot\frac{1}{3a^3}=\frac{p^2}{12\pi\eo a^3}.}
+\end{equation}
+\comprueba Dimensiones: $p^2/(\eo a^3)$ es $(\si{C\,m})^2/(\si{C^2N^{-1}m^{-2}}\cdot\si{m^3})=\si{N\,m}$, una energía. Si $a\to0$, $U_e\to\infty$: la energía propia de un
+dipolo puntual es infinita, como la de una carga puntual.
+\end{resolucion}
+
+\input{figuras5/f-p52}

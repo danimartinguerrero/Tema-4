@@ -1,0 +1,80 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Energía de un sistema de conductores}\label{sec:t5b2}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{proposicion}[Energía de un sistema de conductores]\label{prop:t5-conductores}
+Para $N$ conductores con cargas $Q_i$ y potenciales $\phi_i$,
+\begin{equation}\label{eq:t5-conductores}
+  \boxed{\;U_e=\frac12\sum_{i=1}^NQ_i\,\phi_i=\frac12\sum_{i,j=1}^Np_{ij}\,Q_iQ_j=\frac12\sum_{i,j=1}^Nc_{ij}\,\phi_i\phi_j\;}.
+\end{equation}
+\end{proposicion}
+
+\begin{proof}
+La carga está en las superficies $S_i$, y en cada una $\phi=\phi_i$ es constante, así que sale de la integral de \eqref{eq:t5-continua}:
+\[
+  U_e=\frac12\sum_i\oiint_{S_i}\sigma_i\,\phi\,\dd S=\frac12\sum_i\phi_i\oiint_{S_i}\sigma_i\,\dd S=\frac12\sum_i\phi_iQ_i .
+\]
+Las otras formas se obtienen con $\phi_i=\sum_jp_{ij}Q_j$ o $Q_i=\sum_jc_{ij}\phi_j$ (Tema~3).
+\end{proof}
+
+\begin{observacion}[Total, no de interacción]\label{obs:t5-total}
+Aunque se parece a \eqref{eq:t5-puntuales}, aquí $\phi_i$ es el potencial del conductor $i$ creado por \emph{todas} las cargas, \emph{incluida la suya}. Es energía
+total y, por \eqref{eq:t5-campo}, $U_e\geq0$.
+\end{observacion}
+
+\begin{corolario}[Condensador]\label{cor:t5-condensador}
+Con cargas $\pm Q$, $V=\phi_1-\phi_2$ y $C=Q/V$:
+\begin{equation}\label{eq:t5-condensador}
+  \boxed{\;U_e=\tfrac12\big[Q\phi_1+(-Q)\phi_2\big]=\frac12\,QV=\frac12\,CV^2=\frac{Q^2}{2C}\;}.
+\end{equation}
+\end{corolario}
+
+\begin{metodo}{Herramienta: conductores lejanos (Tema~3)}
+Si los conductores son esferas de radios $R_i$ separadas distancias $d_{ij}\gg R_i$, cada una ve a las demás como cargas puntuales y su carga sigue
+repartida casi uniformemente:
+\[
+  p_{ii}\simeq\frac{k}{R_i},\qquad p_{ij}\simeq\frac{k}{d_{ij}}\quad(i\neq j),\qquad k=\frac{1}{4\pi\eo}.
+\]
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 5.3. Dos esferas conductoras lejanas}
+\setcounter{problema}{2}
+\begin{problema}[Dos esferas con cargas opuestas]\label{prob:dos-esferas}
+Sean dos esferas conductoras de radios $a$ y $b$ separadas una distancia $d$ ($a,b\ll d$) y con cargas $+Q$ y $-Q$, respectivamente. Calcula la energía del
+sistema.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Sistema de conductores: $U_e=\frac12\sum Q_i\phi_i$ con el potencial total de cada esfera.
+  \item Como $d\gg a,b$: potencial propio $kQ_i/R_i$ más el de la otra esfera vista como puntual, $kQ_j/d$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: potenciales} Con $Q_1=Q$ (radio $a$) y $Q_2=-Q$ (radio $b$),
+\[
+  \phi_1=p_{11}Q_1+p_{12}Q_2=k\Big(\frac Qa-\frac Qd\Big),\qquad
+  \phi_2=p_{21}Q_1+p_{22}Q_2=k\Big(\frac Qd-\frac Qb\Big).
+\]
+\paso{Paso 2: energía}
+\[
+  U_e=\frac12\big(Q_1\phi_1+Q_2\phi_2\big)=\frac12\,Q\,(\phi_1-\phi_2)
+     =\frac12\,kQ^2\Big[\Big(\frac1a-\frac1d\Big)-\Big(\frac1d-\frac1b\Big)\Big]=\frac12\,kQ^2\Big(\frac1a+\frac1b-\frac2d\Big).
+\]
+Con $\dfrac1a+\dfrac1b=\dfrac{a+b}{ab}$:
+\begin{equation}\label{eq:t5p-53}
+  \recuadro{U_e=\frac{Q^2}{8\pi\eo}\Big(\frac{a+b}{ab}-\frac2d\Big).}
+\end{equation}
+\paso{Paso 3: lectura} Separando los términos,
+\[
+  U_e=\underbrace{\frac{Q^2}{8\pi\eo a}}_{\text{esfera }a}+\underbrace{\frac{Q^2}{8\pi\eo b}}_{\text{esfera }b}\ \underbrace{-\ \frac{Q^2}{4\pi\eo d}}_{\text{interacción}} .
+\]
+Las dos primeras son las energías de formación de cada esfera aislada ($Q^2/2C$ con $C=4\pi\eo R$); la última, la de dos cargas puntuales opuestas.
+\comprueba Es un condensador de capacidad $C=Q/(\phi_1-\phi_2)=\Big[k\Big(\dfrac1a+\dfrac1b-\dfrac2d\Big)\Big]^{-1}$, y $U_e=\dfrac{Q^2}{2C}$ da lo mismo. Como $d\gg a,b$, $U_e>0$.
+\end{resolucion}
+
+\input{figuras5/f-p53-p54}
