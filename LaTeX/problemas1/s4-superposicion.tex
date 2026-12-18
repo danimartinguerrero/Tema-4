@@ -1,0 +1,41 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Método V: superposición y complemento}\label{sec:t1-superposicion}
+% =============================================================================
+
+\begin{metodo}{Receta}
+\begin{enumerate}[label=\arabic*)]
+  \item Descomponer la distribución en piezas de campo conocido: cargas puntuales, anillos, planos, cáscaras, esferas.
+  \item Escribir cada campo en el \emph{mismo} sistema de referencia, con su signo en cada región.
+  \item Sumar vectorialmente (campos) o algebraicamente (potenciales). Un continuo de piezas es una integral: el disco es una suma de anillos
+        (\cref{prob:t1-corona}).
+  \item \textbf{Complemento}: distribución con hueco $=$ distribución llena $+$ hueco con la carga opuesta.
+\end{enumerate}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Tres planos ortogonales}
+\begin{problema}[Hoja, 1.11]\label{prob:t1-planos}
+Los planos $x=0$, $y=0$ y $z=0$ tienen densidades superficiales uniformes $\sigma_a$, $\sigma_b$ y $\sigma_c$. Calcula el campo en todo el espacio.
+\end{problema}
+
+\begin{resolucion}
+\paso{Paso 1: pieza conocida} Un plano infinito con $\sigma$ y normal $\nn$ crea $\dfrac{\sigma}{2\eo}\,\sgn(\vr\cdot\nn)\,\nn$: uniforme a cada lado y alejándose
+del plano si $\sigma>0$.
+\paso{Paso 2: suma}
+\[
+  \recuadro{\vE=\frac{1}{2\eo}\Big(\sigma_a\,\sgn(x)\,\uv x+\sigma_b\,\sgn(y)\,\uv y+\sigma_c\,\sgn(z)\,\uv z\Big).}
+\]
+Es uniforme en cada uno de los ocho octantes; si $\sigma_a=\sigma_b=\sigma_c=\sigma$, $|\vE|=\sqrt3\,\sigma/2\eo$.
+\comprueba Al cruzar $x=0$ solo salta $E_x$, en $\sigma_a/\eo$; las componentes tangentes $E_y$, $E_z$ son continuas, como exigen las condiciones de frontera.
+\end{resolucion}
+
+\begin{ejemplo}[Complemento: cavidad esférica en una esfera cargada]
+Una esfera de radio $a$ y densidad $\rho$ tiene un hueco esférico cuyo centro está en $\vec d$ respecto al de la esfera. Dentro de una esfera maciza,
+$\vE=\rho\,\vr/3\eo$ (\cref{prob:t1-esfera-gauss}). El hueco es la esfera llena más una esfera pequeña de densidad $-\rho$ centrada en $\vec d$:
+\[
+  \vE_{\mathrm{hueco}}=\frac{\rho\,\vr}{3\eo}-\frac{\rho\,(\vr-\vec d)}{3\eo}=\frac{\rho\,\vec d}{3\eo},
+\]
+uniforme y paralelo a la línea que une los centros. Es el mismo truco que comprueba la semicáscara (\cref{prob:t1-semicascara}).
+\end{ejemplo}

@@ -1,0 +1,105 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Método VI: forma diferencial y comprobaciones}\label{sec:t1-diferencial}
+% =============================================================================
+
+\begin{metodo}{Receta}
+\begin{itemize}
+  \item \textbf{Dado $\phi$}: $\vE=-\grad\phi$ y $\rho=-\eo\lap\phi$ (o $\rho=\eo\divg\vE$).
+  \item \textbf{Dado $\vE$}: es electrostático si y solo si $\rot\vE=\vcero$ (en una región simplemente conexa); entonces existe $\phi$ y $\rho=\eo\divg\vE$.
+  \item \textbf{Potencial a partir de $\vE$}: integrar una componente y ajustar la «constante» de las otras variables, o integrar por un camino de tramos
+        paralelos a los ejes.
+\end{itemize}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Del potencial al campo y a la carga}
+\begin{problema}[Parcial 2026, 1(b)]\label{prob:t1-potencial}
+En una región del espacio el potencial es $\phi(\vr)=A\,(x^2+xy-z^2)$. Calcula la densidad de carga y el campo eléctrico en dicha región.
+\end{problema}
+
+\begin{resolucion}
+\paso{Paso 1: campo}
+\[
+  \recuadro{\vE=-\grad\phi=-A\Big[(2x+y)\,\uv x+x\,\uv y-2z\,\uv z\Big].}
+\]
+\paso{Paso 2: carga}
+\[
+  \lap\phi=A\Big(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}\Big)(x^2+xy-z^2)=A\,(2+0-2)=0
+  \quad\Longrightarrow\quad \recuadro{\rho=-\eo\lap\phi=0.}
+\]
+No hay carga en esa región: el potencial cumple la ecuación de Laplace.
+\comprueba $\divg\vE=-A(2+0-2)=0$, coherente. Y $\rot\vE=\vcero$ automáticamente, porque $\vE$ es un gradiente.
+\end{resolucion}
+
+\begin{trampa}
+El signo de $\vE=-\grad\phi$, y confundir $\lap\phi$ con $\grad\phi$: la carga sale de las \emph{segundas} derivadas.
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{¿Es un campo electrostático?}
+\begin{problema}[Parcial 2025, 1(a)]\label{prob:t1-rotacional}
+¿Puede existir en una región un campo electrostático dado por $\vE(\vr)=k\big[y^2\,\uv x+(2xy+z^2)\,\uv y+2yz\,\uv z\big]$, con $k$ constante? En caso
+afirmativo, ¿hay carga en dicha región?
+\end{problema}
+
+\begin{resolucion}
+\paso{Paso 1: rotacional} Componente a componente,
+\[
+  \begin{aligned}
+  \rot\vE&=k\Big[\big(\partial_y(2yz)-\partial_z(2xy+z^2)\big)\uv x+\big(\partial_z(y^2)-\partial_x(2yz)\big)\uv y\\
+         &\qquad+\big(\partial_x(2xy+z^2)-\partial_y(y^2)\big)\uv z\Big]\\
+         &=k\big[(2z-2z)\,\uv x+0\,\uv y+(2y-2y)\,\uv z\big]=\vcero .
+  \end{aligned}
+\]
+Es irrotacional, luego \emph{sí} puede ser electrostático.
+\paso{Paso 2: potencial} De $-\partial_x\phi=ky^2$: $\phi=-kxy^2+f(y,z)$. De $-\partial_y\phi=k(2xy+z^2)$: $2kxy-\partial_yf=2kxy+kz^2$, luego
+$f=-kyz^2+g(z)$. De $-\partial_z\phi=2kyz$: $g'=0$. Así,
+\[
+  \recuadro{\phi=-k\,(xy^2+yz^2)+\cte}
+\]
+\paso{Paso 3: carga}
+\[
+  \divg\vE=k\big[\partial_x(y^2)+\partial_y(2xy+z^2)+\partial_z(2yz)\big]=k(0+2x+2y),
+\]
+\[
+  \recuadro{\rho=\eo\divg\vE=2\eo k\,(x+y)\neq0 .}
+\]
+\comprueba $-\grad\phi$ devuelve $\vE$, y $-\eo\lap\phi=-\eo(-k)(0+2x+2y)=2\eo k(x+y)$.
+\end{resolucion}
+
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Cuestiones de razonamiento}\label{sec:t1-cuestiones}
+% =============================================================================
+
+\NewDocumentCommand{\cuestion}{m}{\par\smallskip\noindent{\color{acentoA}\bfseries #1}\enspace\ignorespaces}
+
+Se responden con una ley (Gauss integral, $\oint\vE\cdot\dl=0$, Laplace) y, si es «falso», con un contraejemplo concreto.
+
+\cuestion{1. ¿Es el módulo del campo el mismo en todos los puntos de una equipotencial?} (Parcial 2026) \textbf{Falso.} El campo es normal a la equipotencial y
+$|\vE|=|\partial\phi/\partial n|\simeq\Delta\phi/\Delta n$: depende de lo cerca que esté la equipotencial vecina, y esa distancia varía de un punto a otro.
+Contraejemplo: con $+q$ en $z=d/2$ y $-q$ en $z=-d/2$, el plano $z=0$ es la equipotencial $\phi=0$, pero a distancia $s$ del eje
+$|\vE|=\dfrac{qd}{4\pi\eo\,(s^2+d^2/4)^{3/2}}$, que disminuye con $s$.
+
+\cuestion{2. ¿Es concebible una «pantalla opaca» al campo, detrás de la cual el campo sea nulo?} (Parcial 2025) \textbf{No.} Toma el circuito rectangular de la
+\cref{fig:t1-pantalla}: el lado superior pasa por encima de la pantalla, donde el campo es $\vE$, y el inferior la atraviesa, con la mitad delante y la
+mitad detrás, donde el campo sería nulo. Los lados verticales son perpendiculares a $\vE$. Entonces $\oint\vE\cdot\dl=EL-\tfrac12EL=\tfrac12EL\neq0$,
+en contra de que el campo electrostático es conservativo.
+
+\input{figuras1/f-pantalla}
+
+\cuestion{3. ¿Pueden cortarse dos líneas de campo?} \textbf{No}, salvo donde $\vE=\vcero$: en cada punto $\vE$ tiene una sola dirección, y la línea es tangente a ella.
+
+\cuestion{4. ¿Puede una línea de campo cerrarse sobre sí misma?} \textbf{No}: a lo largo de ella $\vE\cdot\dl=|\vE|\,\dd\ell>0$, y su circulación sería positiva.
+
+\cuestion{5. ¿Puede ser $\vE=\vcero$ donde $\phi\neq0$, o al revés?} \textbf{Sí, las dos cosas.} En el centro de una cáscara cargada, $\vE=\vcero$ y
+$\phi=Q/4\pi\eo a$. En el punto medio entre $+q$ y $-q$, $\phi=0$ y $\vE\neq\vcero$. El campo depende de cómo \emph{varía} $\phi$, no de su valor.
+
+\cuestion{6. ¿Puede $\phi$ tener un máximo o un mínimo en una región sin carga?} \textbf{No.} Allí $\lap\phi=0$, y $\phi$ en cada punto es la media de sus valores
+sobre cualquier esfera centrada en él: no puede ser mayor ni menor que todos ellos. Los extremos están en las cargas o en los bordes.
+
+\cuestion{7. ¿Dónde es discontinuo el campo?} Solo al atravesar una carga superficial: $E_n$ salta $\sigma/\eo$ y $\vE_t$ es continuo. Con carga de volumen
+(esfera, cilindro, lámina), $\vE$ es continuo. El potencial es siempre continuo.

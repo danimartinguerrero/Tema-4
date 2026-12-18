@@ -1,0 +1,168 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Método I: integración directa del campo}\label{sec:t1-campo}
+% =============================================================================
+
+\begin{metodo}{Receta}
+\begin{enumerate}[label=\arabic*)]
+  \item \textbf{Referencia}: origen en el centro de la distribución y eje $z$ sobre su eje de simetría.
+  \item \textbf{Vectores}: punto campo $\vr$ (fijo), punto fuente $\vr\,'$ (recorre la carga) con versores \emph{cartesianos}; $\vR=\vr-\vr\,'$, $R=|\vR|$.
+  \item \textbf{Elemento de carga} con su jacobiano y sus límites: $\lambda\,\dd x'$, $\sigma\,s'\dd s'\dd\varphi'$, $\sigma a^2\sen\theta'\dd\theta'\dd\varphi'$,
+        $\rho\,r'^2\sen\theta'\dd r'\dd\theta'\dd\varphi'$.
+  \item \textbf{Simetría}: las componentes con integrando impar, o con $\cos\varphi'$ o $\sen\varphi'$, se anulan:
+        $\int_0^{2\pi}\cos\varphi'\,\dd\varphi'=\int_0^{2\pi}\sen\varphi'\,\dd\varphi'=0$. Escríbelo.
+  \item \textbf{Integrar} la componente que queda y restituir el vector.
+  \item \textbf{Comprobar}: sentido, límite lejano (carga puntual), dimensiones, módulos ($\sqrt{z^2}=|z|$).
+\end{enumerate}
+\end{metodo}
+
+\begin{metodo}{Integrales que aparecen}
+\[
+  \begin{aligned}
+  &\int\frac{\dd x}{(x^2+c^2)^{3/2}}=\frac{x}{c^2\sqrt{x^2+c^2}}, &\qquad &\int\frac{x\,\dd x}{(x^2+c^2)^{3/2}}=-\frac{1}{\sqrt{x^2+c^2}},\\
+  &\int\frac{\dd x}{\sqrt{x^2+c^2}}=\ln\!\big(x+\sqrt{x^2+c^2}\big), &\qquad &\int\frac{x\,\dd x}{\sqrt{x^2+c^2}}=\sqrt{x^2+c^2}.
+  \end{aligned}
+\]
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Barra finita: campo en el eje perpendicular}
+\begin{problema}[Parcial 2026, 2]\label{prob:t1-barra}
+Una barra delgada de longitud $\ell$ con densidad de carga uniforme $\lambda$ está sobre el eje $x$, centrada en $x=0$. Calcula el campo eléctrico en los
+puntos del eje $z$. Muestra que tiende al de una carga puntual cuando $|z|\gg\ell$, tanto en módulo como en dirección.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Distribución finita y sin simetría esférica: integración directa.
+  \item La reflexión $x\to-x$ deja la barra igual y fija los puntos del eje $z$: $E_x=0$ en el eje.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: vectores y elemento de carga}
+\[
+  \vr=z\,\uv z,\qquad \vr\,'=x'\,\uv x,\qquad \vR=z\,\uv z-x'\,\uv x,\qquad R=\big(z^2+x'^2\big)^{1/2},
+\]
+\[
+  \dd q'=\lambda\,\dd x',\qquad x'\in\big[-\tfrac\ell2,\tfrac\ell2\big].
+\]
+\paso{Paso 2: integral y simetría}
+\[
+  \vE(z)=\frac{\lambda}{4\pi\eo}\int_{-\ell/2}^{\ell/2}\frac{z\,\uv z-x'\,\uv x}{\big(z^2+x'^2\big)^{3/2}}\,\dd x' .
+\]
+La componente $x$ tiene integrando impar en $x'$ sobre un intervalo simétrico: se anula. Cada elemento en $x'$ se compensa con el de $-x'$
+(\cref{fig:t1-barra}).
+\paso{Paso 3: componente $z$} Con la primera integral de la tabla ($c=z$):
+\[
+  E_z=\frac{\lambda z}{4\pi\eo}\left[\frac{x'}{z^2\sqrt{x'^2+z^2}}\right]_{-\ell/2}^{\ell/2}
+     =\frac{\lambda z}{4\pi\eo}\cdot\frac{1}{z^2}\cdot\frac{\ell}{\sqrt{z^2+\ell^2/4}} ,
+\]
+\begin{equation}\label{eq:t1-barra}
+  \recuadro{\vE(z)=\frac{\lambda\ell}{4\pi\eo}\,\frac{z}{z^2\sqrt{z^2+\ell^2/4}}\,\uv z=\frac{\lambda\ell}{4\pi\eo\,|z|\sqrt{z^2+\ell^2/4}}\,\sgn(z)\,\uv z .}
+\end{equation}
+\paso{Paso 4: límite lejano} Si $|z|\gg\ell$, $\sqrt{z^2+\ell^2/4}\to|z|$ y, con $Q=\lambda\ell$,
+\[
+  \vE\to\frac{Q}{4\pi\eo z^2}\,\sgn(z)\,\uv z=\frac{Q}{4\pi\eo r^2}\,\uv r ,
+\]
+porque en el eje $\uv r=+\uv z$ si $z>0$ y $\uv r=-\uv z$ si $z<0$: el campo de una carga puntual, en módulo y en dirección.
+\comprueba
+\begin{itemize}
+  \item \emph{Hilo infinito} ($\ell\to\infty$ con $z$ fijo): $\sqrt{z^2+\ell^2/4}\to\ell/2$ y $E_z\to\dfrac{\lambda}{2\pi\eo|z|}$, el resultado del problema 1.3.
+  \item \emph{Método II}: integrando el potencial y derivando, $-\dd\phi/\dd z$ reproduce \eqref{eq:t1-barra}:
+        \[
+          \phi(z)=\frac{\lambda}{4\pi\eo}\int_{-\ell/2}^{\ell/2}\frac{\dd x'}{\sqrt{x'^2+z^2}}=\frac{\lambda}{2\pi\eo}\ln\frac{\ell/2+\sqrt{z^2+\ell^2/4}}{|z|}.
+        \]
+\end{itemize}
+\end{resolucion}
+
+\input{figuras1/f-barra}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Semicáscara esférica: campo en el centro}
+\begin{problema}[Hoja, 1.12]\label{prob:t1-semicascara}
+Una semicáscara esférica de radio $a$, situada en $z<0$, tiene una carga $Q$ uniformemente distribuida. Calcula el campo en su centro.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Fuente en esféricas con $r'=a$ fijo; el punto campo es el origen, así que $\vR=-\vr\,'$ y $R=a$.
+  \item $\sigma=Q/2\pi a^2$: el área es la de \emph{media} esfera.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: planteamiento} Con $\vr=\vcero$, $\vr\,'=a\,\uv r'$, $\vR=-a\,\uv r'$, $R=a$, $\dd q'=\sigma a^2\sen\theta'\,\dd\theta'\dd\varphi'$ y
+$\theta'\in[\pi/2,\pi]$:
+\[
+  \begin{aligned}
+  \vE_0&=\frac{1}{4\pi\eo}\int\frac{-a\,\uv r'}{a^3}\,\sigma a^2\sen\theta'\,\dd\theta'\dd\varphi'\\
+  &=-\frac{\sigma}{4\pi\eo}\int_{\pi/2}^{\pi}\!\!\int_0^{2\pi}\big(\sen\theta'\cos\varphi',\,\sen\theta'\sen\varphi',\,\cos\theta'\big)\sen\theta'\,\dd\varphi'\dd\theta' .
+  \end{aligned}
+\]
+\paso{Paso 2: simetría} Las componentes $x$ e $y$ llevan $\cos\varphi'$ y $\sen\varphi'$: se anulan al integrar en $\varphi'$.
+\paso{Paso 3: componente $z$}
+\[
+  E_z=-\frac{\sigma}{4\pi\eo}\,2\pi\int_{\pi/2}^{\pi}\cos\theta'\sen\theta'\,\dd\theta'
+     =-\frac{\sigma}{2\eo}\left[\frac{\sen^2\theta'}{2}\right]_{\pi/2}^{\pi}=-\frac{\sigma}{2\eo}\Big(0-\frac12\Big),
+\]
+\[
+  \recuadro{\vE_0=\frac{\sigma}{4\eo}\,\uv z=\frac{Q}{8\pi\eo a^2}\,\uv z .}
+\]
+\comprueba Apunta hacia $+\uv z$, alejándose de la carga. Por \emph{complemento} (método V): la cáscara completa da $\vcero$ en el centro, luego la
+otra mitad daría exactamente $-\vE_0$.
+\end{resolucion}
+
+\begin{trampa}
+Usar $\sigma=Q/4\pi a^2$ (esfera completa) o equivocarse en los límites de $\theta'$: en $z<0$, $\theta'\in[\pi/2,\pi]$.
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Esfera maciza por integración directa}
+\begin{problema}[Hoja, 1.1]\label{prob:t1-esfera-int}
+Una esfera de radio $a$ tiene una carga $Q$ uniformemente distribuida en su volumen. Calcula por integración directa el campo en un punto exterior
+(y, de paso, en uno interior).
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Por simetría de rotación, basta con un punto del eje: $\vr=z\,\uv z$ con $z>0$, y se generaliza al final.
+  \item El paso difícil es la integral angular, con el cambio $\mu=\cos\theta'$; el módulo $|r'-z|$ distingue dentro y fuera.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: planteamiento} Con $\vr\,'=r'\uv r'$ y $\rho=3Q/4\pi a^3$,
+\[
+  \vR=(z-r'\cos\theta')\,\uv z-r'\sen\theta'(\cos\varphi'\,\uv x+\sen\varphi'\,\uv y),\qquad R=\big(z^2+r'^2-2zr'\cos\theta'\big)^{1/2}.
+\]
+\paso{Paso 2: simetría} Las componentes $x$, $y$ se anulan en $\varphi'$; la integral en $\varphi'$ de la componente $z$ da $2\pi$:
+\[
+  E_z=\frac{\rho}{2\eo}\int_0^a r'^2\,I(r')\,\dd r',\qquad
+  I(r')=\int_{-1}^{1}\frac{z-r'\mu}{\big(z^2+r'^2-2zr'\mu\big)^{3/2}}\,\dd\mu .
+\]
+(con $\mu=\cos\theta'$, $\dd\mu=-\sen\theta'\dd\theta'$; el signo menos invierte los límites).
+\paso{Paso 3: integral angular} Una primitiva (se comprueba derivando) es
+\[
+  -\frac{r'-z\mu}{z^2\,(z^2+r'^2-2zr'\mu)^{1/2}} .
+\]
+En $\mu=\pm1$ la raíz vale $|r'\mp z|$, así que
+\[
+  I(r')=\frac{1}{z^2}\left[\frac{r'+z}{|r'+z|}-\frac{r'-z}{|r'-z|}\right]=
+  \begin{cases}2/z^2, & z>r'\ \ (\text{capa interior al punto}),\\ 0, & z<r'\ \ (\text{capa exterior al punto}).\end{cases}
+\]
+\paso{Paso 4: integral radial}
+\[
+  \begin{aligned}
+  z>a:&\quad E_z=\frac{\rho}{2\eo}\,\frac{2}{z^2}\int_0^a r'^2\dd r'=\frac{\rho a^3}{3\eo z^2}=\frac{Q}{4\pi\eo z^2},\\
+  z<a:&\quad E_z=\frac{\rho}{2\eo}\,\frac{2}{z^2}\int_0^z r'^2\dd r'=\frac{\rho z}{3\eo}=\frac{Qz}{4\pi\eo a^3}.
+  \end{aligned}
+\]
+Generalizando ($z\to r$, $\uv z\to\uv r$):
+\[
+  \recuadro{\vE=\frac{Q}{4\pi\eo r^2}\,\uv r\ \ (r>a),\qquad \vE=\frac{Qr}{4\pi\eo a^3}\,\uv r\ \ (r<a).}
+\]
+\comprueba Coincide con Gauss (\cref{prob:t1-esfera-gauss}). El resultado $I=0$ para las capas exteriores es el \emph{teorema de la cáscara}: una capa
+esférica no crea campo en su interior.
+\end{resolucion}
+
+\begin{trampa}
+Escribir $\sqrt{(r'-z)^2}=r'-z$ sin módulo: es justo lo que separa interior de exterior. Y sacar $\uv r'$ fuera de la integral: es un versor variable.
+\end{trampa}

@@ -1,0 +1,68 @@
+% =============================================================================
+%  Tema 1. Leyes básicas de la electrostática: repaso por métodos
+%  Resumen de simetrías y criterio de elección del método, seguido de los
+%  ejercicios más representativos (hoja de problemas y parciales 2025 y 2026),
+%  resueltos paso a paso y agrupados por método.
+% =============================================================================
+\thispagestyle{plain}
+\newcommand{\estrategia}[1]{\begin{consejo}[Estrategia]#1\end{consejo}}
+\newcommand{\comprueba}{\paso{Comprobación}}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\va}{\vec a}
+\providecommand{\vb}{\vec b}
+
+\begin{center}
+  {\small\color{tenue}\espaciado{Electromagnetismo I}\quad$\cdot$\quad\espaciado{Tema 1}}\\[1.0em]
+  {\fuentetitulo\fontsize{22}{26}\selectfont Leyes básicas de la electrostática}\\[0.5em]
+  {\large Repaso por métodos: simetrías y ejercicios clave}\\[0.8em]
+  {\color{acentoA}\rule{2.6cm}{0.6pt}}\\[0.8em]
+  \begin{minipage}{0.86\textwidth}\centering\small\itshape
+  Un ejercicio representativo por método, resuelto paso a paso, y el criterio para saber cuál usar
+  \end{minipage}
+\end{center}
+
+\begin{consejo}[Cómo usar este documento]
+La \cref{sec:t1-resumen} es el resumen: simetrías, qué implica cada una para $\vE$ y qué método conviene. Las secciones siguientes
+agrupan los ejercicios por método; cada una empieza con la receta y sigue con los ejercicios resueltos. Antes de leer una resolución,
+intenta el planteamiento (sistema de referencia, $\vr$, $\vr\,'$, $\vR$, $\dd q'$ o simetría y superficie gaussiana): es lo que más puntúa.
+Notación: $\vr$ es el punto campo, $\vr\,'$ el punto fuente, $\vR=\vr-\vr\,'$; en cilíndricas, $r$ es la distancia al eje y $\uv\rho$ su versor.
+\end{consejo}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+& Ejercicio & Método & Origen\\
+\midrule
+\ref{prob:t1-barra} & Barra finita: campo en el eje perpendicular & I (y II) & Parcial 2026, 2\\
+\ref{prob:t1-semicascara} & Semicáscara esférica: campo en el centro & I, V & Hoja 1.12\\
+\ref{prob:t1-esfera-int} & Esfera maciza por integración directa & I & Hoja 1.1\\
+\ref{prob:t1-corona} & Corona circular: potencial y campo en el eje & II, V & Parcial 2025, 2; hoja 1.7\\
+\ref{prob:t1-esfera-gauss} & Esfera maciza en todo el espacio & III, IV, VI & Hoja 1.2\\
+\ref{prob:t1-cilindro} & Cilindro cargado infinito & III, IV & Hoja 1.10\\
+\ref{prob:t1-lamina} & Lámina de espesor $a$ & III, IV & Hoja 1.8\\
+\ref{prob:t1-dipolo} & Flujo del campo de un dipolo & III & Parcial 2025, 3\\
+\ref{prob:t1-planos} & Tres planos ortogonales & V & Hoja 1.11\\
+\ref{prob:t1-potencial} & Del potencial al campo y a la carga & VI & Parcial 2026, 1(b)\\
+\ref{prob:t1-rotacional} & ¿Es un campo electrostático? & VI & Parcial 2025, 1(a)\\
+\S\ref{sec:t1-cuestiones} & Cuestiones de razonamiento & --- & Parciales 2025 y 2026\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent{\small\color{tenue}\textbf{Ruta mínima} si vas justo de tiempo: ejercicios \ref{prob:t1-barra}, \ref{prob:t1-corona},
+\ref{prob:t1-esfera-gauss}, \ref{prob:t1-cilindro}, \ref{prob:t1-rotacional} y las cuestiones. Cubren los cuatro métodos y las dos
+referencias de potencial.}
+
+\medskip
+{\small\tableofcontents}
+\newpage
+
+\input{problemas1/s0-resumen}
+\input{problemas1/s1-campo}
+\input{problemas1/s2-potencial}
+\input{problemas1/s3-gauss}
+\input{problemas1/s4-superposicion}
+\input{problemas1/s5-diferencial}
+\input{problemas1/s6-cierre}

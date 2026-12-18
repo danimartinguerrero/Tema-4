@@ -1,0 +1,177 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Método III: ley de Gauss (y IV: potencial por tramos)}\label{sec:t1-gauss}
+% =============================================================================
+
+\begin{metodo}{Receta de Gauss}
+\begin{enumerate}[label=\arabic*)]
+  \item \textbf{Argumento de simetría} (\cref{prop:t1-simetria}): de qué variable depende $\vE$ y hacia dónde apunta. Es lo que más se valora.
+  \item \textbf{Superficie gaussiana} por el punto campo, en la que $\vE$ sea en cada trozo paralelo a $\dS$ y de módulo constante, o perpendicular a $\dS$.
+  \item \textbf{Flujo} por trozos: $E\cdot(\text{área})$ donde $\vE\parallel\dS$ y $0$ donde $\vE\perp\dS$. Justifícalo.
+  \item \textbf{Carga encerrada} por regiones: cambia de expresión al cruzar el borde de la distribución. Si $\rho$ no es uniforme, $\qenc=\int\rho\,\dd V$.
+  \item Despejar $E$, restituir el vector y comprobar continuidad o salto en los bordes.
+\end{enumerate}
+\end{metodo}
+
+\begin{metodo}{Receta del potencial a partir del campo}
+\begin{enumerate}[label=\arabic*)]
+  \item Referencia: $\phi(\infty)=0$ si la carga es localizada; $\phi(r_0)=0$ si llega al infinito.
+  \item Camino radial (o según $z$): $\vE\cdot\dl=E\,\dd r$.
+  \item Empezar por la región de la referencia y cruzar cada borde usando el valor del borde como nuevo origen: $\phi(r)=\phi(a)-\int_a^rE\,\dd r'$.
+  \item Comprobar que $\phi$ es continuo y que $-\dd\phi/\dd r$ devuelve $E$.
+\end{enumerate}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Esfera maciza en todo el espacio}
+\begin{problema}[Hoja, 1.2]\label{prob:t1-esfera-gauss}
+Una esfera de radio $a$ tiene una carga $Q$ uniformemente distribuida en su volumen. Calcula el campo y el potencial en todo el espacio, represéntalos y
+comprueba que se cumplen las ecuaciones de la electrostática.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Simetría esférica: Gauss con esferas concéntricas; dos regiones.
+  \item Carga localizada: $\phi(\infty)=0$, primero fuera y luego dentro desde $\phi(a)$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: simetría} La distribución es invariante frente a cualquier rotación en torno al centro. Un punto se lleva a cualquier otro a la misma
+distancia, luego $|\vE|$ solo depende de $r$; una componente tangente cambiaría de sentido al girar en torno al radio que pasa por el punto, luego es
+nula. Así, $\vE=E(r)\,\uv r$.
+\paso{Paso 2: Gauss} Esfera de radio $r$: $\vE\parallel\dS$ y $E$ constante sobre ella, luego $\oiint\vE\cdot\dS=4\pi r^2E(r)$. Con
+\[
+  \qenc(r)=\begin{cases}Q\,r^3/a^3, & r<a,\\ Q, & r\geq a,\end{cases}
+  \qquad
+  \recuadro{\vE=\frac{Qr}{4\pi\eo a^3}\,\uv r\ \ (r<a),\qquad \vE=\frac{Q}{4\pi\eo r^2}\,\uv r\ \ (r\geq a).}
+\]
+\paso{Paso 3: potencial fuera} Desde el infinito,
+$\phi(r)=-\displaystyle\int_\infty^r\frac{Q}{4\pi\eo r'^2}\,\dd r'=\frac{Q}{4\pi\eo r}$, y en particular $\phi(a)=\dfrac{Q}{4\pi\eo a}$.
+\paso{Paso 4: potencial dentro} Desde $\phi(a)$, con el campo interior:
+\[
+  \phi(r)=\phi(a)-\int_a^r\frac{Qr'}{4\pi\eo a^3}\,\dd r'=\frac{Q}{4\pi\eo a}+\frac{Q\,(a^2-r^2)}{8\pi\eo a^3},
+  \qquad
+  \recuadro{\phi(r)=\frac{Q}{8\pi\eo a}\Big(3-\frac{r^2}{a^2}\Big)\ \ (r\leq a).}
+\]
+\paso{Paso 5: comprobaciones} Con las formas radiales de los operadores:
+\begin{itemize}
+  \item $\divg\vE=\dfrac{1}{r^2}\dfrac{\dd}{\dd r}\Big(r^2\dfrac{Qr}{4\pi\eo a^3}\Big)=\dfrac{3Q}{4\pi\eo a^3}=\dfrac{\rho}{\eo}$ dentro, y
+        $\dfrac{1}{r^2}\dfrac{\dd}{\dd r}\Big(\dfrac{Q}{4\pi\eo}\Big)=0$ fuera.
+  \item $\rot\vE=\vcero$: una sola componente que depende solo de su coordenada (o $\vE=-\grad\phi$).
+  \item Poisson dentro: $\phi'=-\dfrac{Qr}{4\pi\eo a^3}$, $\dfrac{1}{r^2}(r^2\phi')'=-\dfrac{3Q}{4\pi\eo a^3}=-\dfrac{\rho}{\eo}$.
+  \item En $r=a$, $E$ y $\phi$ son continuos (no hay $\sigma$). Además $\phi(0)=\tfrac32\,\phi(a)$.
+\end{itemize}
+\end{resolucion}
+
+\input{figuras1/f-esfera}
+
+\begin{observacion}[Variante de examen: densidad no uniforme]
+Si $\rho=\rho_0\,r/a$, la simetría sigue siendo esférica y solo cambia el paso 2:
+$\qenc(r)=\int_0^r\rho_0\frac{r'}{a}\,4\pi r'^2\dd r'=\dfrac{\pi\rho_0r^4}{a}$, luego $E=\dfrac{\rho_0r^2}{4\eo a}$ dentro y, con $Q=\pi\rho_0a^3$,
+$E=\dfrac{Q}{4\pi\eo r^2}$ fuera.
+\end{observacion}
+
+\begin{trampa}
+Poner $\qenc=Q$ también dentro; integrar el potencial interior desde $\infty$ con el campo interior (el campo cambia de expresión en $r=a$); y olvidar
+el factor $r$ del campo interior (errata de la hoja).
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Cilindro cargado infinito}
+\begin{problema}[Hoja, 1.10]\label{prob:t1-cilindro}
+Un cilindro infinito de radio $a$ tiene una densidad volúmica uniforme $\rho$. Calcula el campo y el potencial en todo el espacio, y la diferencia de
+potencial entre el eje y la superficie.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Simetría cilíndrica: cilindro coaxial de radio $r$ y altura $h$.
+  \item La carga llega al infinito: \emph{no} vale $\phi(\infty)=0$; se toma $\phi(r_0)=0$ con $r_0>a$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: simetría} Invariante frente a rotaciones en torno al eje (no depende de $\varphi$), traslaciones según $z$ (no depende de $z$) y reflexiones
+en planos que contienen al eje y perpendiculares a él (no hay componentes $\varphi$ ni $z$). Así, $\vE=E(r)\,\uv\rho$.
+\paso{Paso 2: Gauss} En las tapas $\vE\perp\dS$ (flujo nulo); en la pared lateral $\vE\parallel\dS$ con $E$ constante: $\oiint\vE\cdot\dS=2\pi rh\,E$.
+\[
+  2\pi rh\,E=\frac{\rho\,\pi r^2h}{\eo}\ (r<a),\qquad 2\pi rh\,E=\frac{\rho\,\pi a^2h}{\eo}\ (r>a);
+\]
+\[
+  \recuadro{\vE=\frac{\rho r}{2\eo}\,\uv\rho\ \ (r<a),\qquad \vE=\frac{\rho a^2}{2\eo r}\,\uv\rho\ \ (r>a).}
+\]
+La altura $h$ se cancela, como debe.
+\paso{Paso 3: potencial fuera} Con $\phi(r_0)=0$:
+$\phi(r)=-\displaystyle\int_{r_0}^r\frac{\rho a^2}{2\eo r'}\,\dd r'=\frac{\rho a^2}{2\eo}\ln\frac{r_0}{r}$.
+Con $\phi(\infty)=0$ el logaritmo divergería.
+\paso{Paso 4: potencial dentro} Desde $\phi(a)=\dfrac{\rho a^2}{2\eo}\ln\dfrac{r_0}{a}$:
+\[
+  \phi(r)=\phi(a)-\int_a^r\frac{\rho r'}{2\eo}\,\dd r'=\frac{\rho}{4\eo}\Big[a^2-r^2+2a^2\ln\frac{r_0}{a}\Big],
+  \qquad
+  \recuadro{\phi(0)-\phi(a)=\frac{\rho a^2}{4\eo}.}
+\]
+\comprueba $\divg\vE=\dfrac1r\dfrac{\dd}{\dd r}\Big(r\,\dfrac{\rho r}{2\eo}\Big)=\dfrac{\rho}{\eo}$ dentro y $0$ fuera. La diferencia eje--borde no depende de $r_0$, y
+$\phi(0)>\phi(a)$ si $\rho>0$, porque el campo apunta hacia fuera.
+\end{resolucion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Lámina de espesor \texorpdfstring{$a$}{a}}
+\begin{problema}[Hoja, 1.8]\label{prob:t1-lamina}
+Una lámina infinita de espesor $a$, limitada por los planos $z=\pm a/2$, tiene una densidad volúmica uniforme $\rho$. Calcula el campo en todo el espacio.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Simetría plana con reflexión $z\to-z$: $\vE=E_z(z)\,\uv z$ con $E_z$ impar.
+  \item Cilindro con tapas de área $A$ en $+z$ y $-z$, simétrico respecto al plano medio.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: simetría} Las traslaciones en $x$, $y$ dan $\vE=\vE(z)$; las rotaciones en torno a $\uv z$ anulan las componentes paralelas a la lámina;
+la reflexión $z\to-z$ da $E_z(-z)=-E_z(z)$, y por tanto $E_z(0)=0$.
+\paso{Paso 2: flujo} Para $z>0$, en la tapa superior $\dS=A\,\uv z$ y en la inferior $\dS=-A\,\uv z$; la pared lateral no aporta ($\vE\perp\dS$):
+\[
+  \oiint\vE\cdot\dS=E_z(z)\,A-E_z(-z)\,A=2A\,E_z(z).
+\]
+\paso{Paso 3: carga encerrada y campo}
+\[
+  \qenc=\begin{cases}\rho A\,2z, & 0<z<a/2,\\ \rho A\,a, & z>a/2,\end{cases}
+\]
+\[
+  \recuadro{\vE=\frac{\rho z}{\eo}\,\uv z\ \ \big(|z|<\tfrac a2\big),\qquad \vE=\frac{\rho a}{2\eo}\,\sgn(z)\,\uv z\ \ \big(|z|>\tfrac a2\big).}
+\]
+\paso{Paso 4: potencial} Con $\phi(0)=0$ (la carga llega al infinito):
+$\phi=-\dfrac{\rho z^2}{2\eo}$ dentro y $\phi=-\dfrac{\rho a|z|}{2\eo}+\dfrac{\rho a^2}{8\eo}$ fuera; ambos valen $-\rho a^2/8\eo$ en $|z|=a/2$.
+\comprueba Fuera equivale a un plano con $\sigma=\rho a$. $E$ es continuo en las caras porque no hay carga superficial. Dimensionalmente $\rho z/\eo$ es un campo
+y $\rho/\eo$ no (errata de la hoja).
+\end{resolucion}
+
+\begin{trampa}
+Olvidar que el flujo sale por las \emph{dos} tapas ($2A$, no $A$), o tomar la caja con una tapa en $z=0$: solo vale si ya sabes que $E_z(0)=0$.
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Flujo del campo de un dipolo}
+\begin{problema}[Parcial 2025, 3]\label{prob:t1-dipolo}
+El campo de un dipolo puntual en el origen es $\vE=\dfrac{p}{4\pi\eo r^3}\big(2\cos\theta\,\uv r+\sen\theta\,\uv\theta\big)$. ¿Es nulo su flujo a través de una
+superficie esférica centrada en el origen? ¿Y si el centro de la esfera no coincide con el origen? ¿Y si el dipolo está fuera de la esfera?
+\end{problema}
+
+\begin{resolucion}
+\paso{Esfera centrada (cálculo directo)} Con $\dS=R^2\sen\theta\,\dd\theta\,\dd\varphi\,\uv r$ solo contribuye $E_r$:
+\[
+  \oiint\vE\cdot\dS=\frac{2p}{4\pi\eo R^3}\,R^2\int_0^{2\pi}\!\!\dd\varphi\int_0^\pi\cos\theta\sen\theta\,\dd\theta
+  =\frac{p}{\eo R}\Big[\tfrac12\sen^2\theta\Big]_0^\pi=0 .
+\]
+El flujo que sale por el hemisferio norte entra por el sur.
+\paso{Esfera no centrada, o dipolo fuera} Aquí el cálculo directo es largo; Gauss lo resuelve. El dipolo puntual es el límite de dos cargas $\pm q$ a
+distancia $d\to0$ con $qd=p$: su carga neta es nula. Si la esfera lo contiene, $\qenc=q-q=0$; si no, $\qenc=0$. En ambos casos,
+\[
+  \recuadro{\oiint_S\vE\cdot\dS=\frac{\qenc}{\eo}=0 .}
+\]
+\end{resolucion}
+
+\begin{observacion}[Flujo nulo no implica campo nulo]
+El flujo es cero en los tres casos, pero el campo no lo es en ningún punto de la esfera: entra por unos sitios y sale por otros. Gauss da el flujo
+\emph{total}; solo con simetría se puede pasar de ahí a $E$.
+\end{observacion}

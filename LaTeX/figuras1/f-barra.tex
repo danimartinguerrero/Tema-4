@@ -1,0 +1,31 @@
+% Figura: barra finita sobre el eje x y campo en el eje z.  Los elementos en x' y -x'
+% dan contribuciones cuyas componentes x se cancelan.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \def\L{1.6}\def\Z{2.4}\def\X{1.0}
+  \draw[texto!60!fondo, ->] (-2.6,0) -- (2.7,0) node[right, etiq] {$x$};
+  \draw[texto!60!fondo, ->] (0,-0.3) -- (0,3.6) node[above, etiq] {$z$};
+  \draw[placa, draw=cargapos] (-\L,0) -- (\L,0);
+  \node[etiq, text=cargapos] at (\L+0.25,0.25) {$\lambda$};
+  \draw[cota] (-\L,-0.78) -- (\L,-0.78) node[midway, below, etiq] {$\ell$};
+  % elementos simétricos
+  \fill[acentoC] (\X,0) circle (1.6pt) (-\X,0) circle (1.6pt);
+  \node[etiqt, below] at (\X,-0.02) {$x'$};
+  \node[etiqt, below] at (-\X,-0.02) {$-x'$};
+  % vector R desde el elemento hasta P
+  \draw[vecn, draw=tenue] (\X,0) -- (0,\Z) node[pos=0.45, right, etiqt] {$\vR$};
+  % punto campo
+  \fill[texto] (0,\Z) circle (1.5pt);
+  \node[etiq, anchor=east] at (-0.1,\Z-0.12) {$P$};
+  % contribuciones dE
+  \draw[vecE, line width=0.8pt] (0,\Z) -- ++({-0.75*\X/sqrt(\X*\X+\Z*\Z)},{0.75*\Z/sqrt(\X*\X+\Z*\Z)});
+  \draw[vecE, line width=0.8pt] (0,\Z) -- ++({0.75*\X/sqrt(\X*\X+\Z*\Z)},{0.75*\Z/sqrt(\X*\X+\Z*\Z)});
+  \draw[vecD] (0,\Z) -- (0,\Z+1.0);
+  \node[etiq, text=campoE, anchor=east] at (-0.38,\Z+0.55) {$\dd\vE$};
+  \node[etiq, text=campoD, anchor=west] at (0.1,\Z+1.05) {$\dd\vE+\dd\vE'$};
+\end{tikzpicture}
+\caption{\Cref{prob:t1-barra}. Los elementos en $x'$ y $-x'$ están a la misma distancia de $P$: sus componentes $x$ se cancelan y solo sobrevive la
+componente $z$.}
+\label{fig:t1-barra}
+\end{figure}

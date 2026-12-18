@@ -1,0 +1,75 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Método II: integración directa del potencial}\label{sec:t1-potencial}
+% =============================================================================
+
+\begin{metodo}{Receta}
+\begin{enumerate}[label=\arabic*)]
+  \item Mismo planteamiento que el método I: $\vr$, $\vr\,'$, $R$ y $\dd q'$.
+  \item Integrar el \emph{escalar} $\phi=\dfrac{1}{4\pi\eo}\displaystyle\int\frac{\dd q'}{R}$: no hay componentes que anular ni versores que descomponer.
+  \item Campo: $\vE=-\grad\phi$; en el eje, $\vE=-\dfrac{\dd\phi}{\dd z}\,\uv z$.
+\end{enumerate}
+\end{metodo}
+
+\begin{trampa}[Dos advertencias de rigor]
+\begin{itemize}
+  \item \emph{Solo en el eje}: $\phi(z)$ conocido en el eje da $\partial_z\phi$, pero no $\partial_x\phi$ ni $\partial_y\phi$. Basta porque, por simetría,
+        $E_x=E_y=0$ en el eje; hay que decirlo.
+  \item \emph{Distribuciones infinitas}: $\int\dd q'/R$ diverge. Se calcula para la distribución finita y se toman diferencias o el límite del campo.
+\end{itemize}
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Corona circular: potencial y campo en el eje}
+\begin{problema}[Parcial 2025, 2; generaliza la hoja, 1.7]\label{prob:t1-corona}
+Un anillo plano de radios interior $a$ y exterior $b$ está en el plano $xy$, centrado en el origen, con densidad superficial uniforme $\sigma$. Calcula el
+potencial y el campo eléctrico en los puntos del eje $z$, y representa $\phi(z)$ y $E(z)$.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Distribución finita con simetría axial: integración directa. El potencial es más cómodo (escalar).
+  \item Equivale a sumar anillos de radio $r'$ y carga $\dd q'=\sigma\,2\pi r'\dd r'$ (método V).
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: planteamiento} En polares,
+\[
+  \vr=z\,\uv z,\qquad \vr\,'=r'(\cos\varphi'\,\uv x+\sen\varphi'\,\uv y),\qquad R=\big(z^2+r'^2\big)^{1/2},
+\]
+\[
+  \dd q'=\sigma\,r'\dd r'\dd\varphi',\qquad r'\in[a,b],\ \ \varphi'\in[0,2\pi].
+\]
+\paso{Paso 2: potencial} $R$ no depende de $\varphi'$, que da $2\pi$; con $\int x\,\dd x/\sqrt{x^2+c^2}=\sqrt{x^2+c^2}$:
+\[
+  \phi(z)=\frac{\sigma}{4\pi\eo}\int_0^{2\pi}\!\!\int_a^b\frac{r'\dd r'\dd\varphi'}{\sqrt{z^2+r'^2}}
+         =\frac{\sigma}{2\eo}\Big[\sqrt{z^2+r'^2}\Big]_a^b ,
+\]
+\[
+  \recuadro{\phi(z)=\frac{\sigma}{2\eo}\Big(\sqrt{z^2+b^2}-\sqrt{z^2+a^2}\Big).}
+\]
+\paso{Paso 3: campo} En el eje $E_x=E_y=0$ por simetría de revolución, y
+\[
+  \recuadro{\vE(z)=-\frac{\dd\phi}{\dd z}\,\uv z=\frac{\sigma z}{2\eo}\left(\frac{1}{\sqrt{z^2+a^2}}-\frac{1}{\sqrt{z^2+b^2}}\right)\uv z .}
+\]
+\paso{Paso 4: forma de las curvas} (\cref{fig:t1-corona})
+\begin{itemize}
+  \item $\phi$ es par, con máximo en $z=0$: $\phi(0)=\sigma(b-a)/2\eo$.
+  \item $E_z$ es impar, nulo en $z=0$ (el centro está en el hueco: no hay $\sigma$ allí y $\vE$ es continuo) y con un máximo a cada lado.
+  \item Lejos, ambos decaen como los de una carga puntual.
+\end{itemize}
+\comprueba
+\begin{itemize}
+  \item \emph{Lejos} ($|z|\gg b$): $\sqrt{z^2+c^2}\simeq|z|+\dfrac{c^2}{2|z|}$, luego $\phi\simeq\dfrac{\sigma(b^2-a^2)}{4\eo|z|}=\dfrac{Q}{4\pi\eo|z|}$ con
+        $Q=\sigma\pi(b^2-a^2)$.
+  \item \emph{Disco} ($a\to0$): $\sqrt{z^2}=|z|$ y $\vE=\dfrac{\sigma}{2\eo}\Big(\sgn z-\dfrac{z}{\sqrt{z^2+b^2}}\Big)\uv z$, que salta $\sigma/\eo$ en $z=0$
+        (problema 1.7).
+  \item \emph{Plano} ($a\to0$, $b\to\infty$): $\vE\to\dfrac{\sigma}{2\eo}\sgn(z)\,\uv z$. El potencial diverge con $b$: hay que cambiar la referencia.
+\end{itemize}
+\end{resolucion}
+
+\input{figuras1/f-corona}
+
+\begin{trampa}
+En el disco, el extremo $r'=0$ da $\sqrt{z^2}=|z|$, no $z$: de ahí el cambio de sentido del campo al cruzar el plano. Y el dibujo de $E(z)$ debe ser impar.
+\end{trampa}

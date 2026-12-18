@@ -1,0 +1,37 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Resultados y lista de control}\label{sec:t1-cierre}
+% =============================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.75}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+Distribución & Campo & Potencial\\
+\midrule
+Esfera maciza $Q$, $a$ & $\dfrac{Qr}{4\pi\eo a^3}\uv r$ ($r<a$);\quad $\dfrac{Q}{4\pi\eo r^2}\uv r$ ($r>a$) & $\dfrac{Q}{8\pi\eo a}\Big(3-\dfrac{r^2}{a^2}\Big)$;\quad $\dfrac{Q}{4\pi\eo r}$\\
+Cáscara $Q$, $a$ & $\vcero$ ($r<a$);\quad $\dfrac{Q}{4\pi\eo r^2}\uv r$ ($r>a$) & $\dfrac{Q}{4\pi\eo a}$;\quad $\dfrac{Q}{4\pi\eo r}$\\
+Hilo $\lambda$ & $\dfrac{\lambda}{2\pi\eo r}\uv\rho$ & $\dfrac{\lambda}{2\pi\eo}\ln\dfrac{r_0}{r}$\\
+Cilindro $\rho$, $a$ & $\dfrac{\rho r}{2\eo}\uv\rho$ ($r<a$);\quad $\dfrac{\rho a^2}{2\eo r}\uv\rho$ ($r>a$) & $\phi(0)-\phi(a)=\dfrac{\rho a^2}{4\eo}$\\
+Plano $\sigma$ & $\dfrac{\sigma}{2\eo}\sgn(z)\,\uv z$ & $\dfrac{\sigma}{2\eo}\big(z_0-|z|\big)$\\
+Lámina $\rho$, espesor $a$ & $\dfrac{\rho z}{\eo}\uv z$ ($|z|<\tfrac a2$);\quad $\dfrac{\rho a}{2\eo}\sgn(z)\,\uv z$ & $-\dfrac{\rho z^2}{2\eo}$ dentro, con $\phi(0)=0$\\
+Barra $\lambda$, $\ell$ (eje $\perp$) & $\dfrac{\lambda\ell}{4\pi\eo|z|\sqrt{z^2+\ell^2/4}}\sgn(z)\,\uv z$ & $\dfrac{\lambda}{2\pi\eo}\ln\dfrac{\ell/2+\sqrt{z^2+\ell^2/4}}{|z|}$\\
+Anillo $Q$, $a$ (eje) & $\dfrac{Qz}{4\pi\eo(a^2+z^2)^{3/2}}\uv z$ & $\dfrac{Q}{4\pi\eo(a^2+z^2)^{1/2}}$\\
+Corona $\sigma$, $a$, $b$ (eje) & $\dfrac{\sigma z}{2\eo}\Big(\dfrac{1}{\sqrt{z^2+a^2}}-\dfrac{1}{\sqrt{z^2+b^2}}\Big)\uv z$ & $\dfrac{\sigma}{2\eo}\Big(\sqrt{z^2+b^2}-\sqrt{z^2+a^2}\Big)$\\
+Semicáscara (centro) & $\dfrac{\sigma}{4\eo}\uv z=\dfrac{Q}{8\pi\eo a^2}\uv z$ & ---\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{consejo}[Lista de control antes de entregar]
+\begin{itemize}
+  \item ¿He justificado la simetría: qué componentes se anulan y de qué variable depende $\vE$?
+  \item ¿He escrito $\vr$, $\vr\,'$, $\vR$, $R$ y $\dd q'$ con su jacobiano y sus límites, y pasado los versores variables a cartesianas?
+  \item ¿He respetado los módulos ($\sqrt{z^2}=|z|$, $|r'-z|$)?
+  \item En Gauss, ¿he separado el flujo por trozos y calculado $\qenc$ por regiones?
+  \item ¿He elegido una referencia de potencial válida y he integrado por tramos?
+  \item ¿El resultado es un vector (módulo, dirección y sentido), generalizado si calculé en el eje?
+  \item ¿Cumple las fronteras, el límite lejano y las dimensiones?
+\end{itemize}
+\end{consejo}

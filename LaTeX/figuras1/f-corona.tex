@@ -1,0 +1,42 @@
+% Figura: corona circular (radios a, b) y su potencial y campo en el eje,
+% en unidades sigma*b/2eps0 y sigma/2eps0, con a/b = 1/2.
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{0.3\textwidth}\centering
+\begin{tikzpicture}[scale=0.9]
+  \fill[dielec, even odd rule] (0,0) ellipse (1.6 and 0.55) (0,0) ellipse (0.8 and 0.27);
+  \draw[texto!70!fondo, line width=0.5pt] (0,0) ellipse (1.6 and 0.55) (0,0) ellipse (0.8 and 0.27);
+  \draw[texto!60!fondo, ->] (0,-0.9) -- (0,2.6) node[above, etiq] {$z$};
+  \draw[cota] (0,0) -- (-0.8,0) node[midway, below, etiqt, yshift=1pt] {$a$};
+  \draw[cota] (0,0) -- (1.6,0) node[pos=0.78, above, etiqt, yshift=-1pt] {$b$};
+  \node[etiq] at (1.25,0.55) {$\sigma$};
+  \fill[texto] (0,1.8) circle (1.5pt);
+  \node[etiq, anchor=west] at (0.1,1.8) {$P$};
+\end{tikzpicture}
+\caption{Geometría}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.33\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm, height=4.0cm, axis lines=middle, xmin=-4.2, xmax=4.2, ymin=0, ymax=0.62,
+   xlabel={$z/b$}, ylabel={$\phi$}, xtick={-4,-2,2,4}, ytick={0.5}, yticklabels={$\tfrac12$},
+   xlabel style={anchor=north west}, ylabel style={anchor=south}, grid=major]
+  \addplot[curvaD, domain=-4.2:4.2, samples=161] {sqrt(x^2+1)-sqrt(x^2+0.25)};
+\end{axis}
+\end{tikzpicture}
+\caption{$\phi$ en unidades $\sigma b/2\eo$}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.33\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm, height=4.0cm, axis lines=left, xmin=-4.2, xmax=4.2, ymin=-0.4, ymax=0.4,
+   xlabel={$z/b$}, ylabel={$E_z$}, xtick={-4,-2,0,2,4}, ytick={-0.3,0,0.3}, grid=major,
+   xlabel style={yshift=3pt}, ylabel style={yshift=-4pt}]
+  \draw[tenue, line width=0.4pt] (axis cs:-4.2,0) -- (axis cs:4.2,0);
+  \addplot[curvaE, domain=-4.2:4.2, samples=241] {x/sqrt(x^2+0.25)-x/sqrt(x^2+1)};
+\end{axis}
+\end{tikzpicture}
+\caption{$E_z$ en unidades $\sigma/2\eo$}
+\end{subfigure}
+\caption{\Cref{prob:t1-corona} con $a=b/2$. El potencial es par, con máximo $\sigma(b-a)/2\eo$ en el centro; el campo es impar, nulo en el centro (que
+está en el hueco) y con un máximo a cada lado. Lejos, ambos decaen como los de una carga puntual.}
+\label{fig:t1-corona}
+\end{figure}

@@ -1,0 +1,23 @@
+% Figura: argumento contra la «pantalla opaca».  Si detrás de la pantalla E = 0,
+% la circulación por el rectángulo discontinuo valdría EL, no cero.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % pantalla
+  \fill[conductor] (-0.07,-1.4) rectangle (0.07,0.9);
+  % campo delante y por encima
+  \foreach \y in {-1.2,-0.7,-0.2,0.3,0.8} \draw[campoE, line width=0.55pt, flechamedio=0.6] (-2.6,\y) -- (-0.25,\y);
+  \foreach \y in {1.4,1.9} \draw[campoE, line width=0.55pt, flechamedio=0.5] (-2.6,\y) -- (2.6,\y);
+  \node[etiqt] at (1.35,-0.55) {$\vE=\vcero\,$?};
+  % circuito
+  \draw[gauss, draw=acentoC] (-1.6,0.05) rectangle (1.6,1.65);
+  \draw[draw=acentoC, -{Stealth[length=2mm]}] (0.55,1.65) -- (0.95,1.65);
+  \draw[draw=acentoC, -{Stealth[length=2mm]}] (-0.55,0.05) -- (-0.95,0.05);
+  \node[etiq, text=acentoC, anchor=west] at (1.65,0.85) {$C$};
+  \draw[cota] (-1.6,2.25) -- (1.6,2.25) node[midway, above, etiq] {$L$};
+  \node[etiq, text=campoE, anchor=east] at (-2.65,0.3) {$\vE$};
+\end{tikzpicture}
+\caption{Cuestión 2. Por el lado superior del circuito $\int\vE\cdot\dl=EL$; por el inferior, $-EL/2$ delante de la pantalla y $0$ detrás; los lados
+verticales son perpendiculares a $\vE$. La circulación sería $EL/2\neq0$: una pantalla así es incompatible con un campo conservativo.}
+\label{fig:t1-pantalla}
+\end{figure}

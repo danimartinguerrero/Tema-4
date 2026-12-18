@@ -1,0 +1,97 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Resumen: simetrías y elección del método}\label{sec:t1-resumen}
+% =============================================================================
+
+\subsection{Leyes que se usan}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Integración directa & $\displaystyle \vE(\vr)=\frac{1}{4\pi\eo}\int\frac{\vR}{R^3}\,\dd q',\qquad
+  \phi(\vr)=\frac{1}{4\pi\eo}\int\frac{\dd q'}{R}$\\
+Elemento de carga & $\dd q'=\rho\,\dd V',\quad \sigma\,\dd S',\quad \lambda\,\dd\ell'$\\
+Gauss & $\displaystyle \oiint_S\vE\cdot\dS=\frac{\qenc}{\eo},\qquad \divg\vE=\frac{\rho}{\eo}$\\
+Campo conservativo & $\displaystyle \rot\vE=\vcero,\qquad \oint_C\vE\cdot\dl=0,\qquad \vE=-\grad\phi$\\
+Potencial desde el campo & $\displaystyle \phi(\vb)-\phi(\va)=-\int_{\va}^{\vb}\vE\cdot\dl$\\
+Poisson y Laplace & $\displaystyle \lap\phi=-\frac{\rho}{\eo},\qquad \lap\phi=0\ \text{donde}\ \rho=0$\\
+Frontera con $\sigma$ & $\displaystyle E_{2n}-E_{1n}=\frac{\sigma}{\eo},\qquad \vE_{2t}=\vE_{1t},\qquad \phi_2=\phi_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Simetrías: qué dicen de \texorpdfstring{$\vE$}{E}}
+
+\begin{proposicion}[Argumento de simetría]\label{prop:t1-simetria}
+Si una transformación $T$ (rotación, traslación o reflexión) deja invariante la distribución de carga, también deja invariante su campo:
+$\vE(T\vr)=T\,\vE(\vr)$. En la práctica se usa en dos pasos:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{De qué depende}: si $T$ lleva un punto a otro sin cambiar la distribución, $|\vE|$ vale lo mismo en ambos.
+  \item \emph{Hacia dónde apunta}: una componente que $T$ cambiaría de signo, dejando el punto fijo, debe ser nula.
+\end{enumerate}
+\end{proposicion}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.55cm}>{\centering\arraybackslash}p{1.65cm}@{}}
+\toprule
+Simetría & Invariancias & Campo & Superficie gaussiana & Referencia\\
+\midrule
+\textbf{Esférica}\newline esfera, cáscara, $\rho(r)$ & rotaciones en torno al centro &
+  $E(r)\,\uv r$ & esfera de radio $r$;\newline flujo $4\pi r^2E$ & $\phi(\infty)=0$\\
+\textbf{Cilíndrica}\newline hilo, cilindro infinitos, $\rho(r)$ & rotaciones en torno al eje, traslaciones según $z$, reflexión $z\to-z$ &
+  $E(r)\,\uv\rho$ & cilindro coaxial $r$, $\ell$;\newline flujo $2\pi r\ell E$ & $\phi(r_0)=0$\\
+\textbf{Plana}\newline plano, lámina infinitos, $\rho(z)$ & traslaciones en $x,y$, rotaciones en torno a $z$; reflexión $z\to-z$ si $\rho(-z)=\rho(z)$ &
+  $E_z(z)\,\uv z$\newline $E_z$ impar & cilindro con tapas $A$ en $\pm z$;\newline flujo $2AE$ & $\phi(z_0)=0$\\
+\textbf{Axial}\newline anillo, disco, corona, barra & solo rotaciones en torno al eje (y reflexión si la hay) &
+  en el eje: $E_z\,\uv z$ & ninguna: Gauss no sirve & $\phi(\infty)=0$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\input{figuras1/f-simetrias}
+
+\begin{observacion}[Por qué la simetría axial no basta para Gauss]
+En un anillo o un disco, $|\vE|$ varía sobre cualquier superficie cerrada que se elija: la ley de Gauss se cumple, pero $E$ no sale de la
+integral. La simetría axial solo garantiza que \emph{en el eje} el campo es axial ($E_x=E_y=0$), y eso basta para la integración directa.
+\end{observacion}
+
+\subsection{Qué método usar}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Situación & Método\\
+\midrule
+Simetría esférica, cilíndrica o plana completa (aunque pidan «todo el espacio») & III. Gauss, y después IV para $\phi$\\
+Distribución finita no esférica (barra, anillo, disco, semiesfera) y punto en el eje o en el centro & I. Integración directa de $\vE$\\
+Lo mismo, pero piden también $\phi$, o el campo vectorial es incómodo & II. Integrar $\phi$ (escalar) y $\vE=-\grad\phi$\\
+La distribución se descompone en piezas conocidas (anillos, planos, cáscaras), o tiene un hueco & V. Superposición o complemento\\
+Te dan $\vE$ o $\phi$ y preguntan por $\rho$, por si es electrostático o por $\phi$ & VI. Forma diferencial: $\divg$, $\rot$, $\lap$\\
+Preguntas de «¿puede…?», «¿es cierto…?» & Gauss integral y $\oint\vE\cdot\dl=0$ con un contraejemplo\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{metodo}{Referencia del potencial}
+\begin{itemize}
+  \item \textbf{Carga localizada} (esfera, anillo, disco, barra): $\phi(\infty)=0$.
+  \item \textbf{Carga que llega al infinito} (hilo, cilindro, plano, lámina): $\int^\infty E\,\dd r$ diverge, así que se fija $\phi(r_0)=0$ a distancia
+        finita. Las \emph{diferencias} de potencial no dependen de $r_0$.
+  \item Con varias regiones, se integra por tramos empezando por la que contiene la referencia: $\phi(r)=\phi(a)-\int_a^r E\,\dd r'$.
+\end{itemize}
+\end{metodo}
+
+\begin{trampa}[Las cinco comprobaciones (método VI)]
+\begin{enumerate}[label=\arabic*.]
+  \item \emph{Dimensiones}: $\sigma/\eo$, $\rho r/\eo$, $\lambda/\eo r$ y $Q/\eo r^2$ son campos; $\rho/\eo$ no.
+  \item \emph{Lejos}: toda distribución finita se ve como una carga puntual $Q/4\pi\eo r^2$.
+  \item \emph{Fronteras}: $\vE$ continuo si no hay $\sigma$; $E_n$ salta $\sigma/\eo$ si la hay. $\phi$ siempre continuo.
+  \item \emph{Divergencia}: $\divg\vE=\rho/\eo$ dentro de la carga y $0$ fuera.
+  \item \emph{Sentido}: $\vE$ sale de las cargas positivas, y $\phi$ disminuye en el sentido de $\vE$.
+\end{enumerate}
+\end{trampa}
