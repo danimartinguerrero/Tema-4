@@ -1,0 +1,121 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{El desarrollo multipolar y los momentos}\label{sec:t2b2}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{teorema}[Desarrollo multipolar]\label{teo:t2-desarrollo}
+Con $R^2=r^2+r'^2-2rr'\cos\theta'$, donde $\theta'$ es el ángulo entre $\vr$ y $\vr\,'$, y para $r'<r$,
+\[
+  \frac1R=\sum_{n=0}^\infty\frac{r'^n}{r^{n+1}}\,P_n(\cos\theta'),\qquad P_0=1,\quad P_1=x,\quad P_2=\tfrac12(3x^2-1),\quad P_3=\tfrac12(5x^3-3x).
+\]
+Sustituyendo en $\phi=\kk\int\dd q'/R$, fuera de la esfera que contiene a la carga,
+\begin{equation}\label{eq:t2-desarrollo}
+  \boxed{\;\phi(\vr)\simeq\frac{1}{4\pi\eo}\left[\frac{Q}{r}+\frac{\vp\cdot\uv r}{r^2}+\frac{1}{2r^3}\sum_{j,k}Q_{jk}\,\ell_j\ell_k\right]\;}
+\end{equation}
+El desarrollo es exacto; la aproximación consiste en truncarlo. El término de orden $n$ decae como $1/r^{n+1}$.
+\end{teorema}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Momento & Continua & Discreta & Término de $\phi$\\
+\midrule
+Monopolar & $Q=\displaystyle\int\dd q'$ & $\sum_iq_i$ & $\dfrac{Q}{4\pi\eo r}$\\
+Dipolar & $\vp=\displaystyle\int\vr\,'\dd q'$ & $\sum_iq_i\vr_i$ & $\dfrac{\vp\cdot\uv r}{4\pi\eo r^2}$\\
+Cuadrupolar & $Q_{jk}=\displaystyle\int\big(3x'_jx'_k-\delta_{jk}r'^2\big)\dd q'$ & $\sum_iq_i\big(3x_{i,j}x_{i,k}-\delta_{jk}r_i^2\big)$ &
+  $\dfrac{\sum_{jk}Q_{jk}\ell_j\ell_k}{8\pi\eo r^3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposicion}[Propiedades del tensor cuadrupolar]\label{prop:t2-tensor}
+\begin{enumerate}[label=(\roman*)]
+  \item $\Qt$ es simétrico y de traza nula: $Q_{xx}+Q_{yy}+Q_{zz}=0$. Solo tiene 5 componentes independientes.
+  \item Explícitamente, $Q_{xx}=\int(2x'^2-y'^2-z'^2)\dd q'$ y $Q_{xy}=3\int x'y'\dd q'$ (y cíclicos).
+  \item Si es diagonal, $\phi_2=\dfrac{Q_{xx}x^2+Q_{yy}y^2+Q_{zz}z^2}{8\pi\eo r^5}$.
+  \item Con simetría de revolución en torno a $z$: $Q_{xx}=Q_{yy}=-\tfrac12Q_{zz}$ y $\phi_2=\dfrac{Q_{zz}}{8\pi\eo r^3}P_2(\cos\theta)=\dfrac{Q_{zz}(3\cos^2\theta-1)}{16\pi\eo r^3}$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proposicion}[Dependencia del origen]\label{prop:t2-origen}
+Si el origen se traslada a $O'$ con $\overrightarrow{OO'}=\vec d$, entonces $\vp_{O'}=\vp_O-Q\,\vec d$. Así:
+\begin{itemize}
+  \item el \emph{primer momento no nulo no depende del origen}: si $Q=0$, $\vp$ es intrínseco; si además $\vp=\vcero$, también lo es $\Qt$;
+  \item si $Q\neq0$, tomando el origen en el centro de carga $\vr_c=\vp_O/Q$ se anula $\vp$.
+\end{itemize}
+\end{proposicion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 2.2. Momentos de una carga puntual}
+\prob{2.2}
+\begin{problema}[Carga puntual fuera del origen]\label{prob:t2-22}
+Una carga puntual $q$ está en el punto $(a,b,c)$. Calcula sus momentos monopolar, dipolar y cuadrupolar. ¿Cuáles cambian si se añade una carga $-q$ en el
+origen?
+\end{problema}
+
+\begin{resolucion}
+\paso{Paso 1: sumas discretas} Con una sola carga y $r_1^2=a^2+b^2+c^2$:
+\[
+  \recuadro{Q=q,\qquad \vp=q\,(a\,\uv x+b\,\uv y+c\,\uv z),}
+\]
+\[
+  \recuadro{Q_{xx}=q(2a^2-b^2-c^2),\quad Q_{yy}=q(2b^2-a^2-c^2),\quad Q_{zz}=q(2c^2-a^2-b^2),}
+\]
+\[
+  \recuadro{Q_{xy}=3qab,\quad Q_{xz}=3qac,\quad Q_{yz}=3qbc.}
+\]
+\paso{Paso 2: carga $-q$ en el origen} Tiene $\vr\,'=\vcero$, así que no aporta nada a $\vp$ ni a $\Qt$ (ambos llevan $\vr\,'$). \emph{Solo cambia $Q$}, que pasa
+a ser $0$.
+\comprueba $\operatorname{Tr}\Qt=q\big[(2a^2-b^2-c^2)+(2b^2-a^2-c^2)+(2c^2-a^2-b^2)\big]=0$.
+\end{resolucion}
+
+\begin{observacion}[Moraleja]
+Con $-q$ añadida el sistema es un dipolo físico de momento $q(a,b,c)$, que ahora sí es independiente del origen. Una carga sola tiene todos los momentos
+no nulos si no está en el origen: «momentos» no es lo mismo que «forma» de la distribución; depende de dónde se ponga el origen.
+\end{observacion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{P2. Tres cargas en un plano}
+\prob{P2}
+\begin{problema}[Parcial 2026, 4]\label{prob:t2-p2}
+En el plano $xy$ hay una carga $q$ en $(a,0)$, otra $q$ en $(-a,0)$ y una carga $q/4$ en $(0,2a)$. (a) Calcula los momentos monopolar, dipolar y
+cuadrupolar. (b) Escribe el potencial en $(r,\theta,\varphi)$ con los tres primeros términos.
+\end{problema}
+
+\input{figuras2/f-tres-cargas}
+
+\begin{resolucion}
+\paso{Paso 1: monopolo y dipolo}
+\[
+  Q=q+q+\tfrac q4=\tfrac94q,\qquad
+  \vp=q\,a\,\uv x+q(-a)\,\uv x+\tfrac q4\,2a\,\uv y=\tfrac{qa}{2}\,\uv y .
+\]
+\paso{Paso 2: cuadrupolo} Todas las cargas tienen $z=0$, luego $Q_{xz}=Q_{yz}=0$; y $Q_{xy}=0$ porque en cada carga $x=0$ o $y=0$. Diagonal, carga a carga
+$(q_i(3x_i^2-r_i^2),\ q_i(3y_i^2-r_i^2),\ q_i(-r_i^2))$:
+\[
+  \begin{aligned}
+  Q_{xx}&=q(3a^2-a^2)+q(3a^2-a^2)+\tfrac q4(0-4a^2)=3qa^2,\\
+  Q_{yy}&=q(-a^2)+q(-a^2)+\tfrac q4(12a^2-4a^2)=0,\\
+  Q_{zz}&=-qa^2-qa^2-\tfrac q4\,4a^2=-3qa^2 .
+  \end{aligned}
+\]
+Traza: $3-0-3=0$.
+\paso{Paso 3: potencial} Con $\vp\cdot\uv r=\tfrac{qa}{2}\sen\theta\sen\varphi$, $\ell_x^2=\sen^2\theta\cos^2\varphi$ y $\ell_z^2=\cos^2\theta$:
+\[
+  \recuadro{\phi(\vr)\simeq\frac{1}{4\pi\eo}\left[\frac{9q}{4r}+\frac{qa\sen\theta\sen\varphi}{2r^2}
+     +\frac{3qa^2}{2r^3}\big(\sen^2\theta\cos^2\varphi-\cos^2\theta\big)\right].}
+\]
+\comprueba Dimensiones: cada término es carga entre longitud. $\vp\parallel\uv y$, como debe: el par de cargas $q$ es simétrico en $x$, y solo la carga
+$q/4$ desplaza el centro de carga hacia $+y$.
+\end{resolucion}
+
+\begin{trampa}
+Olvidar el $-\delta_{jk}r_i^2$ en la diagonal (en particular, $Q_{zz}\neq0$ aunque todas las cargas tengan $z=0$), o el factor $3$ fuera de ella. Y el
+$\tfrac12$ del término cuadrupolar.
+\end{trampa}

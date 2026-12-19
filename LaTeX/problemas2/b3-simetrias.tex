@@ -1,0 +1,101 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Simetrías: qué se anula sin calcular}\label{sec:t2b3}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+Antes de integrar, coloca el origen en el centro de simetría y tacha los momentos nulos. Es lo que más tiempo ahorra.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Simetría (origen en el centro) & Consecuencia\\
+\midrule
+Carga neta nula, $Q=0$ & $\vp$ no depende del origen y domina el potencial lejano\\
+Inversión $\vr\,'\to-\vr\,'$ (barra, caja, esfera centradas) & todos los momentos impares se anulan: $\vp=\vcero$, $\phi_3=0$\\
+Reflexión $x'\to-x'$ & $p_x=0$, \ $Q_{xy}=Q_{xz}=0$ (integrandos impares en $x'$)\\
+Revolución en torno a $z$ & $\vp\parallel\uv z$; $\Qt$ diagonal con $Q_{xx}=Q_{yy}=-\tfrac12Q_{zz}$\\
+Cúbica ($a=b=c$) & $Q_{xx}=Q_{yy}=Q_{zz}$ y traza nula $\Rightarrow\ \Qt=0$\\
+Esférica, $\rho=\rho(r')$ & todos los momentos con $n\geq1$ nulos: $\phi=Q/4\pi\eo r$ \emph{exacto} fuera\\
+$\sigma\propto P_n(\cos\theta')$ sobre una esfera & solo sobrevive el momento de orden $n$ (ortogonalidad de Legendre)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{metodo}{Integrales que anulan momentos}
+\[
+  \int_0^{2\pi}\!\cos\varphi'\,\dd\varphi'=\int_0^{2\pi}\!\sen\varphi'\,\dd\varphi'=\int_0^{2\pi}\!\sen\varphi'\cos\varphi'\,\dd\varphi'=0,
+\]
+\[
+  \int_0^{2\pi}\!\cos^2\varphi'\,\dd\varphi'=\pi,
+\]
+\[
+  \int_0^\pi\cos\theta'\sen\theta'\,\dd\theta'=0,\qquad \int_0^\pi\cos^2\theta'\sen\theta'\,\dd\theta'=\tfrac23,
+\]
+\[
+  \int_{-1}^1P_n(u)P_m(u)\,\dd u=\frac{2\,\delta_{nm}}{2n+1}.
+\]
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 2.5. Distribución con simetría esférica}
+\prob{2.5}
+\begin{problema}[Simetría esférica]\label{prob:t2-25}
+Demuestra que una distribución esférica y esféricamente simétrica tiene momentos dipolar y cuadrupolar nulos si el origen está en su centro.
+\end{problema}
+
+\begin{resolucion}
+\paso{Paso 1: separar variables} Con $\vr\,'=r'\nn'$, $\nn'=(\sen\theta'\cos\varphi',\sen\theta'\sen\varphi',\cos\theta')$ y $\dd V'=r'^2\dd r'\dd\Omega'$, la parte
+radial y la angular se separan:
+\[
+  \vp=\int_0^a\rho(r')\,r'^3\dd r'\ \oint\nn'\,\dd\Omega',\qquad
+  Q_{jk}=\int_0^a\rho(r')\,r'^4\dd r'\ \oint\big(3n'_jn'_k-\delta_{jk}\big)\dd\Omega' .
+\]
+\paso{Paso 2: integrales angulares} $\oint\nn'\,\dd\Omega'=\vcero$ (las componentes llevan $\cos\varphi'$, $\sen\varphi'$ o $\cos\theta'\sen\theta'$). Y
+$\oint n'_jn'_k\,\dd\Omega'=\tfrac{4\pi}{3}\delta_{jk}$, luego
+\[
+  \oint\big(3n'_jn'_k-\delta_{jk}\big)\dd\Omega'=3\cdot\tfrac{4\pi}{3}\delta_{jk}-4\pi\,\delta_{jk}=0
+  \qquad\Longrightarrow\qquad \recuadro{\vp=\vcero,\qquad \Qt=0 .}
+\]
+\comprueba Sin integrar: por simetría $Q_{xx}=Q_{yy}=Q_{zz}$ y la traza es nula, así que son cero; los no diagonales se anulan por reflexión.
+\end{resolucion}
+
+\begin{observacion}[Consecuencia]
+Lo mismo vale para todo $n\geq1$, porque $\oint P_n(\cos\theta')\,\dd\Omega'=0$: fuera de una distribución esférica, $\phi=Q/4\pi\eo r$ \emph{exactamente}.
+Es el teorema de la cáscara del Tema~1, visto desde el desarrollo multipolar.
+\end{observacion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 2.4. Esfera con \texorpdfstring{$\sigma=\sigma_0\cos\theta$}{σ = σ0 cos θ}}
+\prob{2.4}
+\begin{problema}[Esfera con densidad $\sigma_0\cos\theta$]\label{prob:t2-24}
+Calcula el momento dipolar de una distribución superficial sobre una esfera de radio $a$ con densidad $\sigma(\theta)=\sigma_0\cos\theta$.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Revolución en torno a $z$: $p_x=p_y=0$; basta $p_z$.
+  \item Comprueba antes que $Q=0$: así $\vp$ no depende del origen.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: carga total} Con $\dd S'=a^2\sen\theta'\,\dd\theta'\dd\varphi'$:
+$Q=\sigma_0a^2\,2\pi\displaystyle\int_0^\pi\cos\theta'\sen\theta'\,\dd\theta'=0$.
+\paso{Paso 2: momento dipolar} Con $z'=a\cos\theta'$:
+\[
+  p_z=\oint z'\sigma\,\dd S'=\sigma_0a^3\int_0^{2\pi}\!\!\dd\varphi'\int_0^\pi\cos^2\theta'\sen\theta'\,\dd\theta'=\sigma_0a^3\cdot2\pi\cdot\tfrac23,
+  \qquad
+  \recuadro{\vp=\frac{4\pi}{3}\,a^3\sigma_0\,\uv z .}
+\]
+\comprueba $\sigma\propto P_1(\cos\theta')$, así que por ortogonalidad solo hay término dipolar: fuera de la esfera, $\phi=\dfrac{p\cos\theta}{4\pi\eo r^2}$
+\emph{exactamente}, y $\Qt=0$.
+\end{resolucion}
+
+\begin{observacion}[Conexión con el Tema~4]
+Es la carga $\sigmaP=\vP\cdot\nn=P\cos\theta$ de una esfera uniformemente polarizada con $P=\sigma_0$: su momento es $\vp=\tfrac43\pi a^3\vP$, el volumen por la
+polarización.
+\end{observacion}

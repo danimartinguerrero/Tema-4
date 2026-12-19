@@ -1,0 +1,52 @@
+% =============================================================================
+\clearpage
+\section{Consejos y resultados}\label{sec:t2b5}
+% =============================================================================
+
+\begin{metodo}{Método en seis pasos}
+\begin{enumerate}[label=\arabic*)]
+  \item \textbf{Origen y ejes}: en el centro de simetría, con $z$ sobre el eje de revolución o los ejes según las aristas. Escribe $\dd q'$, $\vr\,'$ y los límites.
+  \item \textbf{Simetrías}: tacha con la tabla de la \cref{sec:t2b3} los momentos nulos antes de calcular nada.
+  \item \textbf{Cuántos términos}: solo si piden un error; $\phi_n/\phi_0\lesssim(d/r)^n$, y con $r>10d$ y 1\,\%, hasta el cuadrupolar.
+  \item \textbf{Momentos en orden} $Q\to\vp\to\Qt$: sumas si es discreta; integrales separables si es continua; con revolución, solo $Q_{zz}$; con carga en un eje,
+        el atajo \eqref{eq:t2-eje}.
+  \item \textbf{Potencial} con \eqref{eq:t2-desarrollo}; campo con el gradiente en esféricas si lo piden.
+  \item \textbf{Comprobar}: traza nula, dimensiones, límite $Q/4\pi\eo r$, signo de $Q_{zz}$ coherente con la forma.
+\end{enumerate}
+\end{metodo}
+
+\begin{consejo}[Los diez consejos que más rentan]
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{La traza es gratis}: $Q_{xx}+Q_{yy}+Q_{zz}=0$ detecta casi todos los errores de signo. Compruébala siempre.
+  \item \textbf{El $\tfrac12$ del cuadrupolo}: el término es $\dfrac{1}{8\pi\eo r^3}\sum Q_{jk}\ell_j\ell_k$, no $\dfrac{1}{4\pi\eo r^3}$.
+  \item \textbf{Diagonal y fuera de ella}: $Q_{xx}=\int(2x'^2-y'^2-z'^2)\dd q'$ lleva el $-r'^2$; $Q_{xy}=3\int x'y'\dd q'$ lleva el $3$. Una carga en $z=0$ \emph{sí}
+        contribuye a $Q_{zz}$.
+  \item \textbf{Una carga en el origen} solo cambia $Q$: no aporta a $\vp$ ni a $\Qt$.
+  \item \textbf{Di el origen} si $Q\neq0$: $\vp$ depende de él. El primer momento no nulo es intrínseco.
+  \item \textbf{Revolución}: calcula solo $Q_{zz}$ y usa $Q_{xx}=Q_{yy}=-\tfrac12Q_{zz}$ y $\phi_2=\dfrac{Q_{zz}(3\cos^2\theta-1)}{16\pi\eo r^3}$.
+  \item \textbf{Carga en un eje}: no construyas el tensor; integra $\int z'^n\lambda\,\dd z'$ y multiplica por $P_n$ del coseno director de ese eje.
+  \item \textbf{$\theta'$ no es $\theta$}: $\theta'$ es el ángulo entre $\vr$ y $\vr\,'$; solo coincide con la colatitud del punto campo si la fuente está en el
+        eje $+z$.
+  \item \textbf{En esféricas}, separa la parte radial y la angular: casi siempre es una integral en $\varphi'$ o en $\theta'$ la que anula el momento.
+  \item \textbf{Lectura de $Q_{zz}$} (carga positiva con revolución): $Q_{zz}>0$ alargada según $z$, $Q_{zz}<0$ achatada, $Q_{zz}=0$ esférica (o cúbica).
+\end{enumerate}
+\end{consejo}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.85}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Problema & Resultado\\
+\midrule
+P1. Dipolo & $\vE=\dfrac{p}{4\pi\eo r^3}(2\cos\theta\,\uv r+\sen\theta\,\uv\theta)$; \ $\vE\perp\vp$ en $\cos\theta_0=1/\sqrt3$ ($54{,}7^\circ$)\\
+2.2. Carga en $(a,b,c)$ & $Q=q$, $\vp=q(a,b,c)$, $Q_{xx}=q(2a^2-b^2-c^2)$, $Q_{xy}=3qab$; con $-q$ en el origen solo cambia $Q$\\
+P2. Tres cargas & $Q=\tfrac94q$, \ $\vp=\tfrac{qa}{2}\uv y$, \ $\Qt=\operatorname{diag}(3qa^2,0,-3qa^2)$\\
+2.5. Simetría esférica & $\vp=\vcero$, \ $\Qt=0$; \ $\phi=Q/4\pi\eo r$ exacto fuera\\
+2.4. Esfera $\sigma_0\cos\theta$ & $Q=0$, \ $\vp=\tfrac43\pi a^3\sigma_0\,\uv z$; potencial exterior exactamente dipolar\\
+2.1. Barra & $\phi\simeq\dfrac{\lambda\ell}{4\pi\eo r}+\dfrac{\lambda\ell^3(3\cos^2\theta-1)}{96\pi\eo r^3}$\\
+P3. Segmento $\lambda=ky$ & $Q=\tfrac{k\ell^2}{2}$, \ $\vp=\tfrac{k\ell^3}{3}\uv y$, \ $Q_{yy}=\tfrac{k\ell^4}{2}$, \ $Q_{xx}=Q_{zz}=-\tfrac{k\ell^4}{4}$\\
+2.3. Paralelepípedo & $\vp=\vcero$, \ $Q_{xx}=\tfrac Q3(2a^2-b^2-c^2)$ y cíclicos; \ $\Qt=0$ si es un cubo\\
+\bottomrule
+\end{tabularx}
+\end{center}

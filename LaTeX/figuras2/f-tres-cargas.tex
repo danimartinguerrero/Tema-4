@@ -1,0 +1,17 @@
+% Figura: tres cargas en el plano xy (parcial 2026, pregunta 4).
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[texto!60!fondo, ->] (-2.0,0) -- (2.2,0) node[right, etiq] {$x$};
+  \draw[texto!60!fondo, ->] (0,-0.5) -- (0,2.8) node[above, etiq] {$y$};
+  \fill[cargapos] (1,0) circle (2.4pt) (-1,0) circle (2.4pt) (0,2) circle (1.8pt);
+  \node[cpos, below] at (1,-0.08) {$q$};
+  \node[cpos, below] at (-1,-0.08) {$q$};
+  \node[cpos, anchor=west] at (0.12,2) {$q/4$};
+  \draw[cota] (0,-0.72) -- (1,-0.72); \node[etiqt] at (0.5,-0.92) {$a$};
+  \draw[cota] (-0.38,0) -- (-0.38,2) node[midway, left, etiqt] {$2a$};
+  \draw[vecP] (0.35,0.25) -- (0.35,0.95) node[right, etiq, text=campoP] {$\vp$};
+\end{tikzpicture}
+\caption{\Cref{prob:t2-p2}. El par de cargas $q$ es simétrico en $x$; solo la carga $q/4$ desplaza el centro de carga hacia $+y$, de ahí $\vp\parallel\uv y$.}
+\label{fig:t2-tres-cargas}
+\end{figure}

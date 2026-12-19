@@ -1,0 +1,65 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{El dipolo eléctrico}\label{sec:t2b1}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{definicion}[Dipolo]
+Dos cargas $\pm q$ separadas por $\vec\ell$ (de $-q$ a $+q$) tienen momento dipolar $\vp=q\vec\ell$ $[\si{C\,m}]$. El \emph{dipolo puntual} es el límite
+$q\to\infty$, $\ell\to0$ con $q\vec\ell$ fijo.
+\end{definicion}
+
+\begin{proposicion}[Potencial y campo de un dipolo en el origen]\label{prop:t2-dipolo}
+\begin{equation}\label{eq:t2-dipolo}
+  \begin{gathered}
+  \phi_d=\frac{\vp\cdot\uv r}{4\pi\eo r^2}\ \xrightarrow{\ \vp=p\uv z\ }\ \frac{p\cos\theta}{4\pi\eo r^2},\\
+  \vE_d=\frac{3(\vp\cdot\uv r)\,\uv r-\vp}{4\pi\eo r^3}=\frac{p}{4\pi\eo r^3}\big(2\cos\theta\,\uv r+\sen\theta\,\uv\theta\big).
+  \end{gathered}
+\end{equation}
+Decaen como $1/r^2$ y $1/r^3$, un orden más rápido que los de una carga. Si el dipolo está en $\vr\,'$, se cambia $\vr\to\vR=\vr-\vr\,'$.
+\end{proposicion}
+
+\begin{metodo}{Lo que conviene saber del dipolo}
+\begin{itemize}
+  \item \textbf{Eje y ecuador}: en el eje $\vE=2\vp/4\pi\eo r^3$; en el plano ecuatorial $\vE=-\vp/4\pi\eo r^3$ (la mitad y opuesto).
+  \item \textbf{Equipotenciales} $r^2=K\cos\theta$ (el plano ecuatorial es $\phi=0$); \textbf{líneas de campo} $r=C\sen^2\theta$, de
+        $\dfrac{\dd r}{r\,\dd\theta}=\dfrac{E_r}{E_\theta}$.
+  \item \textbf{Campo desde el potencial} en esféricas: $E_r=-\partial_r\phi$, \ $E_\theta=-\dfrac1r\partial_\theta\phi$, \ $E_\varphi=-\dfrac{1}{r\sen\theta}\partial_\varphi\phi$.
+  \item \textbf{Origen del resultado}: con $-q$ en el origen y $+q$ en $\vec\ell$, $\dfrac{1}{|\vr-\vec\ell|}\simeq\dfrac1r\Big(1+\dfrac{\vec\ell\cdot\uv r}{r}\Big)$. Es el
+        mismo Taylor de $1/R$ que genera todo el desarrollo multipolar.
+\end{itemize}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{P1. Campo del dipolo y ángulo de campo perpendicular}
+\prob{P1}
+\begin{problema}[Parcial 2026, 3]\label{prob:t2-p1}
+(a) A partir del potencial del dipolo, obtén su campo en esféricas para un dipolo en el origen orientado según $z$. (b) Obtén el ángulo $\theta_0$ para el que
+el campo es perpendicular al dipolo.
+\end{problema}
+
+\begin{resolucion}
+\paso{(a) Gradiente en esféricas} Con $\phi=\dfrac{p\cos\theta}{4\pi\eo r^2}$, que no depende de $\varphi$:
+\[
+  E_r=-\frac{\partial\phi}{\partial r}=\frac{2p\cos\theta}{4\pi\eo r^3},\qquad
+  E_\theta=-\frac1r\frac{\partial\phi}{\partial\theta}=\frac{p\sen\theta}{4\pi\eo r^3},
+\]
+\[
+  \recuadro{\vE=\frac{p}{4\pi\eo r^3}\big(2\cos\theta\,\uv r+\sen\theta\,\uv\theta\big).}
+\]
+\paso{(b) Condición $\vE\perp\vp$} Se pide $E_z=\vE\cdot\uv z=0$, con $\uv z=\cos\theta\,\uv r-\sen\theta\,\uv\theta$:
+\[
+  2\cos^2\theta_0-\sen^2\theta_0=0\ \Longrightarrow\ 3\cos^2\theta_0-1=0\ \Longrightarrow\
+  \recuadro{\cos\theta_0=\frac{1}{\sqrt3},\quad \theta_0\simeq54{,}7^\circ .}
+\]
+\comprueba En $\theta=0$ el campo es paralelo a $\vp$ (eje) y en $\theta=\pi/2$ antiparalelo (ecuador); entre medias tiene que pasar por perpendicular. Es el
+mismo ángulo en el que se anula $P_2(\cos\theta)$, el cono nodal del término cuadrupolar (\cref{fig:t2-dipolo}).
+\end{resolucion}
+
+\input{figuras2/f-dipolo}
+
+\begin{trampa}
+Proyectar mal $\uv z$: $\uv z=\cos\theta\,\uv r-\sen\theta\,\uv\theta$ (con signo menos). Y olvidar el factor $1/r$ en $E_\theta$.
+\end{trampa}

@@ -1,0 +1,57 @@
+% =============================================================================
+%  Tema 2. Desarrollo multipolar: teoría esencial y problemas resueltos
+%  Versión sintética: cada bloque de teoría va seguido de los problemas que la
+%  usan (hoja 2.1–2.5 y preguntas de los parciales de 2025 y 2026).
+% =============================================================================
+\thispagestyle{plain}
+\raggedbottom
+\newcommand{\estrategia}[1]{\begin{consejo}[Estrategia]#1\end{consejo}}
+\newcommand{\comprueba}{\paso{Comprobación}}
+\newcommand{\prob}[1]{\renewcommand{\numprob}{#1}}
+\newcommand{\Qt}{\mathsf Q}            % tensor cuadrupolar
+\newcommand{\kk}{\frac{1}{4\pi\eo}}
+
+\begin{center}
+  {\small\color{tenue}\espaciado{Electromagnetismo I}\quad$\cdot$\quad\espaciado{Tema 2}}\\[1.0em]
+  {\fuentetitulo\fontsize{22}{26}\selectfont Desarrollo multipolar}\\[0.5em]
+  {\large Teoría esencial y problemas resueltos}\\[0.8em]
+  {\color{acentoA}\rule{2.6cm}{0.6pt}}\\[0.8em]
+  \begin{minipage}{0.86\textwidth}\centering\small\itshape
+  Versión sintética: lo justo de teoría, los problemas resueltos y los atajos que ahorran cálculo
+  \end{minipage}
+\end{center}
+
+\begin{consejo}[Cómo usar este documento]
+Cada bloque empieza con la teoría imprescindible y sigue con los problemas que la aplican. Hay pocos tipos de ejercicio: o te piden los
+\emph{momentos} ($Q$, $\vp$, $\Qt$) de una distribución, o el \emph{potencial aproximado} lejos de ella, a veces con una cota de error. Casi todo el
+trabajo se ahorra mirando antes las simetrías (\cref{sec:t2b3}).
+Notación: $\vr$ punto campo, $\vr\,'$ punto fuente; $\ell_j=x_j/r$ son los cosenos directores del punto campo
+($\ell_x=\sen\theta\cos\varphi$, $\ell_y=\sen\theta\sen\varphi$, $\ell_z=\cos\theta$), que no hay que confundir con la longitud $\ell$ de una barra.
+\end{consejo}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bloque & Herramienta central & Problemas\\
+\midrule
+\ref{sec:t2b1}. El dipolo & $\phi=\dfrac{\vp\cdot\uv r}{4\pi\eo r^2}$, \ $\vE=\dfrac{3(\vp\cdot\uv r)\uv r-\vp}{4\pi\eo r^3}$ & P1\\[4pt]
+\ref{sec:t2b2}. Momentos multipolares & $Q$, \ $\vp=\int\vr\,'\dd q$, \ $Q_{jk}=\int(3x'_jx'_k-\delta_{jk}r'^2)\dd q$ & 2.2, P2\\
+\ref{sec:t2b3}. Simetrías & qué momentos se anulan sin calcular & 2.5, 2.4\\
+\ref{sec:t2b4}. Distribuciones continuas y error & atajo del eje, $\phi_n/\phi_0\lesssim(d/r)^n$ & 2.1, P3, 2.3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent{\small\color{tenue}P1: parcial 2026, pregunta 3. \ P2: parcial 2026, pregunta 4. \ P3: parcial 2025, pregunta 4.}
+
+\medskip
+{\small\tableofcontents}
+\newpage
+
+\input{problemas2/b1-dipolo}
+\input{problemas2/b2-momentos}
+\input{problemas2/b3-simetrias}
+\input{problemas2/b4-continuas}
+\input{problemas2/b5-cierre}

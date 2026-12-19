@@ -1,0 +1,132 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Distribuciones continuas y error al truncar}\label{sec:t2b4}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{proposicion}[Atajo para cargas sobre un eje]\label{prop:t2-eje}
+Si toda la carga está sobre el eje $z$, con $\dd q'=\lambda(z')\,\dd z'$, entonces $r'^nP_n(\cos\theta')=z'^n\,P_n(\cos\theta)$ (también para $z'<0$, por la paridad
+de $P_n$), y
+\begin{equation}\label{eq:t2-eje}
+  \boxed{\;\phi(\vr)=\frac{1}{4\pi\eo}\sum_{n=0}^\infty\frac{P_n(\cos\theta)}{r^{n+1}}\int z'^n\lambda(z')\,\dd z'\;}
+\end{equation}
+Basta calcular las integrales $\int z'^n\lambda\,\dd z'$. Si la carga está sobre otro eje (por ejemplo $y$), se cambia $\cos\theta$ por el coseno director
+de ese eje ($\ell_y=\sen\theta\sen\varphi$).
+\end{proposicion}
+
+\begin{proposicion}[Cota del error al truncar]\label{prop:t2-error}
+Para carga de un solo signo de tamaño característico $d$, cada término es menor que el anterior en un factor $d/r$:
+\[
+  \frac{\phi_n}{\phi_0}\lesssim\Big(\frac dr\Big)^n .
+\]
+Con $r>10d$ y error menor del 1\,\% hay que llegar a $n=2$ (monopolar, dipolar y cuadrupolar). Si toda la carga cabe en una esfera de radio $a$, la cota
+rigurosa es $\dfrac{|\phi-\phi^{(N)}|}{|\phi_0|}\leq\dfrac{(a/r)^{N+1}}{1-a/r}$.
+\end{proposicion}
+
+\begin{trampa}[Cuándo no vale el criterio]
+Si hay cargas de los dos signos ($Q$ pequeña o nula), el error se compara con el primer término \emph{no nulo}, no con $\phi_0$. Y si por simetría un término
+es nulo (por ejemplo $\phi_1$ o $\phi_3$), el error real es aún menor.
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 2.1. Barra cargada vista desde lejos}
+\prob{2.1}
+\begin{problema}[Barra uniforme]\label{prob:t2-21}
+Calcula, con un error menor del 1\,\%, el campo y el potencial de una barra de longitud $\ell$ y densidad uniforme $\lambda$ en puntos a distancia mayor
+que $10\ell$.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Origen en el centro y $z$ a lo largo de la barra: revolución e inversión, luego $\vp=\vcero$.
+  \item Criterio de error con $d=\ell$: hasta $n=2$. Atajo del eje, \eqref{eq:t2-eje}.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: integrales del eje}
+\[
+  \int_{-\ell/2}^{\ell/2}\lambda\,\dd z'=\lambda\ell,\qquad \int_{-\ell/2}^{\ell/2}z'\lambda\,\dd z'=0,\qquad
+  \int_{-\ell/2}^{\ell/2}z'^2\lambda\,\dd z'=\frac{\lambda\ell^3}{12}.
+\]
+\paso{Paso 2: potencial} Con $P_2=\tfrac12(3\cos^2\theta-1)$:
+\[
+  \recuadro{\phi(\vr)\simeq\frac{\lambda\ell}{4\pi\eo r}+\frac{\lambda\ell^3\,(3\cos^2\theta-1)}{96\pi\eo r^3}.}
+\]
+\paso{Paso 3: campo} $E_r=-\partial_r\phi$, $E_\theta=-\tfrac1r\partial_\theta\phi$, con $\partial_\theta(3\cos^2\theta-1)=-6\sen\theta\cos\theta$:
+\[
+  \recuadro{\vE\simeq\left[\frac{\lambda\ell}{4\pi\eo r^2}+\frac{\lambda\ell^3(3\cos^2\theta-1)}{32\pi\eo r^4}\right]\uv r+\frac{\lambda\ell^3\sen\theta\cos\theta}{16\pi\eo r^4}\,\uv\theta .}
+\]
+\comprueba $Q_{zz}=\int\lambda(3z'^2-z'^2)\dd z'=\lambda\ell^3/6>0$: carga alargada según $z$. Con la cota rigurosa ($a=\ell/2$, $a/r<1/20$) y $\phi_1=0$, el monopolo
+solo ya tendría un error $\leq(1/20)^2/(1-1/20)\simeq0{,}26$\,\%; el término cuadrupolar lo reduce aún más.
+\end{resolucion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{P3. Segmento con densidad lineal \texorpdfstring{$\lambda=ky$}{λ = ky}}
+\prob{P3}
+\begin{problema}[Parcial 2025, 4]\label{prob:t2-p3}
+Un segmento de longitud $\ell$ sobre el eje $y$, con un extremo en el origen, tiene densidad $\lambda(y)=ky$. (a) Calcula los momentos monopolar, dipolar y
+cuadrupolar. (b) Escribe el potencial aproximado con los tres primeros términos.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Carga sobre el eje $y$ con $\vr\,'=y'\uv y$: integrales de una variable.
+  \item No hay inversión (el segmento empieza en el origen): $\vp\neq\vcero$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: momentos} Con $\dd q'=ky'\,\dd y'$, $y'\in[0,\ell]$ y $r'^2=y'^2$:
+\[
+  Q=\int_0^\ell ky'\,\dd y'=\frac{k\ell^2}{2},\qquad \vp=\int_0^\ell ky'^2\,\dd y'\,\uv y=\frac{k\ell^3}{3}\,\uv y,
+\]
+\[
+  Q_{yy}=\int_0^\ell ky'\,(3y'^2-y'^2)\,\dd y'=\frac{k\ell^4}{2},\qquad Q_{xx}=Q_{zz}=-\int_0^\ell ky'^3\,\dd y'=-\frac{k\ell^4}{4},\qquad Q_{j\neq k}=0 .
+\]
+Traza: $\tfrac12-\tfrac14-\tfrac14=0$.
+\paso{Paso 2: potencial} Con $\ell_x^2+\ell_z^2=1-\ell_y^2$, el término cuadrupolar es $\dfrac{1}{2r^3}\dfrac{k\ell^4}{4}\big(3\ell_y^2-1\big)$, y con
+$\ell_y=\sen\theta\sen\varphi$,
+\[
+  \recuadro{\phi(\vr)\simeq\frac{k\ell^2}{4\pi\eo r}\left[\frac12+\frac13\,\frac{\ell}{r}\sen\theta\sen\varphi+\frac18\Big(\frac{\ell}{r}\Big)^2\big(3\sen^2\theta\sen^2\varphi-1\big)\right].}
+\]
+\comprueba Con el atajo del eje (en $y$) sale lo mismo:
+\[
+  \phi_2=\kk\,\frac{P_2(\ell_y)}{r^3}\int_0^\ell y'^2\,ky'\,\dd y'=\kk\,\frac{k\ell^4(3\ell_y^2-1)}{8r^3}.
+\]
+\end{resolucion}
+
+\begin{observacion}[El dipolo depende del origen]
+Como $Q\neq0$, $\vp$ depende del origen: con el origen en el centro de carga, $y_c=p/Q=\tfrac23\ell$, el momento dipolar se anula.
+\end{observacion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 2.3. Paralelepípedo uniformemente cargado}
+\prob{2.3}
+\begin{problema}[Paralelepípedo]\label{prob:t2-23}
+Una carga $Q$ está repartida uniformemente en un paralelepípedo de lados $2a$, $2b$ y $2c$, todos del orden de $d$. Calcula el potencial con un error menor
+del 1\,\% a distancias mayores que $10d$.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Origen en el centro y ejes según las aristas: inversión ($\vp=\vcero$) y tres planos de reflexión ($Q_{j\neq k}=0$).
+  \item Hasta $n=2$; solo hay que calcular la diagonal de $\Qt$, con integrales separables.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: una integral} Con $\rho=Q/8abc$,
+\[
+  \int x'^2\,\dd V'=\int_{-a}^{a}x'^2\dd x'\cdot2b\cdot2c=\frac{2a^3}{3}\cdot4bc
+  \qquad\Longrightarrow\qquad \rho\int x'^2\,\dd V'=\frac{Q\,a^2}{3},
+\]
+y análogamente con $b$ y $c$.
+\paso{Paso 2: diagonal del tensor}
+\[
+  Q_{xx}=\rho\int(2x'^2-y'^2-z'^2)\dd V'=\frac Q3\,(2a^2-b^2-c^2),\quad\text{y cíclicos.}
+\]
+\paso{Paso 3: potencial} Con $\Qt$ diagonal, $\phi_2=\dfrac{Q_{xx}x^2+Q_{yy}y^2+Q_{zz}z^2}{8\pi\eo r^5}$:
+\[
+  \recuadro{\phi(\vr)\simeq\frac{Q}{4\pi\eo r}+\frac{Q}{24\pi\eo r^5}\Big[x^2(2a^2-b^2-c^2)+y^2(2b^2-a^2-c^2)+z^2(2c^2-a^2-b^2)\Big].}
+\]
+\comprueba Traza nula. Para un cubo ($a=b=c$) el término cuadrupolar se anula y como el término octupolar también es nulo por inversión, el cubo se ve como una carga puntual salvo correcciones de orden $1/r^5$.
+\end{resolucion}
