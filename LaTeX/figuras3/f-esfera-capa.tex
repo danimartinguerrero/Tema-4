@@ -1,0 +1,30 @@
+% Figura: esfera de radio a dentro de una capa conductora b<r<c (parcial 2026, 6),
+% en el estado Q1 = 1, Q2 = 0.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % capa gruesa y esfera
+  \fill[conductor, even odd rule] (0,0) circle (2.1) (0,0) circle (1.55);
+  \draw[texto, line width=0.6pt] (0,0) circle (2.1) (0,0) circle (1.55);
+  \fill[conductor] (0,0) circle (0.8);
+  \draw[texto, line width=0.6pt] (0,0) circle (0.8);
+  % cargas por caras
+  \foreach \a in {0,45,...,315} \node[cpos] at (\a:0.62) {$+$};
+  \foreach \a in {22.5,67.5,...,337.5} \node[cneg] at (\a:1.70) {$-$};
+  \foreach \a in {22.5,67.5,...,337.5} \node[cpos] at (\a:1.94) {$+$};
+  % radios, acotados debajo del dibujo
+  \draw[tenue, line width=0.35pt, dash pattern=on 1.5pt off 1.5pt] (0,-2.25) -- (0,-3.35);
+  \draw[cota] (0,-2.5) -- (0.8,-2.5);  \node[etiqt, anchor=west] at (0.85,-2.5) {$a$};
+  \draw[cota] (0,-2.85) -- (1.55,-2.85); \node[etiqt, anchor=west] at (1.6,-2.85) {$b$};
+  \draw[cota] (0,-3.2) -- (2.1,-3.2);  \node[etiqt, anchor=west] at (2.15,-3.2) {$c$};
+  \node[etiq] at (0,0) {$1$};
+  \draw[tenue, line width=0.4pt] (45:2.0) -- (2.9,1.6);
+  \node[etiq, anchor=west] at (2.95,1.6) {conductor $2$};
+  \node[etiq, anchor=west] at (2.95,0.55) {$+1$ en $r=a$};
+  \node[etiq, anchor=west] at (2.95,0.0) {$-1$ en $r=b$};
+  \node[etiq, anchor=west] at (2.95,-0.55) {$+1$ en $r=c$};
+\end{tikzpicture}
+\caption{\Cref{prob:t3-p2}, estado $Q_1=1$, $Q_2=0$. La capa queda neutra con $-1$ en su cara interior y $+1$ en la exterior; hay campo entre $a$ y $b$
+y fuera de $c$, y es nulo en el metal.}
+\label{fig:t3-esfera-capa}
+\end{figure}

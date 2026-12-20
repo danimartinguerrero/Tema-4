@@ -1,0 +1,57 @@
+% =============================================================================
+\clearpage
+\section{Consejos y resultados}\label{sec:t3b6}
+% =============================================================================
+
+\begin{metodo}{Mapa de decisión}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Lo que pide el enunciado & Qué hacer\\
+\midrule
+Potencial o campo de un conductor aislado; ruptura; efecto punta & $\phi=kQ/R$, $E_{\rm sup}=\sigma/\eo=\phi/R$ (3.1)\\
+Esferas o cilindros concéntricos con cargas, tierras o baterías & Caras, Gauss en cada hueco, cadena de potenciales (3.2, P1)\\
+«Coeficientes de potencial / de capacidad e influencia» & Camino B con estados de carga unidad; invertir; comprobar signos (P2)\\
+¿Qué signo tiene\ldots? ¿Cuál está a mayor potencial? & $\phi=PQ$ o $Q=C\phi$ con los signos de los coeficientes; argumento de las líneas (P3)\\
+Capacidad de un condensador & Gauss entre armaduras, $\Delta V$, $C=Q/\Delta V$ (3.4)\\
+Placas con cargas cualesquiera & Cuatro caras: conservación y $\vE=\vcero$ en cada placa (3.5)\\
+Esferas pequeñas y lejanas; tierras sucesivas & $p_{ii}\simeq k/R$, $p_{ij}\simeq k/d$; una ecuación por etapa (3.6, 3.7)\\
+\bottomrule
+\end{tabularx}
+\end{metodo}
+
+\begin{consejo}[Los diez consejos que más rentan]
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Cuenta ecuaciones}: cada conductor da una; si el dato es $Q$, la incógnita es $\phi$, y al revés. Si no cuadra, falta una condición.
+  \item \textbf{Tierra $\neq$ descargado}: $\phi=0$ no implica $Q=0$, y un neutro no está a potencial cero.
+  \item \textbf{$p_{ij}$ con los demás neutros; $c_{ij}$ con los demás a tierra}. Es el error de definición más frecuente.
+  \item \textbf{Regla de las caras antes que Gauss}: cara interior $=-Q_{\rm enc}$, exterior $=$ el resto.
+  \item \textbf{El más externo, gratis}: $\phi_N=kQ_{\rm tot}/R_N$. Si la carga total es nula, está a potencial cero sin estar a tierra.
+  \item \textbf{Las cáscaras neutras no cambian el campo}: solo toman el potencial de su radio.
+  \item \textbf{Atajo de variaciones}: $\Delta\phi_i=\sum_jp_{ij}\Delta Q_j$, sumando solo sobre los conductores cuya carga cambia.
+  \item \textbf{Comprueba la matriz}: simetría, $p_{ij}>0$, $c_{ij}<0$, $c_{jj}\geq-\sum_{i\neq j}c_{ij}$ y $C=1/(p_{11}+p_{22}-2p_{12})$.
+  \item \textbf{Las líneas solo bajan de potencial}: con eso se contestan casi todas las preguntas de signos y de densidades.
+  \item \textbf{Por etapas, congela la carga}, no el potencial: la esfera desconectada conserva $Q$, y su $\phi$ cambia con las vecinas.
+\end{enumerate}
+\end{consejo}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.85}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Problema & Resultado\\
+\midrule
+3.1. Globo & $\phi_{\max}=E_{\rm rup}R=150\ \mathrm{kV}$\\
+3.2. Cuatro esferas & $Q_1=4\pi\eo V_0\dfrac{R_1R_4}{R_4-R_1}$, \ $\phi_{2,3}=V_0\dfrac{R_1(R_4-R_{2,3})}{R_{2,3}(R_4-R_1)}$\\
+P1. Concéntricas, interior a tierra & $q'_a=-2q$, \ $\Delta\phi_c=-\dfrac{q}{4\pi\eo a}$\\
+P2. Esfera y capa & $p_{11}=k\big(\tfrac1a-\tfrac1b+\tfrac1c\big)$, $p_{12}=p_{22}=\tfrac kc$; $C=c_{11}=4\pi\eo\dfrac{ab}{b-a}$, $c_{22}=4\pi\eo\big(\tfrac{ab}{b-a}+c\big)$\\
+P3. Signos & $\phi_1\leq\phi_2<0$; $Q_1<0<Q_2,Q_3$ y $Q_{\rm tot}\leq0$; $\sigma_1\leq0$, $\sigma_{2,3}\geq0$\\
+3.4. Cilíndrico & $C/\ell=2\pi\eo/\ln(b/a)$\\
+3.5. Placas & $C=\eo A/d$; \ $q_1=q_4=\tfrac12(Q_1+Q_2)$, \ $q_2=-q_3=\tfrac12(Q_1-Q_2)$\\
+3.6. Alineadas & $\phi_2=\dfrac{Q}{4\pi\eo}\dfrac{2d^2+Rd-4R^2}{Rd(2d+R)}$\\
+3.7. Triángulo & $q_1=-\dfrac{2qa}{b}$, \ $q_2=-\dfrac{qa(b-2a)}{b^2}$, \ $q_3=\dfrac{qa^2(3b-2a)}{b^3}$\\
+\bottomrule
+\end{tabularx}
+\end{center}

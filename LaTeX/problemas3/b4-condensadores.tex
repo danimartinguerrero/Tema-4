@@ -1,0 +1,108 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Condensadores y placas}\label{sec:t3b4}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{definicion}[Condensador]
+Dos conductores en influencia total con cargas $+Q$ y $-Q$. Su capacidad, $C=Q/(\phi_+-\phi_-)$, solo depende de la geometría.
+\end{definicion}
+
+\begin{metodo}{Método directo con Gauss}
+\begin{enumerate}[label=\arabic*)]
+  \item Carga $+Q$ en una armadura y $-Q$ en la otra (por unidad de longitud o de área si es infinito).
+  \item Campo entre armaduras con Gauss: la gaussiana solo encierra la armadura interior.
+  \item $\Delta V=\displaystyle\int_+^-\vE\cdot\dl>0$: es el área bajo $E(r)$ entre las armaduras.
+  \item $C=Q/\Delta V$; la carga debe cancelarse.
+  \item Comprobar con armaduras próximas ($b=a+d$, $d\ll a$): debe salir $C\to\eo A/d$.
+\end{enumerate}
+\end{metodo}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{@{}llll@{}}
+\toprule
+& Esférico ($a<b$) & Cilíndrico ($a<b$) & Plano\\
+\midrule
+$E$ entre armaduras & $\dfrac{kQ}{r^2}$ & $\dfrac{\lambda}{2\pi\eo r}$ & $\dfrac{Q}{\eo A}$\\
+Capacidad & $4\pi\eo\dfrac{ab}{b-a}$ & $\dfrac C\ell=\dfrac{2\pi\eo}{\ln(b/a)}$ & $\eo\dfrac Ad$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{observacion}[Por qué no se usan coeficientes en los casos infinitos]
+Un cilindro o un plano infinito cargado tiene potencial divergente respecto del infinito, así que $\phi(\infty)=0$ no sirve y los $p_{ij}$ no están
+definidos. Solo hace falta la diferencia de potencial entre armaduras, que es finita.
+\end{observacion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 3.4. Condensador cilíndrico}
+\prob{3.4}
+\begin{problema}[Capacidad por unidad de longitud]\label{prob:t3-34}
+Un condensador cilíndrico se compone de dos cilindros conductores coaxiales de radios $a<b$. Calcula su capacidad por unidad de longitud.
+\end{problema}
+
+\begin{resolucion}
+\paso{Paso 1: cargas y Gauss} Con $\pm\lambda$ por unidad de longitud y un cilindro coaxial de radio $a<r<b$ y longitud $\ell$ (las tapas no aportan
+flujo):
+\[
+  E\,2\pi r\ell=\frac{\lambda\ell}{\eo}\quad\Longrightarrow\quad\vE=\frac{\lambda}{2\pi\eo r}\,\uv r .
+\]
+\paso{Paso 2: diferencia de potencial}
+\[
+  \Delta V=\int_a^b\frac{\lambda}{2\pi\eo r}\dd r=\frac{\lambda}{2\pi\eo}\ln\frac ba .
+\]
+\paso{Paso 3: capacidad}
+\[
+  \recuadro{\frac C\ell=\frac{\lambda}{\Delta V}=\frac{2\pi\eo}{\ln(b/a)}.}
+\]
+\comprueba Con $b=a+d$ y $d\ll a$, $\ln(1+d/a)\simeq d/a$ y $C/\ell\simeq\eo\,2\pi a/d$: el plano, con área $2\pi a$ por unidad de longitud.
+\end{resolucion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 3.5. Placas paralelas con cargas cualesquiera}
+\prob{3.5}
+\begin{problema}[Condensador plano y reparto por caras]\label{prob:t3-35}
+Dos conductores planos paralelos de área $A$ están separados una distancia $d$. Despreciando los bordes, calcula la capacidad. Si las cargas de los
+conductores son $Q_1$ y $Q_2$, calcula la carga de cada una de sus caras.
+\end{problema}
+
+\input{figuras3/f-placas}
+
+\estrategia{\begin{itemize}
+  \item Cada cara es un plano cargado que crea $q_i/2\eo A$ a cada lado. Cuatro incógnitas $q_1,\dots,q_4$.
+  \item Cuatro ecuaciones: dos de conservación de la carga y dos de campo nulo dentro de cada placa.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: capacidad} Con $Q_1=Q$ y $Q_2=-Q$, Gauss con una caja que tiene una tapa en el metal da $E=Q/\eo A$ entre las placas. Así que $\Delta
+V=Qd/\eo A$ y
+\[
+  \recuadro{C=\eo\frac Ad .}
+\]
+\paso{Paso 2: ecuaciones del reparto} Conservación: $q_1+q_2=Q_1$ y $q_3+q_4=Q_2$. Campo nulo dentro de la placa 1, que está a la derecha de $q_1$ y a la
+izquierda de las otras tres, y dentro de la placa 2:
+\[
+  q_1-q_2-q_3-q_4=0,\qquad q_1+q_2+q_3-q_4=0 .
+\]
+\paso{Paso 3: resolver} Sumando las dos últimas, $q_1=q_4$; restándolas, $q_2=-q_3$. Con la conservación:
+\[
+  \recuadro{q_1=q_4=\frac{Q_1+Q_2}{2},\qquad q_2=-q_3=\frac{Q_1-Q_2}{2}.}
+\]
+\comprueba Con $Q_2=-Q_1$, las caras exteriores quedan descargadas: el condensador ideal. Entre las placas, $E=(Q_1-Q_2)/2\eo A$; fuera, $(Q_1+Q_2)/2\eo
+A$ a cada lado.
+\end{resolucion}
+
+\begin{consejo}[Lo que enseña 3.5]
+Las dos caras exteriores se reparten a medias la carga total, y las enfrentadas llevan cargas opuestas. Solo las caras enfrentadas forman el
+condensador, así que $\Delta V=(Q_1-Q_2)d/2\eo A$.
+\end{consejo}
+
+\begin{trampa}
+En el esférico y el cilíndrico, la armadura exterior no crea campo entre las armaduras (Gauss). En el plano sí: cada placa aporta $\sigma/2\eo$, y por
+eso los dos campos se suman.
+\end{trampa}

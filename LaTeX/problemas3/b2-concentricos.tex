@@ -1,0 +1,109 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Conductores concéntricos: Gauss en cadena}\label{sec:t3b2}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{metodo}{Receta para esferas (o cilindros) concéntricas}
+\begin{enumerate}[label=\arabic*)]
+  \item \textbf{Cargas por caras}, de dentro hacia fuera: cada cara interior lleva menos la carga total encerrada; la exterior, el resto
+        (\cref{prop:t3-caras}).
+  \item \textbf{Gauss en cada hueco}: entre los conductores, $E=\dfrac{kQ_{\rm enc}}{r^2}$, con $Q_{\rm enc}$ la suma de las cargas \emph{netas} de los
+        conductores interiores. Dentro del metal, $\vE=\vcero$.
+  \item \textbf{Potencial del más externo}: $\phi_N=kQ_{\rm tot}/R_N$, porque fuera todo se ve como una carga puntual.
+  \item \textbf{Cadena hacia dentro}: $\phi_k-\phi_{k+1}=kQ_{\rm enc}\Big(\dfrac1{R_k}-\dfrac1{R_{k+1}}\Big)$.
+  \item \textbf{Imponer} las condiciones (tierra, batería, aislado) y despejar.
+\end{enumerate}
+\end{metodo}
+
+\begin{proposicion}[Coeficientes de potencial de esferas concéntricas finas]\label{prop:t3-pconc}
+Con radios $R_1<R_2<\dots<R_N$,
+\[
+  p_{ij}=\frac{k}{\max(R_i,R_j)}.
+\]
+Una carga se ve desde su propio radio hacia dentro (potencial constante $k/R_j$) y desde el radio del observador hacia fuera ($k/R_i$).
+\end{proposicion}
+
+\begin{observacion}[Una cáscara neutra no cambia el campo]
+Una cáscara conductora fina y neutra lleva $-Q$ y $+Q$ en sus dos caras, en el mismo radio: su efecto se cancela. No modifica $\vE$; solo adopta el
+potencial del radio donde está.
+\end{observacion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 3.2. Cuatro esferas concéntricas con una batería}
+\prob{3.2}
+\begin{problema}[Cuatro superficies esféricas concéntricas]\label{prob:t3-32}
+Cuatro superficies conductoras esféricas concéntricas $S_1,S_2,S_3,S_4$ de radios $R_1<R_2<R_3<R_4$ son inicialmente neutras. Se aplica una diferencia
+de potencial $V_0=\phi_1-\phi_4$ entre $S_1$ y $S_4$. Calcula los potenciales de $S_2$ y $S_3$ y la carga que adquiere $S_1$.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item La batería solo trasvasa carga entre $S_1$ y $S_4$: $Q_4=-Q_1$; $S_2$ y $S_3$ siguen neutras.
+  \item Carga total nula $\Rightarrow$ campo nulo fuera y $\phi_4=0$, sin que nadie la conecte a tierra.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: cargas} $Q_1$, $Q_2=Q_3=0$ y $Q_4=-Q_1$. Las neutras llevan $\mp Q_1$ en sus caras interior y exterior.
+\paso{Paso 2: campo} Entre $R_1$ y $R_4$ la carga neta encerrada es siempre $Q_1$ (las neutras no aportan): $E=kQ_1/r^2$. Fuera de $R_4$, $Q_{\rm
+enc}=0$ y $E=0$, así que $\phi_4=\phi(\infty)=0$.
+\paso{Paso 3: potencial} Integrando desde $R_4$,
+\[
+  \phi(r)=kQ_1\Big(\frac1r-\frac1{R_4}\Big)\qquad(R_1\leq r\leq R_4).
+\]
+\paso{Paso 4: batería} $V_0=\phi_1-\phi_4=kQ_1\Big(\dfrac1{R_1}-\dfrac1{R_4}\Big)$, de donde
+\[
+  \recuadro{Q_1=4\pi\eo V_0\,\frac{R_1R_4}{R_4-R_1}.}
+\]
+\paso{Paso 5: potenciales de las neutras} Cada una toma el potencial de su radio. Con $kQ_1=V_0R_1R_4/(R_4-R_1)$:
+\[
+  \recuadro{\phi_2=V_0\,\frac{R_1(R_4-R_2)}{R_2(R_4-R_1)},\qquad \phi_3=V_0\,\frac{R_1(R_4-R_3)}{R_3(R_4-R_1)}.}
+\]
+\comprueba Si $R_2\to R_1$, $\phi_2\to V_0$; si $R_2\to R_4$, $\phi_2\to0$. Y $V_0>\phi_2>\phi_3>0$, como exige que el potencial baje hacia fuera
+(\cref{fig:t3-cuatro}).
+\end{resolucion}
+
+\input{figuras3/f-cuatro-esferas}
+
+\begin{trampa}
+Pensar que $S_2$ y $S_3$ alteran el campo o que $\phi_4=0$ «porque está a tierra»: $S_4$ no está a tierra; está a potencial nulo porque la carga total
+del sistema es cero.
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{P1. Tres esferas concéntricas, la interior a tierra}
+\prob{P1}
+\begin{problema}[Parcial 2025, 6]\label{prob:t3-p1}
+Tres esferas conductoras concéntricas de radios $a$, $b=2a$ y $c=3a$ tienen cargas $q_a=q$, $q_b=2q$ y $q_c=3q$. ¿Cuánto varía el potencial de la esfera
+externa cuando la interna se conecta a tierra?
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Al conectar $a$ a tierra cambia \emph{su} carga ($\phi_a=0$ es el dato); $b$ y $c$ siguen aisladas.
+  \item Atajo: $\Delta\phi_i=\sum_jp_{ij}\,\Delta Q_j$, y solo cambia $Q_a$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: matriz} Con la \cref{prop:t3-pconc},
+\[
+  P=\frac ka\begin{pmatrix}1&1/2&1/3\\1/2&1/2&1/3\\1/3&1/3&1/3\end{pmatrix}.
+\]
+\paso{Paso 2: estado inicial} $\phi_c=\dfrac{k}{3a}(q+2q+3q)=\dfrac{2kq}{a}$.
+\paso{Paso 3: ecuación de la esfera a tierra}
+\[
+  0=\phi_a=k\Big(\frac{q'_a}{a}+\frac{2q}{2a}+\frac{3q}{3a}\Big)\quad\Longrightarrow\quad q'_a=-2q .
+\]
+Por el hilo pasan a tierra $q-(-2q)=3q$.
+\paso{Paso 4: variación} Solo cambia $Q_a$, y $p_{ca}=k/3a$:
+\[
+  \recuadro{\Delta\phi_c=p_{ca}\,(q'_a-q_a)=\frac{k}{3a}(-3q)=-\frac{q}{4\pi\eo a}.}
+\]
+\comprueba Con Gauss, $\phi_c=kQ_{\rm tot}/c$, y la carga total pasa de $6q$ a $3q$: $\phi_c$ pasa de $2kq/a$ a $kq/a$. Coincide.
+\end{resolucion}
+
+\begin{consejo}[Lo que enseña P1]
+Para el potencial del conductor más externo basta la carga total: $\phi_N=kQ_{\rm tot}/R_N$. La esfera a tierra no queda descargada: adquiere justo la
+carga que hace $\phi_a=0$ con las otras dos presentes.
+\end{consejo}

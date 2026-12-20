@@ -1,0 +1,32 @@
+% Figura: regla de las caras. Conductor de carga Q con una cavidad que contiene q.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % conductor y cavidad
+  \fill[conductor] (0,0) ellipse (2.0 and 1.4);
+  \draw[texto, line width=0.6pt] (0,0) ellipse (2.0 and 1.4);
+  \fill[fondo] (-0.2,0) circle (0.75);
+  \draw[texto, line width=0.6pt] (-0.2,0) circle (0.75);
+  % gaussiana dentro del metal
+  \draw[gauss] (-0.2,0) ellipse (1.22 and 1.06);
+  % carga en la cavidad
+  \fill[cargapos] (-0.2,0) circle (2.2pt);
+  \node[cpos, above] at (-0.2,0.06) {$q$};
+  % carga inducida en la cara interior
+  \foreach \a in {0,45,...,315}
+    \node[cneg] at ($(-0.2,0)+(\a:0.62)$) {$-$};
+  % carga de la cara exterior
+  \foreach \a in {20,70,...,340}
+    \node[cpos] at ({1.82*cos(\a)},{1.24*sin(\a)}) {$+$};
+  % rótulos
+  \draw[tenue, line width=0.4pt] (0.48,-0.30) -- (2.65,-0.95);
+  \node[etiq, anchor=west] at (2.7,-0.95) {cara interior: $-q$};
+  \draw[tenue, line width=0.4pt] (1.86,0.58) -- (2.65,0.95);
+  \node[etiq, anchor=west] at (2.7,0.95) {cara exterior: $Q+q$};
+  \draw[tenue, line width=0.4pt] (0.98,0.30) -- (2.65,0.0);
+  \node[etiq, anchor=west] at (2.7,0.0) {gaussiana en el metal: $\vE=\vcero$};
+\end{tikzpicture}
+\caption{Regla de las caras. La gaussiana discontinua está dentro del metal, donde $\vE=\vcero$; encierra carga neta nula, así que la cara de la cavidad
+lleva $-q$ y la exterior el resto, $Q+q$.}
+\label{fig:t3-caras}
+\end{figure}

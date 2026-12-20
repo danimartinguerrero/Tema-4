@@ -1,0 +1,30 @@
+% Figura: dos placas paralelas con cargas Q1 y Q2 y sus cuatro caras (problema 3.5).
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % placas
+  \fill[conductor] (0,0) rectangle (0.32,3.0);
+  \draw[texto, line width=0.6pt] (0,0) rectangle (0.32,3.0);
+  \fill[conductor] (2.9,0) rectangle (3.22,3.0);
+  \draw[texto, line width=0.6pt] (2.9,0) rectangle (3.22,3.0);
+  % caras
+  \node[etiq, anchor=east] at (-0.06,3.25) {$q_1$};
+  \node[etiq, anchor=west] at (0.38,3.25) {$q_2$};
+  \node[etiq, anchor=east] at (2.84,3.25) {$q_3$};
+  \node[etiq, anchor=west] at (3.28,3.25) {$q_4$};
+  % cargas totales y separación
+  \node[etiq] at (0.16,-0.35) {$Q_1$};
+  \node[etiq] at (3.06,-0.35) {$Q_2$};
+  \draw[cota] (0.32,-0.75) -- (2.9,-0.75) node[midway, below, etiqt] {$d$};
+  % campos (dibujados para Q1 > Q2 > 0)
+  \draw[vecE] (0.75,1.5) -- (2.45,1.5);
+  \node[etiqt] at (1.61,1.0) {$\dfrac{Q_1-Q_2}{2\eo A}$};
+  \draw[vecE] (-0.35,1.5) -- (-1.6,1.5);
+  \node[etiqt] at (-1.0,1.0) {$\dfrac{Q_1+Q_2}{2\eo A}$};
+  \draw[vecE] (3.57,1.5) -- (4.82,1.5);
+  \node[etiqt] at (4.2,1.0) {$\dfrac{Q_1+Q_2}{2\eo A}$};
+\end{tikzpicture}
+\caption{\Cref{prob:t3-35}. Cada cara es un plano cargado. Las exteriores llevan $q_1=q_4=\tfrac12(Q_1+Q_2)$ y las enfrentadas $q_2=-q_3=\tfrac12(Q_1-Q_2)$
+(campos dibujados para $Q_1>Q_2>0$).}
+\label{fig:t3-placas}
+\end{figure}

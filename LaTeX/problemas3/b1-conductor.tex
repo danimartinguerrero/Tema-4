@@ -1,0 +1,86 @@
+% =============================================================================
+\section{El conductor en equilibrio y cómo leer el enunciado}\label{sec:t3b1}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{proposicion}[Propiedades del conductor en equilibrio]\label{prop:t3-propiedades}
+En un conductor en equilibrio electrostático:
+\begin{enumerate}[label=(\roman*)]
+  \item $\vE=\vcero$ en su interior; por tanto $\phi=\cte$ en todo él, superficie incluida, y $\rho=\eo\divg\vE=0$: la carga está en las superficies.
+  \item Justo fuera, el campo es normal a la superficie y
+  \begin{equation}\label{eq:t3-sigma}
+    \vE=\frac{\sigma}{\eo}\,\nn .
+  \end{equation}
+  \item \emph{Efecto punta}: dos esferas lejanas unidas por un hilo tienen el mismo potencial, $kQ_1/R_1=kQ_2/R_2$, de donde $\sigma_1R_1=\sigma_2R_2$: la
+        densidad es mayor donde el radio es menor.
+  \item \emph{Presión electrostática}: sobre la carga de un elemento actúa solo el campo del resto, $\sigma/2\eo$ (el promedio de $0$ y $\sigma/\eo$), y
+        $P=\sigma^2/2\eo$, siempre hacia fuera.
+  \item \emph{Capacidad} de un conductor aislado: $C=Q/\phi$, solo geométrica; para una esfera, $C=4\pi\eo R$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proposicion}[Regla de las caras]\label{prop:t3-caras}
+Si un conductor de carga total $Q$ tiene una cavidad con carga $q$ dentro, su cara interior lleva $-q$ y su cara exterior $Q+q$. Una gaussiana dentro
+del metal tiene $\vE=\vcero$ en todos sus puntos, luego encierra carga neta nula. En particular, una cavidad vacía tiene campo nulo dentro aunque el
+conductor esté cargado (apantallamiento).
+\end{proposicion}
+
+\input{figuras3/f-caras}
+
+\begin{proposicion}[Argumento de las líneas de campo]\label{prop:t3-lineas}
+A lo largo de una línea de campo $\vE\parallel\dl$, así que $\phi(A)-\phi(B)=\int_A^B\vE\cdot\dl>0$: \emph{el potencial baja estrictamente a lo largo de
+cada línea}. Consecuencias:
+\begin{itemize}
+  \item ninguna línea une dos puntos del mismo conductor, ni dos conductores al mismo potencial;
+  \item las líneas salen de donde $\sigma>0$ y llegan a donde $\sigma<0$, siempre de mayor a menor potencial (el infinito cuenta, con $\phi=0$);
+  \item el conductor de \emph{mayor} potencial (incluido el infinito) no puede recibir líneas: tiene $\sigma\geq0$ en toda su superficie; el de
+        \emph{menor} potencial no puede emitirlas: tiene $\sigma\leq0$.
+\end{itemize}
+\end{proposicion}
+
+\begin{metodo}{Traducir la situación física a ecuaciones}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Situación & Dato & Incógnita\\
+\midrule
+Aislado & $Q_i$ (se conserva) & $\phi_i$\\
+A tierra & $\phi_i=0$ & $Q_i$ (entra o sale carga de tierra)\\
+Unido a $j$ por un hilo & $\phi_i=\phi_j$ y $Q_i+Q_j$ conservada & el reparto $Q_i$, $Q_j$\\
+Batería $V_0$ entre $i$ y $j$ & $\phi_i-\phi_j=V_0$ y $Q_i+Q_j$ conservada & $Q_i$ (si eran neutros, $Q_j=-Q_i$)\\
+Se conecta y se desconecta & tras desconectar, su carga queda congelada & la carga de cada etapa\\
+\bottomrule
+\end{tabularx}
+\end{metodo}
+
+\begin{trampa}
+\emph{A tierra no es descargado}: $\phi=0$, pero en general $Q\neq0$. \emph{Descargado no es a potencial cero}: un conductor neutro cerca de otro
+cargado adquiere potencial. Un hilo fino solo iguala potenciales; su carga y su influencia se desprecian.
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 3.1. Globo conductor y campo de ruptura}
+\prob{3.1}
+\begin{problema}[Potencial máximo de un globo]\label{prob:t3-31}
+Un globo esférico de radio $5\ \mathrm{cm}$ está recubierto por una fina película conductora. Si el campo de ruptura del aire es
+$3\cdot10^6\ \mathrm{V/m}$, calcula el máximo potencial al que puede conectarse el globo.
+\end{problema}
+
+\estrategia{El campo de un conductor es máximo justo en su superficie; la ruptura (el aire se ioniza y el globo se descarga) se impone allí.}
+
+\begin{resolucion}
+\paso{Paso 1: campo y potencial en la superficie} Con carga $Q$, la película es una esfera conductora: fuera, el campo es el de una carga puntual en el
+centro, y
+\[
+  \phi=\frac{kQ}{R},\qquad E_{\rm sup}=\frac{kQ}{R^2}=\frac{\phi}{R}.
+\]
+\paso{Paso 2: condición de ruptura} $E_{\rm sup}\leq E_{\rm rup}$ da
+\[
+  \recuadro{\phi_{\max}=E_{\rm rup}\,R=3\cdot10^6\ \mathrm{V/m}\cdot0{,}05\ \mathrm m=1{,}5\cdot10^5\ \mathrm V=150\ \mathrm{kV}.}
+\]
+\comprueba La relación $E_{\rm sup}=\phi/R$ es el efecto punta: a igual potencial, cuanto menor es el radio, mayor es el campo. Por eso un pararrayos
+(radio pequeño) ioniza el aire a potenciales modestos, y un globo grande aguanta más.
+\end{resolucion}

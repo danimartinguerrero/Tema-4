@@ -1,0 +1,57 @@
+% =============================================================================
+%  Tema 3. Conductores en equilibrio electrostático: teoría esencial y
+%  problemas resueltos. Versión sintética centrada en los ejercicios: cada
+%  bloque de teoría va seguido de los problemas que la usan (hoja 3.1–3.7 y
+%  preguntas 5 y 6 de los parciales de 2025 y 2026).
+% =============================================================================
+\thispagestyle{plain}
+\raggedbottom
+\newcommand{\estrategia}[1]{\begin{consejo}[Estrategia]#1\end{consejo}}
+\newcommand{\comprueba}{\paso{Comprobación}}
+\newcommand{\prob}[1]{\renewcommand{\numprob}{#1}}
+
+\begin{center}
+  {\small\color{tenue}\espaciado{Electromagnetismo I}\quad$\cdot$\quad\espaciado{Tema 3}}\\[1.0em]
+  {\fuentetitulo\fontsize{22}{26}\selectfont Conductores en equilibrio electrostático}\\[0.5em]
+  {\large Teoría esencial y problemas resueltos}\\[0.8em]
+  {\color{acentoA}\rule{2.6cm}{0.6pt}}\\[0.8em]
+  \begin{minipage}{0.86\textwidth}\centering\small\itshape
+  Versión centrada en los ejercicios: qué se impone en cada situación, el método que toca y los errores que cuestan puntos
+  \end{minipage}
+\end{center}
+
+\begin{consejo}[Cómo usar este documento]
+Todos los problemas del tema son el mismo juego: \emph{cada conductor aporta una ecuación y una incógnita} (o se conoce su carga, o su potencial), y el
+método solo decide cómo se escriben esas ecuaciones. Cada bloque empieza con la teoría imprescindible y sigue con los problemas que la aplican; están
+elegidos para no repetir idea. Notación: $k\equiv1/4\pi\eo$ y, salvo aviso, $\phi(\infty)=0$.
+\end{consejo}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bloque & Herramienta central & Problemas\\
+\midrule
+\ref{sec:t3b1}. El conductor en equilibrio & $\vE=\vcero$ dentro, $\vE=\dfrac{\sigma}{\eo}\nn$ fuera, regla de las caras & 3.1\\[4pt]
+\ref{sec:t3b2}. Conductores concéntricos & Gauss en cada hueco y cadena de potenciales & 3.2, P1\\
+\ref{sec:t3b3}. Coeficientes & $\phi_i=\sum_jp_{ij}Q_j$, \ $Q_i=\sum_jc_{ij}\phi_j$ & P2 (y 3.3), P3\\
+\ref{sec:t3b4}. Condensadores & $C=Q/\Delta V$ con Gauss; reparto por caras & 3.4, 3.5\\
+\ref{sec:t3b5}. Esferas lejanas & $p_{ii}\simeq k/R_i$, \ $p_{ij}\simeq k/d_{ij}$ & 3.6, 3.7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent{\small\color{tenue}P1: parcial 2025, pregunta 6. \ P2: parcial 2026, pregunta 6. \ P3: parcial 2025, pregunta 5, y parcial 2026,
+pregunta 5.}
+
+\medskip
+{\small\tableofcontents}
+\newpage
+
+\input{problemas3/b1-conductor}
+\input{problemas3/b2-concentricos}
+\input{problemas3/b3-coeficientes}
+\input{problemas3/b4-condensadores}
+\input{problemas3/b5-lejanas}
+\input{problemas3/b6-cierre}

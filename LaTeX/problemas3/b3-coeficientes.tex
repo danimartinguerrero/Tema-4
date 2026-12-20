@@ -1,0 +1,145 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Coeficientes de potencial y de capacidad}\label{sec:t3b3}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{definicion}[Coeficientes]\label{def:t3-coef}
+Para $N$ conductores, los potenciales dependen linealmente de las cargas, y al revés:
+\[
+  \phi_i=\sum_{j}p_{ij}Q_j,\qquad Q_i=\sum_jc_{ij}\phi_j,\qquad (c_{ij})=(p_{ij})^{-1}.
+\]
+\begin{itemize}
+  \item $p_{ij}$ es el potencial de $i$ cuando $j$ tiene carga unidad y \emph{los demás están descargados}.
+  \item $c_{ij}$ es la carga de $i$ cuando $j$ está a potencial unidad y \emph{los demás a tierra}.
+\end{itemize}
+Solo dependen de la geometría.
+\end{definicion}
+
+\begin{proposicion}[Propiedades y signos]\label{prop:t3-signos}
+\begin{enumerate}[label=(\roman*)]
+  \item Simetría: $p_{ij}=p_{ji}$ y $c_{ij}=c_{ji}$.
+  \item $p_{ij}>0$ y $p_{ii}\geq p_{ij}$: el conductor cargado está a más potencial que los que solo notan su influencia.
+  \item $c_{ii}>0$ (capacidad) y $c_{ij}<0$ si $i\neq j$ (influencia): un conductor a potencial positivo induce carga negativa en los que están a tierra.
+  \item $c_{jj}\geq-\sum_{i\neq j}c_{ij}$, con igualdad en \emph{influencia total} (todas las líneas de $j$ acaban en los demás, como en un conductor
+        encerrado).
+\end{enumerate}
+\end{proposicion}
+
+\begin{proposicion}[Inversa $2\times2$ y capacidad]\label{prop:t3-inversa}
+\[
+  \begin{pmatrix}c_{11}&c_{12}\\c_{12}&c_{22}\end{pmatrix}=\frac{1}{p_{11}p_{22}-p_{12}^2}\begin{pmatrix}p_{22}&-p_{12}\\-p_{12}&p_{11}\end{pmatrix},
+\]
+\[
+  C=\frac{1}{p_{11}+p_{22}-2p_{12}}=\frac{c_{11}c_{22}-c_{12}^2}{c_{11}+c_{22}+2c_{12}} .
+\]
+Si el conductor $1$ está encerrado por el $2$, además $C=c_{11}$.
+\end{proposicion}
+
+\begin{metodo}{Dos caminos para los coeficientes}
+\begin{itemize}
+  \item \textbf{Camino B (cargas fijas)}: para cada $j$, pon $Q_j=1$ y los demás neutros; calcula los potenciales con Gauss: $p_{ij}=\phi_i$. Después
+        invierte. Es el rápido con conductores concéntricos y con esferas lejanas.
+  \item \textbf{Camino A (potenciales fijos)}: para cada $j$, pon $\phi_j=1$ y los demás a tierra; calcula las cargas: $c_{ij}=Q_i$. Conviene cuando las
+        condiciones naturales son de potencial.
+\end{itemize}
+\textbf{Comprobaciones obligatorias}: simetría, signos y desigualdad de influencia.
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{P2. Esfera dentro de una capa gruesa}
+\prob{P2}
+\begin{problema}[Parcial 2026, 6]\label{prob:t3-p2}
+Una esfera metálica de radio $a$ (conductor $1$) está rodeada concéntricamente por una capa esférica conductora de radio interior $b$ y exterior $c$
+(conductor $2$). Calcula los coeficientes de potencial y la capacidad del sistema. \emph{Ampliación}: obtén los coeficientes de capacidad e influencia.
+\end{problema}
+
+\input{figuras3/f-esfera-capa}
+
+\estrategia{\begin{itemize}
+  \item Camino B: dos estados de carga y Gauss.
+  \item Lo nuevo respecto a una cáscara fina: la capa tiene dos caras, y la carga que se le da va a la \emph{exterior}, de radio $c$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: estado $Q_1=1$, $Q_2=0$} La capa lleva $-1$ en $r=b$ y $+1$ en $r=c$ (\cref{fig:t3-esfera-capa}). El campo es $k/r^2$ fuera de $c$ y entre
+$a$ y $b$, y nulo en el metal. Así,
+\[
+  \phi_2=\frac kc,\qquad \phi_1=\phi_2+\int_a^b\frac{k}{r^2}\dd r=k\Big(\frac1a-\frac1b+\frac1c\Big),
+\]
+\[
+  \recuadro{p_{11}=k\Big(\frac1a-\frac1b+\frac1c\Big),\qquad p_{21}=\frac kc .}
+\]
+\paso{Paso 2: estado $Q_1=0$, $Q_2=1$} La carga va a $r=c$; dentro el campo es nulo y todo está al potencial de la capa:
+\[
+  \recuadro{p_{12}=p_{22}=\frac kc .}
+\]
+\paso{Paso 3: capacidad}
+\[
+  \recuadro{C=\frac{1}{p_{11}+p_{22}-2p_{12}}=\frac{1}{k\big(\frac1a-\frac1b\big)}=4\pi\eo\,\frac{ab}{b-a}.}
+\]
+El espesor de la capa no influye: solo cuenta el hueco entre $a$ y $b$, donde está el campo del condensador.
+\paso{Paso 4 (ampliación): inversión} $\det P=p_{11}p_{22}-p_{12}^2=\dfrac{k^2}{c}\Big(\dfrac1a-\dfrac1b\Big)=k^2\,\dfrac{b-a}{abc}$, y con la
+\cref{prop:t3-inversa}:
+\[
+  \recuadro{c_{11}=4\pi\eo\frac{ab}{b-a},\qquad c_{12}=c_{21}=-4\pi\eo\frac{ab}{b-a},\qquad c_{22}=4\pi\eo\Big(\frac{ab}{b-a}+c\Big).}
+\]
+\comprueba
+\begin{itemize}
+  \item $p_{12}=p_{21}$; $p_{11}>p_{21}>0$.
+  \item $c_{11}=-c_{21}$: la esfera interior está en influencia total. $c_{22}+c_{12}=4\pi\eo c>0$: parte de las líneas de la capa va al infinito, y ese
+        resto es la capacidad de una esfera aislada de radio $c$.
+  \item $C=c_{11}$, como corresponde a un conductor encerrado.
+  \item Límite de cáscara fina, $c\to b$: $c_{22}\to4\pi\eo\,b^2/(b-a)$. Es el \emph{problema 3.3} de la hoja.
+\end{itemize}
+\end{resolucion}
+
+\begin{trampa}
+Calcular $p_{ij}$ con los demás conductores \emph{a tierra}: eso define los $c_{ij}$, no los $p_{ij}$. Y escribir $p_{12}=k/b$: la carga de la capa
+está en su cara exterior, de radio $c$.
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{P3. Signos sin calcular nada}
+\prob{P3}
+\begin{problema}[Parciales 2025, 5 y 2026, 5]\label{prob:t3-p3}
+\begin{enumerate}[label=(\alph*)]
+  \item Dos conductores: uno con $Q_1<0$ y otro descargado, $Q_2=0$. ¿Qué signo tienen $\phi_1$ y $\phi_2$? ¿Cuál es mayor?
+  \item Tres conductores: el $1$ a potencial $\phi_1<0$ y los otros dos a tierra. ¿Qué signo tiene la carga de cada uno y la carga total? ¿Puede haber en
+        la superficie del $1$ densidad de distinto signo? ¿Y en las del $2$ y el $3$?
+  \item ¿Puede una línea de campo salir de un conductor y llegar a otra zona del mismo conductor?
+\end{enumerate}
+\end{problema}
+
+\estrategia{Escribe la relación lineal adecuada (con $p_{ij}$ si el dato es la carga, con $c_{ij}$ si es el potencial) y usa solo los signos de la
+\cref{prop:t3-signos}. Para las densidades, el argumento de las líneas (\cref{prop:t3-lineas}).}
+
+\begin{resolucion}
+\paso{(a)} Con $Q_2=0$:
+\[
+  \phi_1=p_{11}Q_1<0,\qquad \phi_2=p_{21}Q_1<0,\qquad \phi_2-\phi_1=(p_{21}-p_{11})\,Q_1\geq0,
+\]
+porque $p_{21}\leq p_{11}$ y $Q_1<0$. Así que $\recuadro{\phi_1\leq\phi_2<0}$: el descargado no está a potencial cero, sino entre el cargado y el
+infinito.
+\paso{(b)} Con $\phi_2=\phi_3=0$:
+\[
+  Q_1=c_{11}\phi_1<0,\qquad Q_2=c_{21}\phi_1>0,\qquad Q_3=c_{31}\phi_1>0,
+\]
+\[
+  Q_1+Q_2+Q_3=\underbrace{(c_{11}+c_{21}+c_{31})}_{\geq0}\,\phi_1\ \leq0,
+\]
+con igualdad solo en influencia total.
+\paso{Densidades} El $1$ es el de menor potencial del sistema (los demás y el infinito están a $0$). Una línea que saliera de él tendría que llegar a
+un potencial aún menor, y no lo hay: $\sigma_1\leq0$ en toda su superficie. Del mismo modo, el $2$ y el $3$ están al potencial máximo, $0$: una línea
+que llegara a ellos tendría que venir de un potencial mayor, y no lo hay. Por tanto, $\sigma_2,\sigma_3\geq0$.
+\paso{(c)} No. A lo largo de la línea, $\phi(A)-\phi(B)=\int_A^B\vE\cdot\dl>0$, pero $A$ y $B$ están en el mismo conductor, que es equipotencial:
+$\phi(A)=\phi(B)$. Contradicción.
+\end{resolucion}
+
+\begin{consejo}[Lo que enseña P3]
+En las preguntas de signos casi nunca hay que calcular: basta escribir $\phi=PQ$ o $Q=C\phi$, leer los signos de los coeficientes y, para las densidades,
+recordar que las líneas solo bajan de potencial.
+\end{consejo}

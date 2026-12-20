@@ -1,0 +1,32 @@
+% Figura: potencial de las cuatro esferas concéntricas (problema 3.2) con
+% R1:R2:R3:R4 = 1:2:3:4. phi/V0 = (4/3)(1/r - 1/4) entre R1 y R4.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=9.2cm, height=5.2cm,
+  axis lines=left, xmin=0, xmax=5.2, ymin=0, ymax=1.22,
+  xtick={1,2,3,4}, xticklabels={$R_1$,$R_2$,$R_3$,$R_4$},
+  ytick={0,0.1111,0.3333,1}, yticklabels={$0$,$\phi_3$,$\phi_2$,$V_0$},
+  xlabel={$r$}, ylabel={$\phi(r)$},
+  every axis x label/.style={at={(axis description cs:1.0,0)}, anchor=west},
+  every axis y label/.style={at={(axis description cs:0,1.0)}, anchor=south},
+  clip=false]
+  \addplot[curvaE, domain=0:1] {1};
+  \addplot[curvaE, domain=1:4, samples=80] {(4/3)*(1/x-0.25)};
+  \addplot[curvaE, domain=4:5.2] {0};
+  \addplot[equipot] coordinates {(2,0) (2,0.3333) (0,0.3333)};
+  \addplot[equipot] coordinates {(3,0) (3,0.1111) (0,0.1111)};
+  \addplot[equipot] coordinates {(1,0) (1,1)};
+  \addplot[only marks, mark=*, mark size=1.6pt, draw=acentoC, fill=acentoC]
+    coordinates {(1,1) (2,0.3333) (3,0.1111) (4,0)};
+  \node[etiqt, anchor=south west] at (axis cs:2.05,0.36) {$S_2$ neutra};
+  \node[etiqt, anchor=south west] at (axis cs:3.05,0.14) {$S_3$ neutra};
+  \node[etiqt, anchor=south] at (axis cs:4.6,0.04) {$E=0$};
+  \node[etiqt, anchor=south] at (axis cs:0.5,1.03) {$E=0$};
+\end{axis}
+\end{tikzpicture}
+\caption{\Cref{prob:t3-32} con $R_1:R_2:R_3:R_4=1:2:3:4$. El potencial es el de una carga $Q_1$ entre $R_1$ y $R_4$; las cáscaras neutras no lo
+alteran, solo toman el valor que hay en su radio ($\phi_2=V_0/3$, $\phi_3=V_0/9$).}
+\label{fig:t3-cuatro}
+\end{figure}

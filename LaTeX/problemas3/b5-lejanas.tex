@@ -1,0 +1,99 @@
+% =============================================================================
+\needspace{16\baselineskip}
+\section{Esferas lejanas}\label{sec:t3b5}
+% =============================================================================
+
+\subsection{Teoría esencial}
+
+\begin{proposicion}[Coeficientes de esferas lejanas]\label{prop:t3-lejanas}
+Si las esferas están muy separadas ($d_{ij}\gg R_i$), la carga de cada una se reparte casi uniformemente y, desde las demás, se ve como una carga puntual:
+\[
+  p_{ii}\simeq\frac{k}{R_i},\qquad p_{ij}\simeq\frac{k}{d_{ij}}\quad(i\neq j),\qquad\text{de modo que}\qquad
+  \phi_i=k\Big(\frac{Q_i}{R_i}+\sum_{j\neq i}\frac{Q_j}{d_{ij}}\Big).
+\]
+\end{proposicion}
+
+\begin{metodo}{Receta}
+\begin{enumerate}[label=\arabic*)]
+  \item Numerar las esferas y escribir $\phi_i$ para cada una.
+  \item Sustituir los datos: $\phi_i=0$ las que están a tierra, $Q_i$ conocida las aisladas.
+  \item Usar la simetría para reducir incógnitas.
+  \item \textbf{Procesos por etapas}: en cada etapa, solo la esfera conectada es incógnita; las demás conservan la carga que tenían. Una ecuación por
+        etapa.
+\end{enumerate}
+\end{metodo}
+
+\begin{trampa}
+La carga que pasa a tierra es la que hace $\phi_i=0$; no es cero ni la opuesta a la que tenía. Y el resultado solo tiene sentido al orden más bajo en
+$R/d$: no añadas correcciones que la aproximación no controla.
+\end{trampa}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 3.6. Tres esferas alineadas}
+\prob{3.6}
+\begin{problema}[Laterales a tierra]\label{prob:t3-36}
+Tres esferas conductoras de radio $R$ están alineadas, con sus centros separados $d$ ($d\gg R$). Las laterales se conectan a tierra y a la central se le
+da una carga $Q$. Halla el potencial de la central.
+\end{problema}
+
+\estrategia{Datos: $\phi_1=\phi_3=0$ y $Q_2=Q$. Por simetría, $Q_1=Q_3\equiv q$: una sola ecuación para $q$. Ojo a las distancias: $d_{12}=d_{23}=d$
+pero $d_{13}=2d$.}
+
+\begin{resolucion}
+\paso{Paso 1: esfera a tierra}
+\[
+  0=\phi_1=k\Big(\frac qR+\frac Qd+\frac q{2d}\Big)\quad\Longrightarrow\quad q=-\frac{2QR}{2d+R}\simeq-\frac{QR}{d}.
+\]
+\paso{Paso 2: potencial de la central}
+\[
+  \phi_2=k\Big(\frac QR+\frac{2q}{d}\Big)=\frac{kQ}{R}\Big[1-\frac{4R^2}{d(2d+R)}\Big],
+\]
+\[
+  \recuadro{\phi_2=\frac{Q}{4\pi\eo}\,\frac{2d^2+Rd-4R^2}{Rd(2d+R)}\simeq\frac{Q}{4\pi\eo R}\Big(1-\frac{2R^2}{d^2}\Big).}
+\]
+\comprueba Si $d\to\infty$, $\phi_2\to kQ/R$, la esfera aislada. Las laterales adquieren carga negativa y rebajan el potencial de la central, como
+deben (\cref{prop:t3-signos}).
+\end{resolucion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 3.7. Tres esferas a tierra una a una}
+\prob{3.7}
+\begin{problema}[Proceso por etapas]\label{prob:t3-37}
+Tres esferas conductoras de radio $a$ están en los vértices de un triángulo equilátero de lado $b$ ($b\gg a$), y las tres tienen carga $q$. Una a una se
+conectan a tierra con un hilo muy fino hasta el equilibrio y se desconectan. Calcula las cargas finales $q_1$, $q_2$ y $q_3$.
+\end{problema}
+
+\input{figuras3/f-triangulo}
+
+\estrategia{\begin{itemize}
+  \item En la etapa $i$, solo la esfera $i$ es incógnita ($\phi_i=0$); las otras dos tienen su carga \emph{actual}.
+  \item Lo que se congela al desconectar es la carga, no el potencial.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Ecuación tipo} Con todas las distancias iguales a $b$, la esfera que se conecta queda con
+\[
+  0=k\Big(\frac{Q_i}{a}+\frac{Q_j+Q_l}{b}\Big)\quad\Longrightarrow\quad Q_i=-\frac ab\,(Q_j+Q_l).
+\]
+\paso{Etapa 1} Las otras dos tienen $q$: $q_1=-\dfrac ab\,2q$.
+\paso{Etapa 2} La 1 tiene $q_1$ y la 3 sigue con $q$:
+\[
+  q_2=-\frac ab\,(q+q_1)=-\frac{qa}{b}\Big(1-\frac{2a}{b}\Big).
+\]
+\paso{Etapa 3} La 1 y la 2 tienen $q_1$ y $q_2$:
+\[
+  q_3=-\frac ab\,(q_1+q_2)=\frac{qa^2}{b^2}\Big[2+\Big(1-\frac{2a}b\Big)\Big].
+\]
+\[
+  \recuadro{q_1=-\frac{2qa}{b},\qquad q_2=-\frac{qa(b-2a)}{b^2},\qquad q_3=\frac{qa^2(3b-2a)}{b^3}.}
+\]
+\comprueba Signos: $q_1,q_2<0$ porque sus vecinas son positivas; $q_3>0$ porque, cuando se conecta, sus vecinas ya son negativas. Tamaños:
+$|q_1|,|q_2|\sim qa/b$ y $q_3\sim qa^2/b^2$: cada esfera a tierra pierde casi toda su carga.
+\end{resolucion}
+
+\begin{trampa}
+Usar en cada etapa las cargas \emph{iniciales} de las demás, o suponer que la esfera ya desconectada sigue a potencial cero: al cambiar la carga de una
+vecina cambia su potencial, pero no su carga.
+\end{trampa}
