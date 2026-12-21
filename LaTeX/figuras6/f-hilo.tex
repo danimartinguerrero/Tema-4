@@ -1,0 +1,28 @@
+% Problema 6.12: campo en la vertical del hilo a tierra sobre un plano a
+% tierra en un campo -E0 uz (h/R = 50, ln(2h/R)=ln 100). Se representa
+% -E_z/E0 = 1 + 2/(ln(2h/R) (x^2-1)), x = z/h.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.6cm, height=5.8cm, axis lines=left,
+    xmin=0, xmax=3, ymin=-2.5, ymax=3,
+    xlabel={$z/h$}, ylabel={$-E_z/E_0$},
+    xtick={0,0.5,1,1.5,2,2.5,3}, ytick={-2,-1,0,1,2,3},
+    clip=true]
+  \fill[conductorluz, opacity=0.45] (axis cs:0.98,-2.5) rectangle (axis cs:1.02,3);
+  \addplot[equipot, domain=0:3] {1};
+  \addplot[tenue, line width=0.4pt, domain=0:3] {0};
+  \addplot[curvaE, domain=0:0.98, samples=200] {1+2/(ln(100)*(x^2-1))};
+  \addplot[curvaE, domain=1.02:3, samples=200] {1+2/(ln(100)*(x^2-1))};
+  \fill[acentoB] (axis cs:0,0.566) circle (1.6pt);
+  \node[etiqt, anchor=west] at (axis cs:1.2,-1.45) {suelo: $1-\dfrac{2}{\ln(2h/R)}\simeq0{,}57$};
+  \fill[acentoB] (axis cs:0.752,0) circle (1.6pt);
+  \node[etiqt, anchor=north east] at (axis cs:0.68,-0.08) {$E=0$};
+  \node[etiqt, anchor=east] at (axis cs:0.95,2.6) {hilo};
+  \node[etiqt, anchor=south] at (axis cs:2.6,1.03) {$E_0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Problema 6.12 con $h/R=50$. Bajo el hilo el campo se debilita, se anula a $z\simeq0{,}75\,h$ (máximo del potencial entre dos conductores a
+$\phi=0$) y cambia de sentido junto al hilo. Por encima, el hilo refuerza el campo.}
+\label{fig:t6p-hilo}
+\end{figure}

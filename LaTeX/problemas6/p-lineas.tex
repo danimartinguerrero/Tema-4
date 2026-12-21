@@ -1,0 +1,137 @@
+% =============================================================================
+\needspace{24\baselineskip}
+\section{Líneas de carga y cilindros}\label{sec:t6p-lineas}
+% =============================================================================
+
+\begin{metodo}{Lo que cambia en dos dimensiones}
+\begin{itemize}
+  \item Potencial de una línea $\lambda$: $\phi=-\dfrac{\lambda}{2\pi\eo}\ln\rho+\cte$. No se puede tomar $\phi(\infty)=0$.
+  \item Pareja $+\lambda$ y $-\lambda$: $\phi=\dfrac{\lambda}{2\pi\eo}\ln\dfrac{\rho_-}{\rho_+}$, con $\rho_\pm$ las distancias a cada línea. Se anula
+        donde $\rho_-=\rho_+$ (plano mediador) y es constante donde $\rho_-/\rho_+$ es constante (circunferencias de Apolonio).
+  \item Imagen de $\lambda$ a distancia $a$ del eje de un cilindro de radio $R$: $-\lambda$ a distancia $R^2/a$, en el mismo radio. En el cilindro,
+        $\rho_-/\rho_+=R/a$ para todos los puntos.
+  \item Hilo fino de radio $e$: es una línea en su eje. Su potencial se evalúa a distancia $e$ de esa línea.
+\end{itemize}
+\end{metodo}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 6.10. Cable bifilar apantallado}
+\prob{6.10}
+\begin{problema}[Dos líneas dentro de un cilindro]\label{prob:t6-10}
+Un cable está formado por dos líneas conductoras de radio $e$ separadas $2a$ ($a\gg e$), dentro de un cilindro conductor de radio $R$ ($R\gg e$)
+conectado a tierra. Calcula la capacidad por unidad de longitud.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Se cargan las líneas con $+\lambda$ y $-\lambda$; cada una tiene su imagen fuera del cilindro.
+  \item Se calcula la diferencia de potencial entre los dos hilos y $C/\ell=\lambda/\Delta\phi$.
+\end{itemize}}
+
+\input{figuras6/f-cilindro-lineas}
+
+\begin{resolucion}
+\paso{Paso 1: región y condiciones} $V$ es el interior del cilindro sin los hilos. $\phi=0$ en $\rho=R$. Hilos: $+\lambda$ en $x=-a$, $-\lambda$ en
+$x=+a$.
+
+\paso{Paso 2: imágenes}
+\[
+  \recuadro{+\lambda\ (x=-a)\ \longrightarrow\ -\lambda\ \text{en}\ x=-\frac{R^2}{a},\qquad
+  -\lambda\ (x=+a)\ \longrightarrow\ +\lambda\ \text{en}\ x=+\frac{R^2}{a}.}
+\]
+Las dos están fuera del cilindro, porque $R^2/a>R$.
+
+\paso{Paso 3: verificación} Cada línea forma pareja con su imagen. En un punto del cilindro:
+\[
+  \phi=\frac{\lambda}{2\pi\eo}\ln\underbrace{\frac{\rho_{(-R^2/a)}}{\rho_{(-a)}}}_{R/a}+\frac{\lambda}{2\pi\eo}\ln\underbrace{\frac{\rho_{(+a)}}{\rho_{(+R^2/a)}}}_{a/R}
+  =\frac{\lambda}{2\pi\eo}\Big(\ln\frac Ra+\ln\frac aR\Big)=0 .
+\]
+No hay que añadir ninguna constante: el cilindro queda a tierra solo.
+
+\paso{Paso 4: potencial del hilo $+\lambda$} Se evalúa en su superficie, a distancia $e$ de su eje. Las demás distancias:
+\begin{center}
+\begin{tabular}{lll}
+  \toprule
+  Carga & Posición & Distancia al hilo $+\lambda$\\
+  \midrule
+  $+\lambda$ (real) & $-a$ & $e$\\
+  $-\lambda$ (real) & $+a$ & $2a$\\
+  $-\lambda$ (imagen) & $-R^2/a$ & $\dfrac{R^2}{a}-a=\dfrac{R^2-a^2}{a}$\\[6pt]
+  $+\lambda$ (imagen) & $+R^2/a$ & $\dfrac{R^2}{a}+a=\dfrac{R^2+a^2}{a}$\\[4pt]
+  \bottomrule
+\end{tabular}
+\end{center}
+Con $\phi=\frac{\lambda}{2\pi\eo}\sum\pm\ln(1/\rho)$, signo $+$ para las $+\lambda$ y $-$ para las $-\lambda$:
+\[
+  \phi_+=\frac{\lambda}{2\pi\eo}\Big[-\ln e+\ln2a+\ln\frac{R^2-a^2}{a}-\ln\frac{R^2+a^2}{a}\Big]
+  =\frac{\lambda}{2\pi\eo}\ln\frac{2a\,(R^2-a^2)}{e\,(R^2+a^2)} .
+\]
+Por simetría, $\phi_-=-\phi_+$.
+
+\paso{Paso 5: capacidad} $\Delta\phi=\phi_+-\phi_-=2\phi_+$, y
+\[
+  \recuadro{\frac C\ell=\frac{\lambda}{\Delta\phi}=\frac{\pi\eo}{\ln\dfrac{2a\,(R^2-a^2)}{e\,(R^2+a^2)}} .}
+\]
+\comprueba
+\begin{itemize}
+  \item Sin pantalla ($R\to\infty$): $C/\ell\to\pi\eo/\ln(2a/e)$, la línea bifilar.
+  \item La pantalla aumenta $C$: el factor $\frac{R^2-a^2}{R^2+a^2}<1$ reduce el logaritmo. Las imágenes, de signo opuesto al hilo cercano, bajan
+        su potencial.
+\end{itemize}
+\end{resolucion}
+
+\ensenanza{Para un conductor fino se usa una línea en su eje y su potencial se evalúa en la superficie. Con dos hilos se suman los cuatro
+logaritmos, ordenados en una tabla de distancias.}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 6.12. Hilo a tierra sobre el suelo en un campo uniforme}
+\prob{6.12}
+\begin{problema}[Hilo en el campo terrestre]\label{prob:t6-12}
+Sobre el suelo, que se considera plano, hay un campo uniforme vertical dirigido hacia abajo, $\vec E_0$. A una altura $h$ hay un hilo conductor
+horizontal e indefinido, de radio $R\ll h$, conectado a tierra. Calcula el campo en el plano vertical que contiene al hilo.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Hay dos conductores a tierra: el suelo y el hilo. El hilo se sustituye por una línea $\lambda$ en su eje, y el suelo, por su imagen
+        $-\lambda$.
+  \item $\lambda$ sale de imponer $\phi=0$ en el hilo.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: región y condiciones} $V$ es el semiespacio $z>0$ sin el hilo. Lejos, $\vE\to-E_0\uv z$, es decir, $\phi_0=E_0z$, que ya vale $0$ en
+el suelo. También debe ser $\phi=0$ en el hilo.
+
+\paso{Paso 2: imágenes} Línea $\lambda$ en $(0,h)$, que representa la carga inducida en el hilo, y su imagen en el suelo, $-\lambda$ en $(0,-h)$. La
+pareja es antisimétrica en $z$, así que no estropea $\phi=0$ en el suelo.
+
+\paso{Paso 3: valor de $\lambda$} En la superficie del hilo, a distancia $R$ de $\lambda$ y $\simeq2h$ de $-\lambda$:
+\[
+  0=\phi_{\rm hilo}=E_0h+\frac{\lambda}{2\pi\eo}\ln\frac{2h}{R}
+  \quad\Longrightarrow\quad\recuadro{\lambda=-\frac{2\pi\eo E_0h}{\ln(2h/R)} .}
+\]
+Es negativa: el hilo está a $\phi=0$, por debajo del potencial $E_0h$ del aire a su altura, y por eso atrae carga negativa.
+
+\paso{Paso 4: campo en el plano vertical} En un punto $(y,z)$:
+\[
+  \vE=-E_0\uv z+\frac{\lambda}{2\pi\eo}\left[\frac{(y,\,z-h)}{y^2+(z-h)^2}-\frac{(y,\,z+h)}{y^2+(z+h)^2}\right].
+\]
+En la vertical del hilo ($y=0$), $\frac{1}{z-h}-\frac{1}{z+h}=\frac{2h}{z^2-h^2}$:
+\[
+  \recuadro{\vE=\vec E_0\left[1+\frac{2h^2}{\ln(2h/R)\,(z^2-h^2)}\right].}
+\]
+
+\paso{Paso 5: lectura} (\cref{fig:t6p-hilo})
+\begin{itemize}
+  \item En el suelo bajo el hilo ($z=0$): $E=E_0\big[1-2/\ln(2h/R)\big]<E_0$. El hilo apantalla el suelo.
+  \item Entre el suelo y el hilo el campo se anula en $z=h\sqrt{1-2/\ln(2h/R)}$. Ahí el potencial es máximo en la vertical, porque los dos conductores
+        están a $\phi=0$.
+  \item Por encima del hilo ($z>h$) el campo es mayor que $E_0$: las líneas convergen hacia el hilo.
+\end{itemize}
+\comprueba Lejos ($z\gg h$) se recupera $\vE\to\vec E_0$. Sin hilo ($R\to0$, $\ln\to\infty$) también.
+\end{resolucion}
+
+\input{figuras6/f-hilo}
+
+\ensenanza{Un conductor a tierra dentro de un campo externo se sustituye por la carga que induce, de valor desconocido, más sus imágenes. La
+condición $\phi=0$ en el conductor da esa carga.}

@@ -1,0 +1,54 @@
+% =============================================================================
+\section{Problema modelo: carga frente a un plano a tierra}\label{sec:t6p-modelo}
+% =============================================================================
+
+\prob{M}
+\begin{problema}[Plano conductor a tierra]\label{prob:t6-modelo}
+Una carga puntual $q$ está a una distancia $d$ de un plano conductor indefinido a tierra. Calcula el potencial en la región de la carga, la densidad y la
+carga inducidas, la fuerza sobre $q$ y el trabajo necesario para traerla desde el infinito.
+\end{problema}
+
+\begin{resolucion}
+\paso{Paso 1: región y condiciones} Plano en $z=0$, carga en $(0,0,d)$. $V$ es el semiespacio $z>0$, con $\phi=0$ en $z=0$ y $\phi\to0$ en el infinito.
+
+\paso{Paso 2: imagen} Una carga $-q$ en $(0,0,-d)$, que está fuera de $V$. Con $r$ la distancia al eje $z$:
+\[
+  \phi(r,z)=kq\left[\frac{1}{\sqrt{r^2+(z-d)^2}}-\frac{1}{\sqrt{r^2+(z+d)^2}}\right].
+\]
+
+\paso{Paso 3: verificación} En $z=0$ las dos raíces valen $\sqrt{r^2+d^2}$, así que $\phi=0$ en todo el plano. En $z>0$ la única fuente es $q$. Por
+unicidad, es la solución.
+
+\paso{Paso 4: densidad inducida} $\sigma=\eo E_z(r,0^+)$, con la normal del plano hacia $V$ ($+\uv z$). Derivando,
+\[
+  E_z=-\frac{\partial\phi}{\partial z}=kq\left[\frac{z-d}{\big(r^2+(z-d)^2\big)^{3/2}}-\frac{z+d}{\big(r^2+(z+d)^2\big)^{3/2}}\right]
+  \ \xrightarrow{\ z=0\ }\ kq\,\frac{-2d}{(r^2+d^2)^{3/2}},
+\]
+\[
+  \recuadro{\sigma(r)=-\frac{qd}{2\pi(r^2+d^2)^{3/2}}.}
+\]
+
+\paso{Paso 5: carga inducida} Con anillos de área $2\pi r\dd r$ y el cambio $u=r^2+d^2$, $\dd u=2r\dd r$:
+\[
+  q_{\rm ind}=\int_0^\infty\sigma\,2\pi r\dd r=-qd\int_0^\infty\frac{r\dd r}{(r^2+d^2)^{3/2}}
+  =-qd\left[-\frac{1}{\sqrt{r^2+d^2}}\right]_0^\infty=-qd\cdot\frac1d=\recuadro{-q.}
+\]
+
+\paso{Paso 6: fuerza} Solo con el campo de la imagen, evaluado en $q$ (la imagen está a $2d$):
+\[
+  \recuadro{\vec F=q\,\vE_{\rm img}(0,0,d)=-\frac{kq^2}{(2d)^2}\,\uv z.}
+\]
+
+\paso{Paso 7: trabajo} Al traer la carga desde $z=\infty$ hasta $d$, la fuerza que hay que ejercer es $-\vec F$, y
+\[
+  W=\int_\infty^d\frac{kq^2}{4z^2}\dd z=\frac{kq^2}{4}\left[-\frac1z\right]_\infty^d=\recuadro{-\frac{kq^2}{4d}.}
+\]
+\comprueba
+\begin{itemize}
+  \item $q_{\rm ind}=-q$: todas las líneas de $q$ acaban en el plano.
+  \item $W$ es la \emph{mitad} de la energía de interacción con la imagen, $-kq^2/2d$. La imagen se mueve con la carga, así que no es una carga fija.
+\end{itemize}
+\end{resolucion}
+
+\ensenanza{El cálculo de $q_{\rm ind}$ y de la fuerza es siempre igual: $\sigma=\eo E_n$ sobre el conductor y, para la fuerza, solo el campo de las
+imágenes.}

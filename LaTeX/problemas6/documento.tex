@@ -1,0 +1,47 @@
+% =============================================================================
+%  Tema 6. Método de las imágenes: problemas resueltos paso a paso.
+%  Problema modelo (plano) y problemas 6.5–6.12 de la hoja, todos con el mismo
+%  esquema: región y condiciones, imágenes, verificación, cálculo, comprobación.
+% =============================================================================
+\thispagestyle{plain}
+\raggedbottom
+\newcommand{\estrategia}[1]{\begin{consejo}[Estrategia]#1\end{consejo}}
+\newcommand{\ensenanza}[1]{\begin{consejo}[Lo que enseña]#1\end{consejo}}
+\newcommand{\comprueba}{\paso{Comprobación}}
+\newcommand{\prob}[1]{\renewcommand{\numprob}{#1}}
+
+\begin{center}
+  {\small\color{tenue}\espaciado{Electromagnetismo I}\quad$\cdot$\quad\espaciado{Tema 6}}\\[1.0em]
+  {\fuentetitulo\fontsize{22}{26}\selectfont Método de las imágenes}\\[0.5em]
+  {\large Problemas resueltos paso a paso}\\[0.8em]
+  {\color{acentoA}\rule{2.6cm}{0.6pt}}\\[0.8em]
+  \begin{minipage}{0.86\textwidth}\centering\small\itshape
+  Todos los problemas siguen el mismo esquema, para que se vea qué se decide en cada paso
+  \end{minipage}
+\end{center}
+
+\begin{metodo}{El esquema que siguen todos los problemas}
+\begin{enumerate}[label=\arabic*)]
+  \item \textbf{Región y condiciones}: dónde se busca $\phi$ ($V$) y qué se impone en su frontera (a tierra, carga total, potencial).
+  \item \textbf{Imágenes}: cuáles, dónde y con qué valor, siempre fuera de $V$. Se parte del catálogo:
+  \begin{itemize}
+    \item plano: $-q$ en el punto simétrico;
+    \item esfera a tierra: $q'=-qa/d$ en $d'=a^2/d$;
+    \item línea frente a un cilindro: $-\lambda$ a distancia $R^2/a$ del eje.
+  \end{itemize}
+  \item \textbf{Verificación}: la condición se cumple en toda la frontera; por unicidad, es la solución en $V$.
+  \item \textbf{Cálculo}: potencial, campo, $\sigma$, carga inducida o fuerza (esta, solo con el campo de las imágenes).
+  \item \textbf{Comprobación}: límites conocidos, signos, carga total.
+\end{enumerate}
+Notación: $k\equiv1/4\pi\eo$.
+\end{metodo}
+
+\medskip
+{\small\tableofcontents}
+\newpage
+
+\input{problemas6/p-modelo}
+\input{problemas6/p-esferas}
+\input{problemas6/p-planos}
+\input{problemas6/p-lineas}
+\input{problemas6/p-cierre}

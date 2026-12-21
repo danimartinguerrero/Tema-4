@@ -1,0 +1,54 @@
+% Problema 6.8: (a) carga entre dos planos paralelos a tierra, serie infinita;
+% (b) cuña de 45 grados: 7 imágenes de signo alterno en una circunferencia.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % (a) planos paralelos
+  \begin{scope}
+    \fill[conductorluz, opacity=0.35] (-1.0,-0.18) rectangle (1.0,0);
+    \fill[conductorluz, opacity=0.35] (-1.0,1.0) rectangle (1.0,1.18);
+    \draw[placa] (-1.0,0) -- (1.0,0);
+    \draw[placa] (-1.0,1.0) -- (1.0,1.0);
+    \node[etiqt, anchor=west] at (1.05,0) {$z=0$};
+    \node[etiqt, anchor=west] at (1.05,1.0) {$z=L$};
+    \fill[cargapos] (0,0.35) circle (2.2pt);
+    \node[cpos, anchor=west] at (0.1,0.35) {$Q$};
+    % imágenes: +Q en s+2nL, -Q en -s+2nL  (L=1, s=0.35)
+    \foreach \z in {2.35,-1.65}{
+      \draw[cargapos, line width=0.7pt, dash pattern=on 1.5pt off 1pt] (0,\z) circle (2.4pt);}
+    \foreach \z in {-0.35,1.65}{
+      \draw[carganeg, line width=0.7pt, dash pattern=on 1.5pt off 1pt] (0,\z) circle (2.4pt);}
+    \node[cneg, anchor=west] at (0.12,-0.35) {$-Q$};
+    \node[cneg, anchor=west] at (0.12,1.65) {$-Q$};
+    \node[cpos, anchor=west] at (0.12,2.35) {$+Q$};
+    \node[cpos, anchor=west] at (0.12,-1.65) {$+Q$};
+    \node[tenue] at (0,2.75) {$\vdots$};
+    \node[tenue] at (0,-2.0) {$\vdots$};
+    \node[etiqt] at (0,-2.65) {(a) planos paralelos};
+  \end{scope}
+  % (b) cuña de 45 grados
+  \begin{scope}[xshift=5.2cm, yshift=0.1cm]
+    \fill[conductorluz, opacity=0.25] (0,0) -- (0:1.95) arc (0:45:1.95) -- cycle;
+    \draw[placa] (0,0) -- (0:1.95);
+    \draw[placa] (0,0) -- (45:1.95);
+    \draw[tenue, line width=0.3pt, dash pattern=on 1.2pt off 1.2pt] (0,0) circle (1.35);
+    \draw[tenue, line width=0.3pt] (0:0.45) arc (0:45:0.45);
+    \node[etiqt] at (22.5:0.66) {$\tfrac\pi4$};
+    \foreach \m in {0,1,2,3}{
+      \pgfmathsetmacro{\ap}{15+90*\m}
+      \pgfmathsetmacro{\an}{-15+90*\m}
+      \ifnum\m=0
+        \fill[cargapos] (\ap:1.35) circle (2.2pt);
+      \else
+        \draw[cargapos, line width=0.7pt, dash pattern=on 1.5pt off 1pt] (\ap:1.35) circle (2.4pt);
+      \fi
+      \draw[carganeg, line width=0.7pt, dash pattern=on 1.5pt off 1pt] (\an:1.35) circle (2.4pt);
+    }
+    \node[cpos] at (15:1.72) {$Q$};
+    \node[etiqt] at (0,-2.75) {(b) cuña de $45^\circ$: $7$ imágenes};
+  \end{scope}
+\end{tikzpicture}
+\caption{Problema 6.8. (a) Entre dos planos, cada imagen pide otra en el plano contrario: serie infinita. (b) En una cuña de ángulo $\pi/4$ la serie
+se cierra: $2\cdot4-1=7$ imágenes de signo alterno, todas a la misma distancia de la arista.}
+\label{fig:t6p-cuna}
+\end{figure}

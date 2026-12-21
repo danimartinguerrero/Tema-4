@@ -1,0 +1,30 @@
+% Problema 6.10: líneas ±λ en x=±a dentro de un cilindro a tierra de radio R;
+% imágenes ∓λ en x=±R²/a, fuera del cilindro.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[conductorluz, opacity=0.25] (0,0) circle (1.6);
+  \draw[texto, line width=0.9pt] (0,0) circle (1.6);
+  \fill[fondo] (0,0) circle (1.53);
+  \node[etiq] at (0,1.05) {$V$};
+  % reales (R=1.6, a=0.7 -> R^2/a = 3.657)
+  \fill[carganeg] (0.7,0) circle (2.4pt);
+  \node[cneg, anchor=south] at (0.7,0.12) {$-\lambda$};
+  \fill[cargapos] (-0.7,0) circle (2.4pt);
+  \node[cpos, anchor=south] at (-0.7,0.12) {$+\lambda$};
+  % imágenes
+  \draw[cargapos, line width=0.8pt, dash pattern=on 1.5pt off 1pt] (3.66,0) circle (2.6pt);
+  \node[cpos, anchor=south] at (3.66,0.12) {$+\lambda$};
+  \draw[carganeg, line width=0.8pt, dash pattern=on 1.5pt off 1pt] (-3.66,0) circle (2.6pt);
+  \node[cneg, anchor=south] at (-3.66,0.12) {$-\lambda$};
+  % cotas
+  \draw[tenue, line width=0.3pt, dash pattern=on 1.2pt off 1.2pt] (0,0) -- (0,-2.05) (0.7,-0.1) -- (0.7,-1.42) (3.66,-0.1) -- (3.66,-2.05);
+  \draw[cota] (0,-1.4) -- (0.7,-1.4);
+  \node[etiqt, anchor=south] at (0.35,-1.38) {$a$};
+  \draw[cota] (0,-2.0) -- (3.66,-2.0) node[midway, below, etiqt] {$R^2/a$};
+  \draw[cota] (0,0) -- (230:1.53);
+  \node[etiqt] at (243:0.95) {$R$};
+\end{tikzpicture}
+\caption{Problema 6.10. Cada línea tiene su imagen de signo contrario fuera del cilindro, en el mismo radio, a distancia $R^2/a$ del eje.}
+\label{fig:t6p-cilindro}
+\end{figure}

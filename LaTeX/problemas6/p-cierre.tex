@@ -1,0 +1,42 @@
+% =============================================================================
+\needspace{18\baselineskip}
+\section{Resumen de resultados y consejos}\label{sec:t6p-cierre}
+% =============================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{p{1.1cm} p{5.1cm} X}
+  \toprule
+  Prob. & Sistema imagen & Resultado\\
+  \midrule
+  M & $-q$ en $-d$ & $F=-\dfrac{kq^2}{4d^2}$, $\ q_{\rm ind}=-q$\\
+  6.5 & $-\tfrac{qR}{d}$ en $\tfrac{R^2}{d}$; $\ Q+\tfrac{qR}{d}$ en $O$ & $F=kq\Big[\dfrac{Q+qR/d}{d^2}-\dfrac{qRd}{(d^2-R^2)^2}\Big]$\\
+  6.6 & anillo $-\tfrac{qa}{b}$ de radio $\tfrac{a^2}{b}$ & $\phi=kq\Big[\dfrac{1}{\sqrt{b^2+z^2}}-\dfrac{a}{\sqrt{a^4+b^2z^2}}\Big]$\\
+  6.7 & $-\tfrac{qa}{d+\ell}$ en $\tfrac{a^2}{d+\ell}$; $\ \tfrac{qa}{d}$ en $\tfrac{a^2}{d}$ & dipolo puntual: carga $\tfrac{pa}{d^2}$ y dipolo
+       $\tfrac{a^3}{d^3}\vp$\\
+  6.8 & $+Q$ en $s+2nL$, $-Q$ en $-s+2nL$; cuña: $7$ & serie infinita / serie cerrada\\
+  6.9 & dipolo $4\pi\eo a^3E_0\uv z$ en $O$ & $\phi=-E_0\cos\theta\big(r-\tfrac{a^3}{r^2}\big)$, $\ \sigma=3\eo E_0\cos\theta$\\
+  6.10 & $-\lambda$ en $-\tfrac{R^2}{a}$, $+\lambda$ en $+\tfrac{R^2}{a}$ & $\dfrac C\ell=\pi\eo\Big/\ln\dfrac{2a(R^2-a^2)}{e(R^2+a^2)}$\\
+  6.11 & $\lambda'=-Q/x'$ en $[\tfrac a4,\tfrac a3]$; $\ Q_0+Q\ln\tfrac43$ en $O$ & $\phi(P)=\dfrac{Q\ln(80/21)+Q_0}{8\pi\eo a}$\\
+  6.12 & $\lambda$ en $h$, $-\lambda$ en $-h$ & $\vE=\vec E_0\Big[1+\dfrac{2h^2}{\ln(2h/R)(z^2-h^2)}\Big]$\\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{consejo}[Los consejos que más rentan]
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Primero la región $V$.} Todas las imágenes van fuera de ella. Si una cae dentro, el sistema está mal.
+  \item \textbf{Esfera aislada = esfera a tierra + carga en el centro.} La carga del centro completa la carga total; si la esfera es neutra, vale
+        $+qa/d$.
+  \item \textbf{La fuerza, solo con las imágenes.} El campo de la propia carga no la empuja.
+  \item \textbf{Carga inducida $\neq$ imagen} en general. Coinciden en la esfera a tierra; en el plano, $q_{\rm ind}=-q$ porque toda la línea de
+        campo acaba en él.
+  \item \textbf{Distribuciones:} imagen elemento a elemento, cambiando $\dd x\to\dd x'$ con el jacobiano.
+  \item \textbf{Campo uniforme:} cargas $\pm Q$ en $\mp D$ con $D\to\infty$. La esfera responde con un dipolo $4\pi\eo a^3E_0$.
+  \item \textbf{Varios planos:} reflexiones sucesivas, con signo alterno. Si el ángulo es $\pi/n$, hay $2n-1$ imágenes.
+  \item \textbf{En 2D,} logaritmos: se usan cocientes de distancias y una tabla con la distancia de cada línea al punto.
+  \item \textbf{Conductor a tierra en un campo:} se pone la carga inducida desconocida y se fija con $\phi=0$.
+  \item \textbf{Comprueba siempre:} $\phi=0$ en la frontera, límites lejanos y el caso del plano cuando $d\to a$.
+\end{enumerate}
+\end{consejo}

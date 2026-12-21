@@ -1,0 +1,218 @@
+% =============================================================================
+\needspace{24\baselineskip}
+\section{Esferas conductoras}\label{sec:t6p-esferas}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 6.5. Esfera cargada y aislada frente a una carga}
+\prob{6.5}
+\begin{problema}[Fuerza entre una esfera cargada y una carga puntual]\label{prob:t6-5}
+Una esfera conductora de radio $R$ tiene carga $Q$. A una distancia $d>R$ de su centro hay una carga puntual $q$. Calcula la fuerza entre ambas. Si $Q$ y
+$q$ tienen el mismo signo, ¿puede ser atractiva?
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Primero se resuelve como si la esfera estuviera a tierra (imagen $q'$).
+  \item Después se añade en el centro la carga que falta para que la esfera tenga carga total $Q$: no estropea la condición de equipotencial.
+\end{itemize}}
+
+\input{figuras6/f-esfera-carga}
+
+\begin{resolucion}
+\paso{Paso 1: región y condiciones} $V$ es el exterior, $r>R$. La esfera es equipotencial, a un potencial desconocido, y su carga total es $Q$. Eje $z$
+del centro $O$ hacia $q$.
+
+\paso{Paso 2: imagen de la esfera a tierra}
+\[
+  q'=-q\,\frac Rd\quad\text{en}\quad z=b\equiv\frac{R^2}{d}.
+\]
+Con $q$ y $q'$ solas, la esfera está a $\phi=0$ y su carga es $q'$, no $Q$.
+
+\paso{Paso 3: carga en el centro} Una carga $q''$ en $O$ crea sobre la esfera el potencial constante $kq''/R$, así que la esfera sigue siendo
+equipotencial. Su valor sale de la carga total: el flujo a través de una superficie que rodee la esfera debe ser $Q/\eo$, luego
+\[
+  q'+q''=Q\quad\Longrightarrow\quad q''=Q+q\,\frac Rd .
+\]
+
+\paso{Paso 4: verificación} Fuera de la esfera la única fuente es $q$; en $r=R$, $\phi=kq''/R$ (constante); la carga total es $Q$. Por unicidad, $q'$ y
+$q''$ reproducen el potencial en $V$.
+
+\paso{Paso 5: fuerza} Solo con las imágenes. $q''$ está a distancia $d$ y $q'$ a distancia $d-b=\dfrac{d^2-R^2}{d}$:
+\[
+  \vec F=kq\left[\frac{q''}{d^2}+\frac{q'}{(d-b)^2}\right]\uv z ,\qquad \frac{q'}{(d-b)^2}=-\frac{qR}{d}\cdot\frac{d^2}{(d^2-R^2)^2}=-\frac{qRd}{(d^2-R^2)^2},
+\]
+\[
+  \recuadro{\vec F=kq\left[\frac{Q+qR/d}{d^2}-\frac{qRd}{(d^2-R^2)^2}\right]\uv z .}
+\]
+
+\paso{Paso 6: ¿atractiva con $Qq>0$?} $F_z<0$ si
+\[
+  \frac{Q}{q}<\frac{Rd^3}{(d^2-R^2)^2}-\frac Rd .
+\]
+Cuando $d\to R$, el segundo miembro diverge: \emph{siempre} hay una distancia por debajo de la cual la fuerza es atractiva. Por ejemplo, con $d=1{,}1R$
+el segundo miembro vale $\simeq29{,}3$, así que basta $Q<29\,q$.
+\comprueba
+\begin{itemize}
+  \item Lejos ($d\gg R$): $\vec F\simeq kqQ/d^2\,\uv z$, Coulomb.
+  \item Esfera neutra ($Q=0$) y lejos: desarrollando, $F_z\simeq-2kq^2R^3/d^5$, una atracción débil, la de un dipolo inducido.
+\end{itemize}
+\end{resolucion}
+
+\ensenanza{La carga $q$ induce en la cara cercana de la esfera carga de signo opuesto. De cerca, esa carga domina sobre la repulsión de $Q$: un conductor
+cargado puede atraer a una carga del mismo signo.}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 6.6. Anillo alrededor de una esfera a tierra}
+\prob{6.6}
+\begin{problema}[Anillo concéntrico]\label{prob:t6-6}
+Una esfera conductora de radio $a$, a tierra, está rodeada por un anillo de radio $b>a$ en su plano ecuatorial, concéntrico, con carga $q$ uniforme.
+Calcula el potencial en el eje del anillo.
+\end{problema}
+
+\estrategia{Cada elemento $\dd q$ del anillo es una carga puntual a distancia $b$ del centro: su imagen es $-\tfrac ab\dd q$ a distancia $a^2/b$, en el
+mismo radio. Todas juntas forman otro anillo.}
+
+\begin{resolucion}
+\paso{Paso 1: región y condiciones} $V$ es el exterior, $r>a$, con $\phi=0$ en $r=a$.
+
+\paso{Paso 2: imagen} Las imágenes de los elementos del anillo forman un anillo concéntrico, coplanario, de
+\[
+  \text{radio}\ \frac{a^2}{b}<a,\qquad \text{carga}\ q'=-q\,\frac ab\ \text{(uniforme)}.
+\]
+
+\paso{Paso 3: potencial en el eje} Un anillo de radio $\rho$ y carga $Q$ crea en su eje $kQ/\sqrt{\rho^2+z^2}$, porque todos sus puntos están a la misma
+distancia. Superponiendo:
+\[
+  \recuadro{\phi(z)=kq\left[\frac{1}{\sqrt{b^2+z^2}}-\frac{a/b}{\sqrt{a^4/b^2+z^2}}\right]=kq\left[\frac{1}{\sqrt{b^2+z^2}}-\frac{a}{\sqrt{a^4+b^2z^2}}\right]
+  \qquad(|z|\geq a).}
+\]
+\comprueba En el polo, $z=a$: el segundo término vale $\dfrac{a}{\sqrt{a^4+a^2b^2}}=\dfrac{1}{\sqrt{a^2+b^2}}$, igual que el primero, y $\phi(a)=0$.
+Para $|z|<a$ el punto está dentro de la esfera, donde $\phi=0$ y la fórmula no vale.
+\end{resolucion}
+
+\ensenanza{Para distribuciones, la imagen se construye elemento a elemento con la regla de la esfera. Con simetría, el resultado es otra distribución
+sencilla (aquí, otro anillo).}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 6.7. Dipolo frente a una esfera a tierra}
+\prob{6.7}
+\begin{problema}[Imágenes de un dipolo]\label{prob:t6-7}
+Un dipolo $\vp$, orientado según la recta que lo une al centro, está a distancia $d$ de una esfera conductora de radio $a$ a tierra. Calcula las cargas
+imagen.
+\end{problema}
+
+\estrategia{El dipolo son dos cargas: $-q$ en $z=d$ y $+q$ en $z=d+\ell$, con $p=q\ell$ apuntando hacia fuera. Cada una tiene su imagen.}
+
+\begin{resolucion}
+\paso{Paso 1: imagen de $+q$ en $d+\ell$}
+\[
+  \recuadro{q_1'=-\frac{qa}{d+\ell}\quad\text{en}\quad z=\frac{a^2}{d+\ell}.}
+\]
+\paso{Paso 2: imagen de $-q$ en $d$}
+\[
+  \recuadro{q_2'=+\frac{qa}{d}\quad\text{en}\quad z=\frac{a^2}{d}.}
+\]
+\paso{Paso 3: límite de dipolo puntual ($\ell\to0$, $q\ell=p$)} Las dos imágenes no se compensan:
+\[
+  q_1'+q_2'=qa\Big(\frac1d-\frac{1}{d+\ell}\Big)\simeq\frac{pa}{d^2}\neq0 .
+\]
+Además están separadas $\dfrac{a^2}{d}-\dfrac{a^2}{d+\ell}\simeq\dfrac{a^2\ell}{d^2}$, con la positiva más lejos del centro, así que forman un dipolo
+\[
+  \vp\,'\simeq\frac{qa}{d}\cdot\frac{a^2\ell}{d^2}\,\uv z=\frac{a^3}{d^3}\,\vp ,
+\]
+paralelo al real. La imagen de un dipolo puntual es una carga $pa/d^2$ más un dipolo $(a/d)^3\vp$, ambos en $a^2/d$.
+\comprueba Si $d\to\infty$, las dos imágenes se anulan: la esfera lejana no nota el dipolo.
+\end{resolucion}
+
+\ensenanza{Aunque el dipolo es neutro, su imagen no lo es: la esfera a tierra toma carga del suelo.}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 6.11. Varilla frente a una esfera aislada}
+\prob{6.11}
+\begin{problema}[Varilla cargada]\label{prob:t6-11}
+Una esfera conductora de radio $a$ tiene carga $Q_0$. Frente a ella, sobre un eje que pasa por el centro, hay una varilla de longitud $a$ entre $x=3a$
+y $x=4a$, con carga $Q$ uniforme. (a) Halla el sistema de cargas que da el potencial fuera de la esfera. (b) Calcula el potencial en $P$, en $x=2a$. (c)
+¿Puede anularse el potencial en $P$?
+\end{problema}
+
+\input{figuras6/f-varilla}
+
+\estrategia{\begin{itemize}
+  \item Imagen de cada elemento $\dd q=\lambda\dd x$, con $\lambda=Q/a$, por la regla de la esfera.
+  \item La esfera es aislada: se añade en el centro la carga que falta hasta $Q_0$.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: imagen de un elemento} El elemento en $x$ tiene imagen $-\tfrac ax\lambda\dd x$ en $x'=a^2/x$. Cuando $x$ recorre $[3a,4a]$, $x'$ recorre
+$[a/4,a/3]$.
+\paso{Paso 2: densidad imagen} Hay que pasar $\dd x$ a $\dd x'$. De $x=a^2/x'$, $|\dd x|=\dfrac{a^2}{x'^2}\dd x'$, y $\dfrac ax=\dfrac{x'}{a}$:
+\[
+  \dd q'=-\frac{x'}{a}\cdot\frac Qa\cdot\frac{a^2}{x'^2}\dd x'=-\frac{Q}{x'}\dd x'
+  \quad\Longrightarrow\quad\recuadro{\lambda'(x')=-\frac{Q}{x'}\quad\big(\tfrac a4\leq x'\leq\tfrac a3\big).}
+\]
+\paso{Paso 3: carga del centro} La imagen total es $-Q\displaystyle\int_{a/4}^{a/3}\frac{\dd x'}{x'}=-Q\ln\frac43$. Para que la esfera tenga carga $Q_0$:
+\[
+  \recuadro{Q''=Q_0+Q\ln\frac43\quad\text{en el centro}.}
+\]
+\paso{Paso 4: potencial en $P$} Tres contribuciones, todas en el eje:
+\begin{itemize}
+  \item Varilla: $k\displaystyle\int_{3a}^{4a}\frac{\lambda\dd x}{x-2a}=\frac{kQ}{a}\ln\frac{2a}{a}=\frac{kQ}{a}\ln2$.
+  \item Imagen: $-kQ\displaystyle\int_{a/4}^{a/3}\frac{\dd x'}{x'(2a-x')}$. Con fracciones simples, $\dfrac{1}{x'(2a-x')}=\dfrac{1}{2a}\Big(\dfrac1{x'}+
+        \dfrac{1}{2a-x'}\Big)$, cuya primitiva es $\dfrac{1}{2a}\ln\dfrac{x'}{2a-x'}$. Entre los límites, $\dfrac{1}{2a}\big(\ln\tfrac15-\ln\tfrac17\big)
+        =\dfrac{1}{2a}\ln\dfrac75$. Contribución: $-\dfrac{kQ}{2a}\ln\dfrac75$.
+  \item Centro, a distancia $2a$: $\dfrac{kQ''}{2a}=\dfrac{kQ_0}{2a}+\dfrac{kQ}{2a}\ln\dfrac43$.
+\end{itemize}
+Sumando, con $\tfrac{kQ}{a}\ln2=\tfrac{kQ}{2a}\ln4$:
+\[
+  \phi(P)=\frac{kQ}{2a}\Big[\ln4-\ln\frac75+\ln\frac43\Big]+\frac{kQ_0}{2a}
+  \quad\Longrightarrow\quad\recuadro{\phi(P)=\frac{Q}{8\pi\eo a}\ln\frac{80}{21}+\frac{Q_0}{8\pi\eo a}.}
+\]
+\paso{Paso 5: (c)} $\phi(P)=0$ si $Q_0=-Q\ln\dfrac{80}{21}$: hace falta que la esfera tenga carga de signo opuesto a la de la varilla.
+\comprueba $\ln\tfrac{80}{21}\simeq1{,}34>0$: con $Q_0=0$, el potencial en $P$ tiene el signo de $Q$, como debe.
+\end{resolucion}
+
+% -----------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Problema 6.9. Esfera neutra en un campo uniforme}
+\prob{6.9}
+\begin{problema}[Esfera en un campo uniforme]\label{prob:t6-9}
+Una esfera conductora de radio $a$, sin carga, se introduce en un campo inicialmente uniforme $\vE=E_0\uv z$. Obtén el potencial fuera de ella por el
+método de las imágenes, tomando la esfera como origen de potenciales.
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item Un campo uniforme es el que crean dos cargas $\pm Q$ muy lejanas.
+  \item Se ponen sus imágenes y se lleva al límite $D\to\infty$ con $E_0$ fijo.
+\end{itemize}}
+
+\begin{resolucion}
+\paso{Paso 1: fuentes del campo} $+Q$ en $z=-D$ y $-Q$ en $z=+D$. Cerca del origen crean $E_0=2kQ/D^2$ hacia $+z$, es decir, $Q=E_0D^2/2k$. Su
+potencial cerca del origen es $\simeq-E_0z=-E_0r\cos\theta$.
+\paso{Paso 2: imágenes}
+\[
+  +Q\ \text{en}\ -D\ \longrightarrow\ -\frac{Qa}{D}\ \text{en}\ -\frac{a^2}{D},\qquad
+  -Q\ \text{en}\ +D\ \longrightarrow\ +\frac{Qa}{D}\ \text{en}\ +\frac{a^2}{D}.
+\]
+La suma es nula: la esfera queda neutra sin añadir nada, y a potencial $0$, como pide el enunciado.
+\paso{Paso 3: límite $D\to\infty$} Las imágenes se juntan en el centro y forman un dipolo
+\[
+  p=\frac{Qa}{D}\cdot\frac{2a^2}{D}=\frac{2Qa^3}{D^2}=\frac{E_0a^3}{k}\quad\Longrightarrow\quad\recuadro{\vp=4\pi\eo a^3E_0\,\uv z.}
+\]
+\paso{Paso 4: potencial}
+\[
+  \phi=-E_0r\cos\theta+\frac{kp\cos\theta}{r^2}\quad\Longrightarrow\quad\recuadro{\phi(r,\theta)=-E_0\cos\theta\Big(r-\frac{a^3}{r^2}\Big)\qquad(r\geq a).}
+\]
+\paso{Paso 5: densidad} $E_r=-\partial_r\phi=E_0\cos\theta\big(1+2a^3/r^3\big)$, así que en $r=a$,
+\[
+  \recuadro{\sigma=\eo E_r(a,\theta)=3\eo E_0\cos\theta .}
+\]
+\comprueba $\phi(a,\theta)=0$ para todo $\theta$. $\oint\sigma\dd S\propto\int_0^\pi\cos\theta\sen\theta\dd\theta=0$: la esfera sigue neutra. Lejos, $\phi\to
+-E_0z$. El campo en los polos es $3E_0$, el triple del aplicado.
+\end{resolucion}
+
+\ensenanza{Un conductor neutro en un campo uniforme se comporta, desde fuera, como un dipolo $4\pi\eo a^3E_0$. Es el mismo resultado que da la ecuación
+de Laplace en esféricas.}

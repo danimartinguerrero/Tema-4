@@ -1,0 +1,71 @@
+% =============================================================================
+\needspace{24\baselineskip}
+\section{Varios planos: series de imágenes}\label{sec:t6p-planos}
+% =============================================================================
+
+\needspace{14\baselineskip}
+\subsection{Problema 6.8. Carga entre dos planos y en una cuña}
+\prob{6.8}
+\begin{problema}[Esfera pequeña entre planos]\label{prob:t6-8}
+Una esfera conductora pequeña, de radio $R$ y carga $Q$, está entre dos planos conductores paralelos e infinitos a potencial cero. Determina el sistema
+de cargas que da el potencial entre los planos. ¿Y si los planos forman un ángulo $\alpha=\pi/4$?
+\end{problema}
+
+\estrategia{\begin{itemize}
+  \item «Pequeña» significa que se trata como una carga puntual $Q$ en su centro.
+  \item Cada imagen que arregla un plano estropea el otro: hay que reflejarla de nuevo. Se repite hasta que la serie se cierra (cuña) o se hace
+        infinita (planos paralelos).
+\end{itemize}}
+
+\input{figuras6/f-cuna}
+
+\begin{resolucion}
+\paso{Paso 1: región y condiciones} Planos en $z=0$ y $z=L$, carga en $z=s$ ($0<s<L$). $V$ es la franja $0<z<L$, con $\phi=0$ en los dos planos.
+
+\paso{Paso 2: reflexiones sucesivas} Reflejar en $z=0$ es $z\to-z$, y en $z=L$ es $z\to2L-z$. Cada reflexión cambia el signo de la carga:
+\[
+  \begin{aligned}
+  Q\ (s)\ &\xrightarrow{\,z=0\,}\ -Q\ (-s)\ \xrightarrow{\,z=L\,}\ +Q\ (2L+s)\ \xrightarrow{\,z=0\,}\ -Q\ (-2L-s)\ \to\cdots\\
+  Q\ (s)\ &\xrightarrow{\,z=L\,}\ -Q\ (2L-s)\ \xrightarrow{\,z=0\,}\ +Q\ (s-2L)\ \xrightarrow{\,z=L\,}\ -Q\ (4L-s)\ \to\cdots
+  \end{aligned}
+\]
+El patrón completo, real incluida, es
+\[
+  \recuadro{+Q\ \text{en}\ z=s+2nL,\qquad -Q\ \text{en}\ z=-s+2nL,\qquad n\in\mathbb Z .}
+\]
+
+\paso{Paso 3: verificación}
+\begin{itemize}
+  \item Plano $z=0$: $z\to-z$ lleva $s+2nL$ a $-s+2(-n)L$, es decir, cada $+Q$ a la posición de un $-Q$. Las cargas van por parejas simétricas y
+        opuestas, luego $\phi(z=0)=0$.
+  \item Plano $z=L$: $z\to2L-z$ lleva $s+2nL$ a $-s+2(1-n)L$. Lo mismo, $\phi(z=L)=0$.
+  \item Todas las imágenes tienen $z<0$ o $z>L$: están fuera de $V$.
+\end{itemize}
+
+\paso{Paso 4: potencial}
+\[
+  \phi(\vr)=kQ\sum_{n=-\infty}^{\infty}\left[\frac{1}{\abs{\vr-(s+2nL)\uv z}}-\frac{1}{\abs{\vr-(-s+2nL)\uv z}}\right].
+\]
+La serie converge: lejos, cada pareja $(+Q,-Q)$ es un dipolo, cuyo potencial cae como $1/n^2$.
+
+\paso{Paso 5: la cuña de $\pi/4$} Polares con la arista en el origen, planos en $\theta=0$ y $\theta=\pi/4$, carga en $(\rho_0,\beta)$. Las reflexiones
+son $\theta\to-\theta$ y $\theta\to\tfrac\pi2-\theta$; componiéndolas se obtienen giros de $\pi/2$. Las cargas quedan todas en la circunferencia de
+radio $\rho_0$:
+\[
+  \recuadro{+Q\ \text{en}\ \theta=\beta+m\tfrac\pi2,\qquad -Q\ \text{en}\ \theta=-\beta+m\tfrac\pi2,\qquad m=0,1,2,3 .}
+\]
+Son $8$ cargas: la real y $7$ imágenes. Ahora la serie \emph{se cierra}: reflejar cualquiera de ellas da otra de la lista.
+
+\comprueba
+\begin{itemize}
+  \item Plano $\theta=0$: $\beta+m\tfrac\pi2\to-\beta+(4-m)\tfrac\pi2$, que es un $-Q$ de la lista.
+  \item Plano $\theta=\pi/4$: $\beta+m\tfrac\pi2\to-\beta+(1-m)\tfrac\pi2$, también un $-Q$.
+  \item Regla general: con ángulo $\pi/n$ hay $2n$ cargas, es decir, $2n-1$ imágenes. Para $n=2$ (ángulo recto) salen las $3$ conocidas.
+\end{itemize}
+\end{resolucion}
+
+\ensenanza{\begin{itemize}
+  \item Las imágenes de varios planos son las reflexiones sucesivas. Si el ángulo es $\pi/n$, la serie se cierra.
+  \item Si el ángulo no es de la forma $\pi/n$, alguna imagen cae \emph{dentro} de la región y el método no vale.
+  \item Con la esfera de radio finito habría que añadir las imágenes de la propia esfera en cada imagen, que es una corrección de orden $R/s$.
+\end{itemize}}
