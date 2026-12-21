@@ -1,0 +1,203 @@
+% =============================================================================
+%  Tema 6. Método de las imágenes: síntesis de lectura rápida.
+%  Solo lo fundamental: fundamento, procedimiento, catálogo de imágenes,
+%  resultados del plano y la esfera, trampas y el sistema imagen de cada
+%  problema de la hoja que lo usa (5–12).
+% =============================================================================
+\thispagestyle{plain}
+\raggedbottom
+\newcommand{\prob}[1]{\renewcommand{\numprob}{#1}}
+
+\begin{center}
+  {\small\color{tenue}\espaciado{Electromagnetismo I}\quad$\cdot$\quad\espaciado{Tema 6}}\\[1.0em]
+  {\fuentetitulo\fontsize{22}{26}\selectfont Método de las imágenes}\\[0.5em]
+  {\large Síntesis de lectura rápida}\\[0.8em]
+  {\color{acentoA}\rule{2.6cm}{0.6pt}}\\[0.8em]
+  \begin{minipage}{0.86\textwidth}\centering\small\itshape
+  La idea, el catálogo de imágenes que hay que saberse y lo que se calcula después
+  \end{minipage}
+\end{center}
+
+\medskip
+\noindent{\small\color{tenue}Notación: $k\equiv1/4\pi\eo$. $V$ es la región donde se busca el potencial (la de las cargas reales) y $S$ su frontera.}
+
+\needspace{14\baselineskip}
+% =============================================================================
+\section{La idea en una caja}
+% =============================================================================
+
+\begin{teorema}[Fundamento]\label{teo:t6-imagenes}
+Se buscan cargas ficticias (\emph{imágenes}) \emph{fuera de $V$} tales que, sumadas a las reales, den un potencial que cumpla las condiciones de
+contorno en $S$. Como las imágenes están fuera, $\lap\phi_{\rm img}=0$ en $V$ y la ecuación de Poisson no cambia; por el \emph{teorema de unicidad}, ese
+potencial \emph{es} la solución en $V$.
+\end{teorema}
+
+\begin{trampa}[Tres reglas que no se negocian]
+\begin{enumerate}[label=\arabic*.]
+  \item Las imágenes van \emph{siempre fuera de $V$} (dentro del conductor o al otro lado del plano).
+  \item El potencial obtenido \emph{solo vale en $V$}. Dentro del conductor el real es constante, no el de las imágenes.
+  \item Las imágenes no existen: lo que existe es la carga inducida $\sigma$ en la superficie. Las imágenes solo reproducen su efecto en $V$.
+\end{enumerate}
+\end{trampa}
+
+\begin{metodo}{Procedimiento en cinco pasos}
+\begin{enumerate}[label=\arabic*)]
+  \item \textbf{Delimitar} $V$ y la condición en $S$ (a tierra, potencial dado, carga dada).
+  \item \textbf{Proponer} imágenes fuera de $V$ guiándose por la simetría y el catálogo (\cref{sec:t6-catalogo}).
+  \item \textbf{Fijar} sus valores y posiciones imponiendo la condición en puntos cómodos (los polos de la esfera, por ejemplo).
+  \item \textbf{Comprobar} que la condición se cumple en \emph{toda} $S$ e invocar la unicidad.
+  \item \textbf{Derivar}: $\vE=-\grad\phi$; $\sigma=\eo E_n$ con $\nn$ del conductor hacia $V$; $q_{\rm ind}=\oint\sigma\dd S$; la fuerza sobre una carga
+        real, con el campo de las imágenes.
+\end{enumerate}
+\end{metodo}
+
+\needspace{14\baselineskip}
+% =============================================================================
+\section{Catálogo de imágenes}\label{sec:t6-catalogo}
+% =============================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.75}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Geometría & Imágenes\\
+\midrule
+Plano a tierra, carga $q$ a distancia $d$ & $-q$ en el punto simétrico, a distancia $d$ al otro lado\\
+Esfera a tierra de radio $a$, $q$ a distancia $d$ & $q'=-q\,\dfrac ad$ \ en \ $d'=\dfrac{a^2}{d}$ (sobre la recta centro--carga)\\
+Esfera \emph{aislada neutra} & la anterior, más $+q\,\dfrac ad$ en el centro (carga total nula)\\
+Esfera \emph{aislada con carga} $Q$ & la anterior, más $Q+q\,\dfrac ad$ en el centro (carga total $Q$)\\
+Esfera a potencial $V_0$ & la de a tierra, más $4\pi\eo aV_0$ en el centro\\
+Esfera en campo uniforme $E_0\uv z$ & un dipolo en el centro, $\vp=4\pi\eo a^3E_0\,\uv z$\\
+Línea $\lambda$ y plano a tierra & $-\lambda$ en la línea simétrica\\
+Línea $\lambda$ a distancia $a$ del eje de un cilindro a tierra de radio $R$ & $-\lambda$ a distancia $R^2/a$ del eje (y una constante para que $\phi=0$
+en el cilindro)\\
+Dos planos a tierra que forman $\alpha=\pi/n$ & $2n-1$ imágenes, de signos alternos, por reflexiones sucesivas\\
+Dos planos paralelos a tierra & serie infinita de imágenes alternas\\
+Distribución (anillo, varilla, dipolo) & la imagen de cada elemento $\dd q$, con la regla de la esfera o del plano\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{consejo}[Cómo recordar la esfera]
+$q'=-q\,a/d$ y $d'=a^2/d$, es decir, $d\,d'=a^2$ (punto inverso). Al acercar la carga ($d\to a$), la imagen se acerca a la superficie y tiende a $-q$:
+se recupera el plano. Al alejarla, la imagen se va al centro y se hace pequeña.
+\end{consejo}
+
+\input{figuras6/f-imagenes}
+
+\needspace{14\baselineskip}
+% =============================================================================
+\section{Los dos casos modelo}
+% =============================================================================
+
+\needspace{12\baselineskip}
+\subsection{Carga frente a un plano a tierra}
+
+Con el plano en $z=0$, $q$ en $(0,0,d)$ y $r$ la distancia al eje:
+\[
+  \phi(r,z)=kq\left[\frac{1}{\sqrt{r^2+(z-d)^2}}-\frac{1}{\sqrt{r^2+(z+d)^2}}\right]\qquad(z\geq0).
+\]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Densidad inducida & Carga inducida & Fuerza sobre $q$\\
+\midrule
+$\sigma=\eo E_z(r,0^+)=-\dfrac{qd}{2\pi(r^2+d^2)^{3/2}}$ & $q_{\rm ind}=\displaystyle\int_0^\infty\sigma\,2\pi r\dd r=-q$ &
+$\vec F=-\dfrac{kq^2}{(2d)^2}\,\uv z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+El plano atrae a la carga como lo haría su imagen a distancia $2d$. Todas las líneas que salen de $q$ acaban en el plano, de ahí $q_{\rm ind}=-q$.
+
+\subsection{Carga frente a una esfera a tierra}
+
+Con $q$ a distancia $d>a$ del centro, $q'=-qa/d$ en $d'=a^2/d$ y $\theta$ medido desde la recta centro--carga:
+\[
+  \phi(r,\theta)=kq\left[\frac{1}{\sqrt{r^2+d^2-2rd\cos\theta}}-\frac{a/d}{\sqrt{r^2+d'^2-2rd'\cos\theta}}\right]\qquad(r\geq a).
+\]
+\textbf{De dónde salen $q'$ y $d'$}: imponiendo $\phi=0$ en los dos polos,
+\[
+  \frac{q}{d-a}+\frac{q'}{a-d'}=0,\qquad \frac{q}{d+a}+\frac{q'}{a+d'}=0\quad\Longrightarrow\quad d'=\frac{a^2}{d},\quad q'=-q\frac ad .
+\]
+Después se comprueba que en $r=a$ las dos distancias son proporcionales, $R'=\tfrac ad R$, de modo que $\phi(a,\theta)=0$ para todo $\theta$.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Densidad inducida & Carga inducida & Fuerza sobre $q$\\
+\midrule
+$\sigma(\theta)=-\dfrac{q}{4\pi a}\,\dfrac{d^2-a^2}{(a^2+d^2-2ad\cos\theta)^{3/2}}$ & $q_{\rm ind}=-q\,\dfrac ad=q'$ &
+$|\vec F|=\dfrac{kq^2\,ad}{(d^2-a^2)^2}$, atractiva\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Límites}: con $d=a+h$ y $h\ll a$, $|\vec F|\simeq kq^2/(2h)^2$ (el plano); con $d\gg a$, $|\vec F|\simeq kq^2a/d^3$. Solo una fracción $a/d$ de las
+líneas de $q$ acaba en la esfera; el resto va al infinito.
+
+\begin{observacion}[Carga dentro de la esfera]
+Si $q$ está dentro ($d<a$) y $V$ es el interior, la imagen va fuera con las mismas fórmulas: $q'=-qa/d$ en $d'=a^2/d>a$. Pero ahora $q_{\rm ind}=-q\neq q'$:
+todas las líneas de $q$ mueren en la esfera, y la imagen solo reproduce el potencial en $V$.
+\end{observacion}
+
+\needspace{14\baselineskip}
+% =============================================================================
+\section{Trampas que cuestan puntos}
+% =============================================================================
+
+\begin{trampa}
+\begin{itemize}
+  \item \textbf{Fuerza con el campo total}: la fuerza sobre una carga real se calcula solo con el campo de las imágenes. El campo total incluye el de la
+        propia carga, que es infinito en ella.
+  \item \textbf{Imagen dentro de $V$}: si te sale una imagen en la región física, el planteamiento está mal.
+  \item \textbf{Olvidar la carga del centro}: una esfera aislada conserva su carga. La imagen $q'$ sola deja la esfera a tierra; hay que añadir en el centro
+        lo que falte hasta la carga total (y, si es neutra, $+qa/d$).
+  \item \textbf{Confundir $q_{\rm ind}$ con la imagen}: coinciden en el plano y en la esfera con la carga fuera, pero no en general.
+  \item \textbf{Signo de $\sigma$}: $\sigma=\eo E_n$ con la normal apuntando \emph{desde el conductor hacia $V$}.
+  \item \textbf{Comprobar los límites}: esfera con $d\to a$ $\to$ plano; $d\to\infty$ $\to$ efecto despreciable.
+\end{itemize}
+\end{trampa}
+
+\begin{consejo}[Energía]
+El trabajo para traer $q$ desde el infinito frente a un conductor a tierra es $W=\tfrac12q\,\phi_{\rm img}$, \emph{la mitad} de la energía de interacción
+con la imagen, porque la imagen se mueve con la carga. Para el plano, $W=-\dfrac{kq^2}{4d}$.
+\end{consejo}
+
+\needspace{14\baselineskip}
+% =============================================================================
+\section{Sistema imagen de cada problema de la hoja}
+% =============================================================================
+
+Los problemas 1 a 4 se resuelven con la ecuación de Laplace, sin imágenes. Del 5 al 12, lo fundamental es acertar con el sistema imagen; el resto es
+superposición.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.85}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+& Sistema imagen & Resultado clave\\
+\midrule
+6.5. Esfera aislada con carga $Q$ y carga $q$ fuera & $-qR/d$ en $R^2/d$ y $Q+qR/d$ en el centro &
+$\vec F=kq\Big[\tfrac{Q+qR/d}{d^2}-\tfrac{qR/d}{(d-R^2/d)^2}\Big]\uv z$. Puede ser atractiva aunque $Qq>0$: cerca de la esfera domina el segundo
+término\\
+6.6. Anillo $q$ de radio $b$ alrededor de una esfera a tierra & anillo de radio $a^2/b$ y carga $-qa/b$ &
+$\phi(z)=kq\Big[\tfrac{1}{\sqrt{b^2+z^2}}-\tfrac{a/b}{\sqrt{a^4/b^2+z^2}}\Big]$\\
+6.7. Dipolo frente a una esfera a tierra & la imagen de cada carga: $+q$ en $d+\ell$ y $-q$ en $d$ &
+$q_1'=-\dfrac{qa}{d+\ell}$ en $\dfrac{a^2}{d+\ell}$, \ $q_2'=\dfrac{qa}{d}$ en $\dfrac{a^2}{d}$\\
+6.8. Esfera pequeña $Q$ entre planos a tierra & paralelos: serie infinita alterna; con $\alpha=\pi/4$: $7$ imágenes & la esfera se ve como una carga
+puntual $Q$\\
+6.9. Esfera neutra en campo uniforme & $E_0$ creado por $\pm Q$ en $\mp D$, con $D\to\infty$; sus imágenes forman un dipolo &
+$\phi=-E_0\cos\theta\,\big(r-\tfrac{a^3}{r^2}\big)$, es decir, $\vp=4\pi\eo a^3E_0\uv z$\\
+6.10. Dos líneas $\pm\lambda$ dentro de un cilindro a tierra & $\mp\lambda$ a distancia $R^2/a$ del eje &
+$\dfrac C\ell=\dfrac{\pi\eo}{\ln\dfrac{2a(R^2-a^2)}{e(R^2+a^2)}}$\\
+6.11. Varilla frente a una esfera aislada & distribución imagen $\lambda(x')=-Q/x'$ y $Q_0+Q\ln\tfrac43$ en el centro & cada $\dd q$ con la regla de
+la esfera\\
+6.12. Hilo a tierra sobre el suelo en un campo $E_0$ & $-\lambda$ en la línea simétrica, con $\lambda$ fijado por $\phi_{\rm hilo}=0$ &
+$\lambda=-\dfrac{2\pi\eo E_0h}{\ln(2h/R)}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
